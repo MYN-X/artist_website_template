@@ -1,0 +1,36 @@
+<header class="linktree-editorial-header" aria-labelledby="linktree-editorial-title">
+    <div class="linktree-editorial-masthead">
+        <span>{{ name.title() }} / THE LINK INDEX</span>
+        <span>DIRECTORY / 01</span>
+    </div>
+
+    <div class="linktree-editorial-main">
+        <div class="linktree-editorial-portrait">
+            {% if profile_picture_url %}
+                <img src="{{ profile_picture_url }}" alt="Portrait of {{ name.title() }}">
+            {% else %}
+                <span class="linktree-editorial-avatar" aria-label="{{ name.title() }}">
+                    {{ name[0] if name else '?' }}
+                </span>
+            {% endif %}
+            <span class="linktree-editorial-portrait-caption">A portrait / {{ name.title() }}</span>
+        </div>
+
+        <div class="linktree-editorial-copy">
+            <p class="linktree-editorial-kicker">SOCIAL / STREAMING / ELSEWHERE</p>
+            <h1 id="linktree-editorial-title">Across<br><em>the web.</em></h1>
+            <p class="linktree-editorial-name">{{ name.title() }}</p>
+            {% if config.handle %}
+                <p class="linktree-editorial-handle">{{ config.handle }}</p>
+            {% endif %}
+            {% if config.bio %}
+                <p class="linktree-editorial-bio">{{ config.bio }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="linktree-editorial-footer">
+        <span>ONE PLACE / MANY CONNECTIONS</span>
+        <span>FOLLOW THE THREAD &darr;</span>
+    </div>
+</header>

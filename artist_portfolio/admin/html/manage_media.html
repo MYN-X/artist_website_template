@@ -15,55 +15,27 @@
 {% block content %}
     <h1>Manage Media</h1>
 
-    <div class="section">
+    <div class="section streaming-section">
         <h3>Streaming Links and Social Links</h3>
         <p>Update the link for each streaming service.</p>
 
-        <label>Spotify</label>
-        <input id="spotify" type="text" placeholder="https://open.spotify.com/..." value="{{ streaming.get('spotify','') }}">
-
-        <label>SoundCloud</label>
-        <input id="soundcloud" type="text" placeholder="https://soundcloud.com/..." value="{{ streaming.get('soundcloud','') }}">
-
-        <label>YouTube Music</label>
-        <input id="youtubemusic" type="text" placeholder="https://music.youtube.com/..." value="{{ streaming.get('youtubemusic','') }}">
-
-        <label>Apple Music</label>
-        <input id="applemusic" type="text" placeholder="https://www.apple.com/apple-music/..." value="{{ streaming.get('applemusic','') }}">
-
-        <label>AudioMack</label>
-        <input id="audiomack" type="text" placeholder="https://www.audiomack.com/..." value="{{ streaming.get('audiomack','') }}">
-
-        <label>Bandcamp</label>
-        <input id="bandcamp" type="text" placeholder="https://bandcamp.com/..." value="{{ streaming.get('bandcamp','') }}">
-
-        <label>Amazon Music</label>
-        <input id="amazon" type="text" placeholder="https://music.amazon.com/..." value="{{ streaming.get('amazon','') }}">
-
-        <label>ITunes</label>
-        <input id="itunes" type="text" placeholder="https://itunes.com/..." value="{{ streaming.get('itunes','') }}">
-
-        <label>Google Play music</label>
-        <input id="gpm" type="text" placeholder="https://google.music.play.com/..." value="{{ streaming.get('gpm','') }}">
-
-        <label>Instagram</label>
-        <input id="instagram" type="text" placeholder="https://instagram.com/..." value="{{ streaming.get('instagram','') }}">
-
-        <label>Tiktok</label>
-        <input id="tiktok" type="text" placeholder="https://tiktok.com/..." value="{{ streaming.get('tiktok','') }}">
-
-        <label>facebook</label>
-        <input id="facebook" type="text" placeholder="https://facebook.com/..." value="{{ streaming.get('facebook','') }}">
-
-        <label>Youtube</label>
-        <input id="youtube" type="text" placeholder="https://youtube.com/..." value="{{ streaming.get('youtube','') }}">
-
-        <label>Thread</label>
-        <input id="thread" type="text" placeholder="https://thread.com/..." value="{{ streaming.get('thread','') }}">
-
-        <label>Twitter/X</label>
-        <input id="x" type="text" placeholder="https://x.com/..." value="{{ streaming.get('x','') }}">
-
+        <div class="streaming-links-grid">
+            <label class="media-field" for="spotify"><span>Spotify</span><input id="spotify" type="text" placeholder="https://open.spotify.com/..." value="{{ streaming.get('spotify','') }}"></label>
+            <label class="media-field" for="soundcloud"><span>SoundCloud</span><input id="soundcloud" type="text" placeholder="https://soundcloud.com/..." value="{{ streaming.get('soundcloud','') }}"></label>
+            <label class="media-field" for="youtubemusic"><span>YouTube Music</span><input id="youtubemusic" type="text" placeholder="https://music.youtube.com/..." value="{{ streaming.get('youtubemusic','') }}"></label>
+            <label class="media-field" for="applemusic"><span>Apple Music</span><input id="applemusic" type="text" placeholder="https://www.apple.com/apple-music/..." value="{{ streaming.get('applemusic','') }}"></label>
+            <label class="media-field" for="audiomack"><span>AudioMack</span><input id="audiomack" type="text" placeholder="https://www.audiomack.com/..." value="{{ streaming.get('audiomack','') }}"></label>
+            <label class="media-field" for="bandcamp"><span>Bandcamp</span><input id="bandcamp" type="text" placeholder="https://bandcamp.com/..." value="{{ streaming.get('bandcamp','') }}"></label>
+            <label class="media-field" for="amazon"><span>Amazon Music</span><input id="amazon" type="text" placeholder="https://music.amazon.com/..." value="{{ streaming.get('amazon','') }}"></label>
+            <label class="media-field" for="itunes"><span>iTunes</span><input id="itunes" type="text" placeholder="https://itunes.com/..." value="{{ streaming.get('itunes','') }}"></label>
+            <label class="media-field" for="gpm"><span>Google Play Music</span><input id="gpm" type="text" placeholder="https://google.music.play.com/..." value="{{ streaming.get('gpm','') }}"></label>
+            <label class="media-field" for="instagram"><span>Instagram</span><input id="instagram" type="text" placeholder="https://instagram.com/..." value="{{ streaming.get('instagram','') }}"></label>
+            <label class="media-field" for="tiktok"><span>TikTok</span><input id="tiktok" type="text" placeholder="https://tiktok.com/..." value="{{ streaming.get('tiktok','') }}"></label>
+            <label class="media-field" for="facebook"><span>Facebook</span><input id="facebook" type="text" placeholder="https://facebook.com/..." value="{{ streaming.get('facebook','') }}"></label>
+            <label class="media-field" for="youtube"><span>YouTube</span><input id="youtube" type="text" placeholder="https://youtube.com/..." value="{{ streaming.get('youtube','') }}"></label>
+            <label class="media-field" for="thread"><span>Threads</span><input id="thread" type="text" placeholder="https://thread.com/..." value="{{ streaming.get('thread','') }}"></label>
+            <label class="media-field" for="x"><span>Twitter / X</span><input id="x" type="text" placeholder="https://x.com/..." value="{{ streaming.get('x','') }}"></label>
+        </div>
 
         <div style="margin-top:.6rem"><button class="save-btn save-links-btn" data-media-action="save-streaming">Save Streaming Links</button></div>
 
@@ -146,7 +118,7 @@
     <h3>Albums</h3>
     <p>Manage album entries shown on the media page.</p>
 
-    <div class="album-list" id="albumList">
+    <!-- <div class="album-list" id="albumList">
     {% for album in albums %}
     <div class="album-item">
         <input class="title" type="text" placeholder="Title" value="{{ album.title }}">
@@ -168,53 +140,112 @@
     <div style="margin-top:.6rem">
     <button class="save-btn add-album-btn" data-media-action="add-album">Add Album Row</button>
     </div>
-    </div>
+    </div> -->
 
-    <div class="album-list" id="albumList">
+    <div class="album-list section" id="albumList">
+        <div class="albums-container">
         {% if all_albums %}
             {% for album in all_albums %}
-            <div class="album-item" data-album-id="{{ album.id }}">
-                <input class="title" type="text" placeholder="Title" value="{{ album.album_name }}">
-                <input class="artist" type="text" placeholder="Artist" value="{{ album.artist_name }}">
-                <input class="title" type="date" placeholder="released date" value="{{ album.release_date }}">
-                <textarea name="description" id="description" placeholder="description" value="{{ album.description}}"></textarea>
-                <input class="title" type="file" placeholder="Cover Image">
-
-                <h3>Tracklist</h3>
-                <ol>
-                {% for track in album.tracklist %}
-                    <li>
-                    {{ track.track_name }}
-                    {% if track.duration %}
-                        ({{ track.duration }})
-                    {% endif %}
-                    </li>
-                {% else %}
-                    <li>No tracks available.</li>
-                {% endfor %}
-                </ol>
-
-                <h3>Listen</h3>
-                <ul>
-                {% for link in album.streaming_links %}
-                    <li>
-                    <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
-                        {{ link.platform }}
-                    </a>
-                    </li>
-                {% else %}
-                    <li>No streaming links available.</li>
-                {% endfor %}
-                </ul>
-            </div>
-
-            <button class="save-btn remove-album-btn" >Remove</button>
-            <button class="save-btn save-album-btn" > update Album</button>
+            <details class="album-item accordion" close data-album-id="{{ album.id }}">
+                <p>album id: {{album.id}} </p>
+                <summary><span class="accordion__title">{{ album.album_name }}</span></summary> 
+                    <div >
+                        <label class="field">
+                            <span>Album title</span>
+                            <input class="album-name" type="text" placeholder="Title" value="{{ album.album_name }}">
+                        </label>
+                        <label class="field">
+                            <span>Artist</span>
+                            <input class="artist-name" type="text" placeholder="Artist" value="{{ album.artist_name }}">
+                        </label>
+                        <label class="field">
+                            <span>Release date</span>
+                            <input class="release-date" type="date" placeholder="released date" value="{{ album.release_date }}">
+                        </label>
+                        <label class="field field--full">
+                            <span>Description</span>
+                            <textarea class="description" name="description" id="description" placeholder="description" value="{{ album.description}}"></textarea>
+                        </label>
+                        <label class="field">
+                            <span>Cover image</span>
+                            <input class="cover-image" type="file" placeholder="Cover Image">
+                        </label>
+        
+                        <h3>Tracklist</h3>
+                        <section class="album-form__section tracklist-container">
+                            <ul style="list-style: none;">
+                            {% for track in album.tracklist %}
+                            <details class="accordion track-row" open>
+                                <summary><span class="accordion__title">{{track.track_name}}</span></summary>
+                                <li>
+                                    <label class="field">
+                                        <input class="track-number" type="number" value="{{track.track_number}}" inputmode="numeric" placeholder="track number">
+                                    </label>
+                                    <label class="field">
+                                        <input class="track-name" type="text" value="{{ track.track_name }}" placeholder="track name">
+                                    </label>
+                                    {% if track.duration %}
+                                        <label class="field">
+                                            <input class="track-duration" type="text" value="{{ track.duration }}" placeholder="duration">
+                                        </label>
+                                    {% endif %}
+                                </li>
+                            </details>
+                            {% else %}
+                                <li>No tracks available.</li>
+                            {% endfor %}
+                            </ul>
+                        </section>
+        
+                        <h3>Listen</h3>
+                        <section class="album-form__section links-container">
+                            {% for link in album.streaming_links %}
+                            <details class="accordion link" open>
+                                <summary><span class="accordion__title">{{ link.platform }}</span></summary>
+                                <ul style="list-style: none;">
+                                    <li>
+                                            <input class="platform-name" type="text" value="{{ link.platform }}" placeholder="platform">
+                                            <input class="platform-url" type="text" value="{{ link.url }}" placeholder="url">
+                                    </li>
+                                    </ul>
+                            </details>
+                            {% else %}
+                            <ul style="list-style: none;">
+                                    <li style="list-style: none;">No streaming links available.</li>
+                            </ul>
+                                {% endfor %}
+                        </section>
+                <button class="save-btn danger remove-album-btn" data-media-action="remove-album">Remove</button>
+                <button class="save-btn update-album-btn" data-media-action="update-album">Update Album</button>
+                    </div>
+                </details>
             {% endfor %}
         {% else %}
-            <p>No albums found.</p>
+            <p class="no-albums">No albums found.</p>
+        {% endif %}
+        </div>
+
+        {% if album_pagination.pages > 1 %}
+        <nav class="album-pagination" aria-label="Album pages">
+            {% if album_pagination.has_prev %}
+            <a class="album-page-link" href="{{ url_for('admin_media.manage_media', page=album_pagination.prev_num) }}#albumList" rel="prev">Previous</a>
+            {% else %}
+            <span class="album-page-link disabled" aria-disabled="true">Previous</span>
+            {% endif %}
+
+            <span class="album-page-status" aria-current="page">
+                Page {{ album_pagination.page }} of {{ album_pagination.pages }}
+            </span>
+
+            {% if album_pagination.has_next %}
+            <a class="album-page-link" href="{{ url_for('admin_media.manage_media', page=album_pagination.next_num) }}#albumList" rel="next">Next</a>
+            {% else %}
+            <span class="album-page-link disabled" aria-disabled="true">Next</span>
+            {% endif %}
+        </nav>
         {% endif %}
 
+        <button class="add-album">Add Album</button>
     </div>
 
 

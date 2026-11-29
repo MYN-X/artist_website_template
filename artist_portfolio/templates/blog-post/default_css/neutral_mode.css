@@ -1,0 +1,351 @@
+/* =========================================================
+   BLOG POST — MONOLITH (NEUTRAL)
+   Contemporary minimalist slate & gold.
+   Neutral counterpart to blog-post.css (Onyx) and
+   blog_post_light_mode.css (Ivory). Pair with neutral_mode.css.
+
+   Same tokens as the other neutral pages:
+   --muted     0.72 opacity (was 0.66 in neutral_mode.css)
+   --gold-text #765D24      (was #80652A in neutral_mode.css)
+
+   Design direction:
+   - Cool slate-grey foundations
+   - Restrained gold accents (quiet glows, soft fills)
+   - Flat, understated surfaces; tighter corner radii
+   - Subtle borders and shadows
+   - Long-form body copy is darker than --muted for comfortable
+     reading at length
+========================================================= */
+
+:root {
+  color-scheme: light;
+
+  /* Gold accent */
+  --gold:        #B99B56;
+  --gold-bright: #D0B46F;
+  --gold-text:   #765D24;
+  --gold-soft:   rgba(185, 155, 86, 0.12);
+  --gold-glow:   rgba(185, 155, 86, 0.18);
+  --on-gold:     #252A30;
+
+  /* Slate surfaces */
+  --page:        #DDE1E6;
+  --surface:     #F0F2F4;
+  --surface2:    #E4E7EB;
+  --paper:       #F7F8F9;
+
+  /* Typography */
+  --text:        #252A30;
+  --muted:       rgba(37, 42, 48, 0.72);
+
+  /* Borders and depth */
+  --line:        rgba(82, 101, 121, 0.18);
+  --shadow:      rgba(37, 42, 48, 0.07);
+  --shadow2:     rgba(37, 42, 48, 0.12);
+
+  /* Translucent surfaces */
+  --glass:        rgba(221, 225, 230, 0.92);
+  --glass-strong: rgba(240, 242, 244, 0.98);
+  --panel:        rgba(240, 242, 244, 0.96);
+}
+
+/* =========================
+   HERO
+========================= */
+.post-hero {
+  position: relative;
+  z-index: 2;
+  padding: 5rem 5% 2.4rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+
+  background:
+    radial-gradient(circle at 50% 30%, rgba(185, 155, 86, 0.09), transparent 52%),
+    linear-gradient(180deg, rgba(221, 225, 230, 0.90), rgba(221, 225, 230, 0.76));
+  border-bottom: 1px solid var(--line);
+  border-radius: 20px;
+  margin-top: 2rem;
+  overflow: hidden;
+  box-shadow: 0 14px 40px var(--shadow);
+}
+
+/* restrained gold highlight behind title */
+.post-hero::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  transform: translate(-50%, -50%);
+  width: min(520px, 86vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 999px;
+  z-index: -1;
+
+  background: radial-gradient(circle at 50% 50%, rgba(185, 155, 86, 0.13), transparent 50%);
+  filter: blur(1px);
+}
+
+/* =========================
+   META + SHARE
+========================= */
+.post-meta {
+  color: var(--muted);
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.share-buttons {
+  display: flex;
+  gap: 0.6rem;
+  margin-left: auto;
+}
+
+.share-buttons a,
+.share-buttons button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  text-decoration: none;
+  background: rgba(240, 242, 244, 0.70);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.share-buttons a:hover,
+.share-buttons button:hover {
+  transform: translateY(-2px);
+  background: rgba(185, 155, 86, 0.18);
+  border-color: rgba(185, 155, 86, 0.55);
+  color: var(--text);
+  box-shadow: 0 8px 20px var(--shadow);
+}
+
+/* =========================
+   TITLE
+========================= */
+.post-title {
+  font-size: clamp(1.8rem, 4vw, 3.1rem);
+  color: var(--text);
+  margin-bottom: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.post-title::after {
+  content: "";
+  display: block;
+  width: 92px;
+  height: 2px;
+  margin: 1rem auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* =========================
+   CONTENT
+   Long-form reading text: darker than --muted
+   so body copy stays comfortable at length.
+========================= */
+.post-content {
+  max-width: 900px;
+  margin: 1.6rem auto 0;
+  padding: 2rem;
+  color: rgba(37, 42, 48, 0.86);
+  line-height: 1.9;
+  font-size: 1.05rem;
+
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow:
+    0 14px 40px var(--shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* very subtle corner highlight */
+.post-content::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background: radial-gradient(circle at 20% 20%, rgba(185, 155, 86, 0.07), transparent 55%);
+  pointer-events: none;
+}
+
+.post-content h2,
+.post-content h3 {
+  color: var(--text);
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  margin: 1.8rem 0 0.85rem;
+}
+
+/* links inside body text: deep gold for contrast */
+.post-content a {
+  color: var(--gold-text);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(118, 93, 36, 0.40);
+  transition: border-bottom-color 0.18s ease, color 0.18s ease;
+}
+
+.post-content a:hover {
+  color: #5C4819;
+  border-bottom-color: #5C4819;
+}
+
+.post-content blockquote {
+  margin: 1.5rem 0;
+  padding: 1.2rem 1.3rem;
+  border-left: 3px solid var(--gold);
+  background: var(--gold-soft);
+  border-radius: 14px;
+  color: rgba(37, 42, 48, 0.86);
+}
+
+/* =========================
+   AUTHOR BOX
+========================= */
+.author-box {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+
+  background: var(--surface);
+  padding: 1.2rem;
+  border-radius: 18px;
+  margin-top: 2rem;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px var(--shadow);
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* very subtle corner highlight */
+.author-box::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background: radial-gradient(circle at 20% 20%, rgba(185, 155, 86, 0.07), transparent 58%);
+  pointer-events: none;
+}
+
+.author-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  flex-shrink: 0;
+
+  background:
+    radial-gradient(circle at 50% 50%, rgba(185, 155, 86, 0.16), transparent 60%),
+    var(--surface2);
+  border: 1px solid rgba(185, 155, 86, 0.50);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  color: var(--gold-text);
+  font-size: 1.1rem;
+  box-shadow:
+    0 0 10px rgba(185, 155, 86, 0.14),
+    0 8px 20px var(--shadow2);
+}
+
+/* =========================
+   RELATED POSTS
+========================= */
+.related-posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.2rem;
+  margin-top: 2rem;
+}
+
+.related-posts .post-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px var(--shadow);
+  backdrop-filter: blur(12px);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.related-posts .post-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(185, 155, 86, 0.50);
+  box-shadow:
+    0 14px 32px var(--shadow2),
+    0 0 12px rgba(185, 155, 86, 0.08);
+}
+
+/* =========================
+   MOBILE NAV SUPPORT
+========================= */
+.h-menu {
+  display: none;
+  cursor: pointer;
+  font-size: 1.4rem;
+  color: var(--text);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .post-hero {
+    padding: 3.4rem 1.25rem 2rem;
+    border-radius: 18px;
+  }
+
+  .post-content {
+    padding: 1.4rem 1.2rem;
+    font-size: 0.98rem;
+    line-height: 1.8;
+  }
+
+  .author-box {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .post-meta {
+    font-size: 0.78rem;
+  }
+
+  .post-title {
+    letter-spacing: 0.04em;
+  }
+
+  .share-buttons {
+    margin-left: 0;
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  body { font-size: 14px; }
+  .post-content { padding: 1.2rem 1rem; }
+}

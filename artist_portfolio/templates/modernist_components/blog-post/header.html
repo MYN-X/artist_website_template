@@ -1,0 +1,25 @@
+<header class="blog-post-editorial-header" aria-labelledby="blog-post-title">
+    <div class="blog-post-masthead">
+        <a class="blog-post-back-link" href="{{ url_for('all_blogs.index') }}">
+            <span aria-hidden="true">&larr;</span> Journal index
+        </a>
+        <span>{{ name.title() }} / JOURNAL</span>
+    </div>
+
+    <div class="blog-post-hero">
+        <div class="blog-post-title-block">
+            <p class="blog-post-kicker">FIELD NOTES / {{ blog.date.strftime('%Y') if blog.date else 'ARCHIVE' }}</p>
+            <h1 id="blog-post-title">{{ blog.title }}</h1>
+        </div>
+        <p class="blog-post-deck">{{ blog.excerpt }}</p>
+    </div>
+
+    <div class="blog-post-meta">
+        <time datetime="{{ blog.date.isoformat() if blog.date else '' }}">
+            {{ blog.date.strftime('%B %d, %Y') if blog.date else 'Recent transmission' }}
+        </time>
+        <span class="blog-post-meta-divider" aria-hidden="true">/</span>
+        <span id="readingTime">{{ blog.reading_time or "" }} min read</span>
+        <span class="blog-post-author">BY {{ name.title() }}</span>
+    </div>
+</header>

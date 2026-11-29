@@ -1,0 +1,35 @@
+<section class="about-testimonials-editorial" aria-labelledby="about-testimonials-title">
+    <div class="about-testimonials-heading">
+        <div>
+            <p class="about-testimonials-kicker">IN GOOD COMPANY / VOICES FROM THE SCENE</p>
+            <h2 id="about-testimonials-title">Kind words,<br>lasting echoes.</h2>
+        </div>
+        <span class="about-testimonials-count">
+            {{ "%02d"|format(testimonials|length) }} / NOTES
+        </span>
+    </div>
+
+    {% if testimonials %}
+        <div class="about-testimonials-grid">
+            {% for item in testimonials %}
+                <figure class="about-testimonial">
+                    <span class="about-testimonial-mark" aria-hidden="true">“</span>
+                    <blockquote>{{ item.testimonial }}</blockquote>
+                    <figcaption>
+                        <span class="about-testimonial-rule" aria-hidden="true"></span>
+                        {% if item.artist_social %}
+                            <a href="{{ item.artist_social }}" target="_blank" rel="noopener noreferrer">
+                                {{ item.artist_name }}
+                                <span class="about-testimonial-link-mark" aria-hidden="true">&nearr;</span>
+                            </a>
+                        {% else %}
+                            <span class="about-testimonial-author">{{ item.artist_name }}</span>
+                        {% endif %}
+                    </figcaption>
+                </figure>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="about-testimonials-empty">No testimonials have been added yet.</p>
+    {% endif %}
+</section>

@@ -1,0 +1,16 @@
+<aside class="contact-editorial-sidebar" aria-labelledby="contact-sidebar-title">
+    <p class="contact-fragment-kicker">BEFORE YOU WRITE / 02</p>
+    <h3 id="contact-sidebar-title">A useful starting point</h3>
+    <p class="contact-sidebar-copy">
+        If you’re reaching out about a feature or production, include a short brief with your vision and timeline.
+    </p>
+
+    <div class="contact-sidebar-rule" aria-hidden="true"></div>
+    <h4>Other correspondence</h4>
+    {% if email %}
+        <a class="contact-sidebar-email" href="mailto:{{ email }}">{{ email }} <span aria-hidden="true">&nearr;</span></a>
+        <p class="contact-sidebar-note">Email to check availability for meetings.</p>
+    {% else %}
+        <p class="contact-sidebar-note">Email contact details are not currently listed.</p>
+    {% endif %}
+</aside>

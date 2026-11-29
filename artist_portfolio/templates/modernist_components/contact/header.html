@@ -1,0 +1,27 @@
+<header class="contact-editorial-hero" aria-labelledby="contact-editorial-title">
+    <div class="contact-editorial-masthead">
+        <span>CONTACT / CORRESPONDENCE</span>
+        <span>{{ name.title() if name else 'The artist' }}</span>
+    </div>
+
+    <div class="contact-editorial-main">
+        <div class="contact-editorial-heading">
+            <p class="contact-editorial-kicker">PROJECTS / IDEAS / COLLABORATIONS</p>
+            <h1 id="contact-editorial-title">Start a<br><em>conversation</em></h1>
+        </div>
+
+        <aside class="contact-editorial-note">
+            <span class="contact-editorial-index" aria-hidden="true">01</span>
+            <p>
+                Tell me about your project and preferred timeline. I'll respond
+                with availability and next steps.
+            </p>
+            <span class="contact-editorial-signoff">A NOTE TO {{ name if name else 'THE ARTIST' }}</span>
+        </aside>
+    </div>
+
+    <div class="contact-editorial-footer">
+        <span>ARTIST / {{ name.title() if name else 'CONTACT' }}</span>
+        <span>BEGIN A CORRESPONDENCE &darr;</span>
+    </div>
+</header>

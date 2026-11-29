@@ -60,33 +60,16 @@ if (hamburger && navLinks) {
   if (slides.length === 0) return;
 
   let index = 0;
-  let isTransitioning = false;
-
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
 
-  const getGap = () => {
-    const style = window.getComputedStyle(track);
-    const gap = style.columnGap || style.gap || "0";
-    return parseFloat(gap);
-  };
-
-  const getSlideWidth = () => {
-    if (!slides[0]) return 0;
-    return slides[0].offsetWidth || 260;
-  };
-
-  const getScrollLeft = (i) => {
-    const gap = getGap();
-    const slideWidth = getSlideWidth();
-    return i * (slideWidth + gap);
-  };
+  const getScrollLeft = (i) => slides[i].offsetLeft - slides[0].offsetLeft;
 
   const getCurrentIndex = () => {
-    const gap = getGap();
-    const slideWidth = getSlideWidth();
-    const step = slideWidth + gap;
-    if (step === 0) return 0;
-    return Math.round(viewport.scrollLeft / step);
+    return slides.reduce((closestIndex, slide, slideIndex) => {
+      const currentDistance = Math.abs(slides[closestIndex].offsetLeft - slides[0].offsetLeft - viewport.scrollLeft);
+      const slideDistance = Math.abs(slide.offsetLeft - slides[0].offsetLeft - viewport.scrollLeft);
+      return slideDistance < currentDistance ? slideIndex : closestIndex;
+    }, 0);
   };
 
   const updateUI = () => {

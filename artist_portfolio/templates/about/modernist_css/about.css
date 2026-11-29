@@ -1,0 +1,544 @@
+.about-editorial-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    width: min(100% - 3rem, 1440px);
+    min-height: min(720px, calc(100vh - 76px));
+    flex-direction: column;
+    justify-content: space-between;
+    margin: 0 auto;
+    padding: clamp(1.25rem, 4vw, 3.5rem) 0;
+    overflow: hidden;
+    color: #202a33;
+}
+
+.about-editorial-hero::before {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    right: -0.04em;
+    color: rgba(32, 42, 51, 0.035);
+    content: "01";
+    font-family: "Bodoni 72", Didot, "Times New Roman", serif;
+    font-size: clamp(18rem, 50vw, 48rem);
+    font-weight: 700;
+    line-height: 0.7;
+    transform: translateY(-48%);
+    pointer-events: none;
+}
+
+.about-editorial-masthead,
+.about-editorial-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: #68727a;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.about-editorial-masthead {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(32, 42, 51, 0.2);
+}
+
+.about-editorial-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.6fr);
+    align-items: end;
+    gap: clamp(2rem, 8vw, 8rem);
+    padding: clamp(4rem, 11vh, 8rem) 0;
+}
+
+.about-editorial-heading {
+    min-width: 0;
+}
+
+.about-editorial-kicker {
+    margin: 0 0 clamp(1rem, 2vw, 1.75rem);
+    color: #315b74;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+}
+
+.about-editorial-heading h1 {
+    max-width: 10ch;
+    margin: 0;
+    color: #202a33;
+    font-family: "Bodoni 72", Didot, "Times New Roman", serif;
+    font-size: clamp(4rem, 11.5vw, 10.5rem);
+    font-weight: 700;
+    line-height: 0.82;
+    letter-spacing: -0.065em;
+    overflow-wrap: anywhere;
+}
+
+.about-editorial-aside {
+    position: relative;
+    max-width: 25rem;
+    padding: 1.5rem 0 0 1.5rem;
+    border-top: 3px solid #315b74;
+}
+
+.about-editorial-index {
+    display: block;
+    margin-bottom: 1rem;
+    color: #315b74;
+    font-family: "Bodoni 72", Didot, "Times New Roman", serif;
+    font-size: 1.1rem;
+    font-style: italic;
+}
+
+.about-editorial-brief {
+    margin: 0;
+    color: #39454d;
+    font-family: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+    font-size: clamp(1.2rem, 2vw, 1.65rem);
+    line-height: 1.5;
+}
+
+.about-editorial-byline {
+    display: block;
+    margin-top: 1.5rem;
+    color: #68727a;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.about-editorial-footer {
+    padding-top: 1rem;
+    border-top: 1px solid rgba(32, 42, 51, 0.2);
+}
+
+.about-bio-editorial {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.25fr);
+    gap: clamp(2.5rem, 8vw, 8rem);
+    width: min(100% - 3rem, 1280px);
+    margin: 0 auto clamp(4rem, 9vw, 8rem);
+    padding: clamp(2.5rem, 7vw, 6rem) 0;
+    border-top: 1px solid rgba(32, 42, 51, 0.2);
+}
+
+.about-bio-intro {
+    align-self: start;
+    position: sticky;
+    top: 7rem;
+}
+
+.about-bio-kicker,
+.about-bio-label {
+    margin: 0;
+    color: #315b74;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.about-bio-intro h2 {
+    margin: 1.25rem 0 0;
+    color: #202a33;
+    font-family: "Bodoni 72", Didot, "Times New Roman", serif;
+    font-size: clamp(2.6rem, 5vw, 5rem);
+    font-weight: 600;
+    line-height: 0.94;
+    letter-spacing: -0.05em;
+}
+
+.about-bio-deck {
+    max-width: 29ch;
+    margin: 1.5rem 0 0;
+    color: #68727a;
+    font-family: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+    font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+    line-height: 1.55;
+}
+
+.about-bio-stories {
+    border-top: 1px solid rgba(32, 42, 51, 0.2);
+}
+
+.about-bio-story {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: clamp(1rem, 2.5vw, 2rem);
+    padding: clamp(1.5rem, 3.5vw, 3rem) 0;
+    border-bottom: 1px solid rgba(32, 42, 51, 0.2);
+}
+
+.about-bio-number {
+    color: #315b74;
+    font-family: "Bodoni 72", Didot, "Times New Roman", serif;
+    font-size: 1.15rem;
+    font-style: italic;
+}
+
+.about-bio-story h3 {
+    margin: 0.65rem 0 0;
+    color: #202a33;
+    font-family: "Bodoni 72", Didot, "Times New Roman", serif;
+    font-size: clamp(1.7rem, 3.5vw, 3rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.035em;
+}
+
+.about-bio-copy {
+    max-width: 58ch;
+    margin: 1rem 0 0;
+    color: #4f5b63;
+    font-family: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+    font-size: clamp(1rem, 1.35vw, 1.15rem);
+    line-height: 1.8;
+}
+
+.about-bio-empty {
+    margin: 0;
+    padding: 1.5rem 0;
+    color: #68727a;
+    font-family: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+    font-size: 1.1rem;
+}
+
+.about-timeline-editorial {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.25fr);
+    gap: clamp(2.5rem, 8vw, 8rem);
+    width: min(100% - 3rem, 1280px);
+    margin: 0 auto clamp(4rem, 9vw, 8rem);
+    padding: clamp(2.5rem, 7vw, 6rem) 0;
+    border-top: 1px solid rgba(32, 42, 51, 0.2);
+}
+
+.about-timeline-heading {
+    align-self: start;
+    position: sticky;
+    top: 7rem;
+}
+
+.about-timeline-kicker {
+    margin: 0;
+    color: #315b74;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.about-timeline-heading h2 {
+    margin: 1.25rem 0 0;
+    color: #202a33;
+    font-family: "Bodoni 72", Didot, "Times New Roman", serif;
+    font-size: clamp(2.6rem, 5vw, 5rem);
+    font-weight: 600;
+    line-height: 0.94;
+    letter-spacing: -0.05em;
+}
+
+.about-timeline-deck {
+    max-width: 29ch;
+    margin: 1.5rem 0 0;
+    color: #68727a;
+    font-family: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+    font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+    line-height: 1.55;
+}
+
+.about-timeline-list {
+    position: relative;
+    border-top: 1px solid rgba(32, 42, 51, 0.2);
+}
+
+.about-timeline-entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: 5.5rem 1rem minmax(0, 1fr) 2rem;
+    align-items: start;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+    padding: clamp(1.4rem, 3vw, 2.4rem) 0;
+    border-bottom: 1px solid rgba(32, 42, 51, 0.2);
+}
+
+.about-timeline-year {
+    color: #315b74;
+    font-family: "Bodoni 72", Didot, "Times New Roman", serif;
+    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+}
+
+.about-timeline-marker {
+    position: relative;
+    width: 0.65rem;
+    height: 0.65rem;
+    margin-top: 0.35rem;
+    border: 1px solid #315b74;
+    border-radius: 50%;
+    background: #f5f2ea;
+}
+
+.about-timeline-marker::before {
+    position: absolute;
+    top: 0.65rem;
+    left: 50%;
+    height: calc(100% + clamp(1.4rem, 3vw, 2.4rem));
+    border-left: 1px solid rgba(49, 91, 116, 0.32);
+    content: "";
+}
+
+.about-timeline-entry:last-child .about-timeline-marker::before {
+    display: none;
+}
+
+.about-timeline-description {
+    max-width: 55ch;
+    margin: 0;
+    color: #4f5b63;
+    font-family: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+    font-size: clamp(1rem, 1.35vw, 1.15rem);
+    line-height: 1.75;
+}
+
+.about-timeline-number {
+    justify-self: end;
+    color: #8a9295;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+}
+
+.about-timeline-empty {
+    margin: 0;
+    padding: 1.5rem 0;
+    color: #68727a;
+    font-family: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+    font-size: 1.1rem;
+}
+
+.about-testimonials-editorial {
+    width: min(100% - 3rem, 1280px);
+    margin: 0 auto clamp(4rem, 9vw, 8rem);
+    padding: clamp(2.5rem, 7vw, 6rem) 0;
+    border-top: 1px solid rgba(32, 42, 51, 0.2);
+}
+
+.about-testimonials-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.about-testimonials-kicker {
+    margin: 0;
+    color: #315b74;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.about-testimonials-heading h2 {
+    margin: 1.2rem 0 0;
+    color: #202a33;
+    font-family: "Bodoni 72", Didot, "Times New Roman", serif;
+    font-size: clamp(2.8rem, 6vw, 6rem);
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+}
+
+.about-testimonials-count {
+    padding-bottom: 0.4rem;
+    color: #68727a;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+}
+
+.about-testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid rgba(32, 42, 51, 0.2);
+    border-left: 1px solid rgba(32, 42, 51, 0.2);
+}
+
+.about-testimonial {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 18rem;
+    flex-direction: column;
+    margin: 0;
+    padding: clamp(1.5rem, 3vw, 3rem);
+    border-right: 1px solid rgba(32, 42, 51, 0.2);
+    border-bottom: 1px solid rgba(32, 42, 51, 0.2);
+    background: rgba(255, 255, 255, 0.32);
+    transition: background-color 180ms ease;
+}
+
+.about-testimonial:hover {
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.about-testimonial-mark {
+    color: #315b74;
+    font-family: "Bodoni 72", Didot, "Times New Roman", serif;
+    font-size: 4rem;
+    line-height: 0.75;
+}
+
+.about-testimonial blockquote {
+    flex: 1;
+    margin: 1rem 0 2rem;
+    color: #29353d;
+    font-family: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+    font-size: clamp(1.25rem, 2vw, 1.8rem);
+    line-height: 1.45;
+}
+
+.about-testimonial figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: #68727a;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.about-testimonial-rule {
+    width: 1.5rem;
+    height: 1px;
+    flex: 0 0 auto;
+    background: #315b74;
+}
+
+.about-testimonial figcaption a,
+.about-testimonial-author {
+    color: #202a33;
+    text-decoration: none;
+}
+
+.about-testimonial figcaption a:hover {
+    color: #315b74;
+}
+
+.about-testimonial-link-mark {
+    margin-left: 0.3rem;
+    color: #315b74;
+}
+
+.about-testimonials-empty {
+    margin: 0;
+    padding: 2rem 0;
+    border-top: 1px solid rgba(32, 42, 51, 0.2);
+    border-bottom: 1px solid rgba(32, 42, 51, 0.2);
+    color: #68727a;
+    font-family: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+    font-size: 1.15rem;
+}
+
+@media (max-width: 760px) {
+    .about-editorial-hero {
+        width: min(100% - 2rem, 1440px);
+        min-height: min(680px, calc(100svh - 68px));
+    }
+
+    .about-editorial-grid {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: clamp(2.5rem, 7vh, 4rem);
+        padding: clamp(4rem, 10vh, 6rem) 0;
+    }
+
+    .about-editorial-heading h1 {
+        max-width: 9ch;
+        font-size: clamp(4rem, 17vw, 7rem);
+    }
+
+    .about-editorial-aside {
+        width: min(85%, 28rem);
+        justify-self: end;
+    }
+
+    .about-bio-editorial {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        width: min(100% - 2rem, 1280px);
+    }
+
+    .about-bio-intro {
+        position: static;
+    }
+
+    .about-timeline-editorial {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        width: min(100% - 2rem, 1280px);
+    }
+
+    .about-timeline-heading {
+        position: static;
+    }
+
+    .about-testimonials-editorial {
+        width: min(100% - 2rem, 1280px);
+    }
+
+    .about-testimonial {
+        min-height: 15rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-editorial-masthead,
+    .about-editorial-footer {
+        font-size: 0.55rem;
+        letter-spacing: 0.1em;
+    }
+
+    .about-editorial-masthead span:last-child,
+    .about-editorial-footer span:last-child {
+        text-align: right;
+    }
+
+    .about-editorial-heading h1 {
+        font-size: clamp(3.5rem, 18vw, 5rem);
+    }
+
+    .about-editorial-aside {
+        width: 100%;
+        padding-left: 1rem;
+    }
+
+    .about-testimonials-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .about-testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+}

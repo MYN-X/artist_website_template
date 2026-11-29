@@ -14,7 +14,27 @@
 
   {# Global CSS (site-wide) #}
   {% block global_css %}
-    <link rel="stylesheet" href="{{ url_for('home.static', filename='index.css') }}">
+
+  {% if default_ui %}
+    {% if theme == "light-mode" %}
+      <link rel="stylesheet" href="{{ url_for('home.static', filename='default_css/light_mode.css' ) }}">
+    {% elif theme == "dark-mode" %}
+      <link rel="stylesheet" href="{{ url_for('home.static', filename='default_css/index.css' ) }}">
+    {% elif theme == "neutral-mode" %}
+      <link rel="stylesheet" href="{{ url_for('home.static', filename='default_css/neutral_mode.css' ) }}">
+    {% endif %}
+  {% endif %}
+
+  {% if modernist_ui %}
+    {% if theme == "light-mode" %}
+      <link rel="stylesheet" href="{{ url_for('home.static', filename='modernist_css/index.css') }}">
+    {% elif theme == "dark-mode" %}
+      <link rel="stylesheet" href="{{ url_for('home.static', filename='modernist_css/index.css') }}">
+    {% else %}
+      
+    {% endif %}
+  {% endif %}
+  
   {% endblock %}
 
   {# Page CSS (optional per page) #}

@@ -308,6 +308,51 @@ const ga4Input = document.getElementById("ga4-id");
 const ga4SaveBtn = document.getElementById("ga4-save-btn");
 const ga4Message = document.getElementById("ga4-message");
 
+const appearanceSaveBtn = document.getElementById("appearance-save-btn");
+const appearanceMessage = document.getElementById("appearance-message");
+const themeSelect = document.getElementById("theme-select");
+
+if (appearanceSaveBtn) {
+    appearanceSaveBtn.addEventListener("click", async () => {
+        const selectedUi = document.querySelector('input[name="ui-choice"]:checked');
+        if (!selectedUi) {
+            appearanceMessage.textContent = "Please choose a UI.";
+            appearanceMessage.style.color = "#ff9e9e";
+            return;
+        }
+
+        appearanceSaveBtn.disabled = true;
+        appearanceMessage.textContent = "";
+
+        try {
+            const response = await fetch("/update/appearance", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": document.querySelector('meta[name="csrf-token"]').content
+                },
+                body: JSON.stringify({
+                    ui: selectedUi.value,
+                    theme: themeSelect.value
+                })
+            });
+            const data = await response.json();
+
+            appearanceMessage.textContent = data.message || "Appearance updated.";
+            appearanceMessage.style.color = response.ok ? "#86efac" : "#ff9e9e";
+            if (response.ok) {
+                showNotification("Success", data.message);
+            }
+        } catch (error) {
+            appearanceMessage.textContent = "Unable to update portfolio appearance.";
+            appearanceMessage.style.color = "#ff9e9e";
+            showNotification("Error", "Unable to update portfolio appearance.");
+        } finally {
+            appearanceSaveBtn.disabled = false;
+        }
+    });
+}
+
 if (ga4SaveBtn) {
     ga4SaveBtn.addEventListener("click", async () => {
         const ga4MeasurementId = ga4Input.value.trim();

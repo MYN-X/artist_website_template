@@ -1,0 +1,93 @@
+<section class="gallery-content-editorial" aria-labelledby="gallery-content-title">
+    <header class="gallery-content-heading">
+        <div>
+            <p class="gallery-content-kicker">THE VISUAL INDEX / {{ "%02d"|format((images|length) + (videos|length)) }} WORKS</p>
+            <h2 id="gallery-content-title">Collected<br><em>moments</em></h2>
+        </div>
+        <p class="gallery-content-intro">
+            Browse photographs and moving images. Select a work to view it in detail.
+        </p>
+    </header>
+
+    <nav class="gallery-editorial-filters" id="filters" aria-label="Filter gallery items">
+        <span class="gallery-filter-label">View by format</span>
+        <div class="gallery-filter-options">
+            <button class="filter-btn active" type="button" data-filter="all">All works</button>
+            <button class="filter-btn" type="button" data-filter="images">Images <span>{{ images|length }}</span></button>
+            <button class="filter-btn" type="button" data-filter="videos">Video <span>{{ videos|length }}</span></button>
+        </div>
+    </nav>
+
+    <div class="gallery-editorial-grid" id="galleryGrid">
+        {% for image in images %}
+            <button
+                class="thumb gallery-editorial-tile gallery-image-tile"
+                type="button"
+                data-type="images"
+                data-title="{{ image.title or 'Gallery image' }}"
+                data-src="{{ image.cloud_url }}"
+                aria-label="View image: {{ image.title or 'Gallery image' }}">
+                <img
+                    src="{{ image.cloud_url }}"
+                    alt="{{ image.title or 'Gallery image' }}"
+                    loading="lazy">
+                <span class="gallery-tile-caption">
+                    <span>{{ image.title or 'Untitled image' }}</span>
+                    <span class="gallery-tile-kind">IMAGE / {{ "%02d"|format(loop.index) }}</span>
+                </span>
+            </button>
+        {% endfor %}
+
+        {% for video in videos %}
+            {% if video.video_id %}
+                <button
+                    class="thumb gallery-editorial-tile gallery-video-tile"
+                    type="button"
+                    data-type="videos"
+                    data-title="{{ video.title or 'Gallery video' }}"
+                    data-video="{{ video.video_id }}"
+                    aria-label="Play video: {{ video.title or 'Gallery video' }}">
+                    <span class="gallery-video-index">MOVING IMAGE / {{ "%02d"|format(loop.index) }}</span>
+                    <span class="gallery-video-play" aria-hidden="true">▶</span>
+                    <span class="gallery-tile-caption">
+                        <span>{{ video.title or 'Untitled video' }}</span>
+                        <span class="gallery-tile-kind">VIDEO / OPEN</span>
+                    </span>
+                </button>
+            {% else %}
+                <article class="gallery-editorial-tile gallery-video-tile gallery-video-unavailable">
+                    <span class="gallery-video-index">MOVING IMAGE / {{ "%02d"|format(loop.index) }}</span>
+                    <span class="gallery-tile-caption">
+                        <span>{{ video.title or 'Untitled video' }}</span>
+                        <span class="gallery-tile-kind">VIDEO / UNAVAILABLE</span>
+                    </span>
+                </article>
+            {% endif %}
+        {% endfor %}
+
+        {% if not images and not videos %}
+            <p class="gallery-editorial-empty">The visual archive is being assembled. Please return soon.</p>
+        {% endif %}
+    </div>
+</section>
+
+<div class="gallery-lightbox" id="lightbox" aria-hidden="true">
+    <div class="gallery-lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+        <div class="gallery-lightbox-toolbar">
+            <div>
+                <p class="gallery-lightbox-kicker">VISUAL ARCHIVE</p>
+                <h2 class="gallery-lightbox-title" id="lbTitle"></h2>
+            </div>
+            <div class="gallery-lightbox-controls">
+                <button class="gallery-lightbox-nav" type="button" id="prevBtn" aria-label="Previous item">&larr;</button>
+                <button class="gallery-lightbox-nav" type="button" id="nextBtn" aria-label="Next item">&rarr;</button>
+                <button class="gallery-lightbox-close" type="button" id="lbClose">Close <span aria-hidden="true">&times;</span></button>
+            </div>
+        </div>
+        <div class="gallery-lightbox-media" id="lbMedia"></div>
+        <aside class="gallery-lightbox-info" id="lbInfo">
+            <p class="gallery-lightbox-meta" id="lbMeta"></p>
+            <a href="#" id="lbExternal" target="_blank" rel="noopener noreferrer">Open source</a>
+        </aside>
+    </div>
+</div>

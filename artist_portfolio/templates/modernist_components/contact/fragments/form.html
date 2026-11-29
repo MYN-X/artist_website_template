@@ -1,0 +1,40 @@
+<div class="contact-form-editorial">
+    <div class="contact-form-heading">
+        <span class="contact-form-index" aria-hidden="true">01</span>
+        <div>
+            <p class="contact-fragment-kicker">YOUR MESSAGE</p>
+            <h3>Send a note</h3>
+        </div>
+    </div>
+
+    <form id="hireForm" class="hire-form-editorial" method="POST">
+        <div class="contact-form-row">
+            <div class="contact-field">
+                <label for="name">Your name</label>
+                <input id="name" name="name" type="text" placeholder="Full name" autocomplete="name" required>
+            </div>
+            <div class="contact-field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@domain.com" autocomplete="email" required>
+            </div>
+        </div>
+
+        <div class="contact-field contact-message-field">
+            <label for="message">Project brief</label>
+            <textarea id="message" name="message" placeholder="Tell me your goals, references, and any constraints..." required></textarea>
+        </div>
+
+        <div class="contact-form-submit-row">
+            <div class="contact-form-options">
+                <label class="contact-nda-option" for="nda">
+                    <input id="nda" name="nda" type="checkbox">
+                    <span>Request an NDA</span>
+                </label>
+                <p class="contact-response-note">Replies within 48 hours on business days.</p>
+            </div>
+            <button type="submit" class="contact-submit-button">
+                Send message <span aria-hidden="true">&rarr;</span>
+            </button>
+        </div>
+    </form>
+</div>

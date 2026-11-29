@@ -1,0 +1,13 @@
+<section class="blog-post-editorial-section" aria-label="Article">
+    <div class="blog-post-section-label" aria-hidden="true">
+        <span>01</span>
+        <span>THE STORY</span>
+    </div>
+    <article class="blog-post-editorial-content" id="postContent">
+        {{ html_content | safe }}
+    </article>
+    <footer class="blog-post-endmark">
+        <span aria-hidden="true">✳</span>
+        <a href="{{ url_for('all_blogs.index') }}">Return to the journal</a>
+    </footer>
+</section>

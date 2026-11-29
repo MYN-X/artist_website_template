@@ -1,0 +1,12 @@
+<header class="post-hero">
+    <div style="margin-bottom: 1rem;">
+        <a href="{{ url_for('all_blogs.index') }}" style="color: #a855f7; text-decoration: none;">← Back to Blog</a>
+    </div>
+    <h1 class="post-title">{{ blog.title }}</h1>
+        <div class="post-meta">
+            <span class="post-date">{{ blog.date.strftime('%B %d, %Y') if blog.date else 'Recent Transmission' }}</span>
+            <span>•</span>
+            <span id="readingTime">{{ blog.reading_time or "" }} min read</span>
+        </div>
+    <p style="color:#9ca3af;max-width:900px;font-style: italic;">{{ blog.excerpt }}</p>
+</header>

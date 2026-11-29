@@ -1,6 +1,6 @@
 from flask import render_template, Blueprint, request
 import logging
-from ..models import Blog, User, Client
+from ..models import Blog, User, Client, get_ui_appearance
 
 logging.basicConfig(level=logging.DEBUG)
 
@@ -37,11 +37,19 @@ def index():
     user = User.query.first()
     name = user.name.upper() if user else "ARTIST"
 
+    appearance = get_ui_appearance()
+    modernist_ui = appearance["modernist_ui"]
+    default_ui = appearance["default_ui"]
+    theme = appearance["theme"]
+
     return render_template(
         "blog.html",
         blogs=blogs,
         pagination=pagination,
         per_page=per_page,
         name=name,
-        ga_id=ga_id
+        ga_id=ga_id,
+        modernist_ui=modernist_ui,
+        default_ui=default_ui,
+        theme=theme,
     )

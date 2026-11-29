@@ -1,0 +1,147 @@
+:root {
+    color-scheme: dark;
+    --editorial-paper: #171b1e;
+    --editorial-ink: #f0ede6;
+    --editorial-muted: #b4bdc0;
+    --editorial-rule: rgba(232, 237, 237, 0.2);
+    --editorial-accent: #a7c8d8;
+    --editorial-surface: #202629;
+    --editorial-surface-raised: #282f33;
+}
+
+body {
+    background: var(--editorial-paper);
+    color: var(--editorial-ink);
+}
+
+.site-nav {
+    background: rgba(23, 27, 30, 0.96);
+}
+
+.site-nav .logo,
+.page h1,
+.page h2,
+.page h3,
+.name,
+.latest-album > h2,
+.latest-releases-heading h2,
+.release-title,
+.album-detail .album-title,
+.track-title,
+.latest-media-heading h2,
+.latest-media-title,
+.events-section > h2,
+.event-title h3 {
+    color: var(--editorial-ink);
+}
+
+.nav-links a:hover,
+.site-footer a:hover,
+.release-link:hover,
+.latest-media-all:hover {
+    color: #d3e6ee;
+}
+
+.short-about {
+    background: var(--editorial-surface);
+}
+
+.short-about p {
+    color: var(--editorial-ink);
+}
+
+.img-card {
+    border-color: #465158;
+    background: var(--editorial-surface-raised);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.main-img {
+    border-color: rgba(232, 237, 237, 0.3);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+.latest-release-card {
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.latest-release-card:hover {
+    background: rgba(255, 255, 255, 0.075);
+}
+
+.release-artwork {
+    background: #30383c;
+}
+
+.release-artwork-single {
+    background: #303b3c;
+}
+
+.release-artwork-album {
+    background: #393536;
+}
+
+.album-detail {
+    background: rgba(255, 255, 255, 0.045);
+}
+
+.album-detail .img-card.album {
+    background: var(--editorial-surface-raised);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+}
+
+.album-tracklist {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.track-row.is-playing {
+    background: rgba(167, 200, 216, 0.12);
+}
+
+.track-play:hover,
+.track-play:focus-visible {
+    color: #171b1e;
+}
+
+.streaming-icon {
+    background: var(--editorial-surface-raised);
+}
+
+.latest-media-image {
+    background: #30383c;
+}
+
+.latest-media-type {
+    background: #252c30;
+    color: var(--editorial-ink);
+}
+
+.event-cards > .card {
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.event-cards > .card:hover {
+    background: rgba(255, 255, 255, 0.075);
+}
+
+.site-footer {
+    background: var(--editorial-paper);
+}
+
+.nav-links {
+    background: var(--editorial-paper);
+}
+
+@media (max-width: 900px) {
+    .nav-links {
+        background: var(--editorial-paper);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+    }
+}

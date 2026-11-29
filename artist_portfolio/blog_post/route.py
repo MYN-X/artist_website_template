@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template
-from ..models import Blog, User, Client
+from ..models import Blog, User, Client, get_ui_appearance
 import markdown
 import logging
 
@@ -27,10 +27,18 @@ def blog_post( blog_id):
     name = user.name.upper()
     html_content = markdown.markdown(blog_post.content)
 
+    appearance = get_ui_appearance()
+    modernist_ui = appearance["modernist_ui"]
+    default_ui = appearance["default_ui"]
+    theme = appearance["theme"]
+
     return render_template(
         'blog-post.html',
         blog=blog_post,
         html_content=html_content,
         name=name,
-        ga_id=ga_id
+        ga_id=ga_id,
+        modernist_ui=modernist_ui,
+        default_ui=default_ui,
+        theme=theme,
     )

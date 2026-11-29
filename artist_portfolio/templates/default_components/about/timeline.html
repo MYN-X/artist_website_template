@@ -1,0 +1,11 @@
+<section class="bio-section">
+    <div class="timeline">
+        <h2> The Journey</h2>
+        {% for item in  journey_items%}
+        <div class="timeline-item">
+            <div class="timeline-year">{{ item.year }}</div>
+            <p>{{ item.desc }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>

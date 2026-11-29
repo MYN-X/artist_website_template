@@ -9,7 +9,7 @@ class AlbumTrack(db.Model):
 
     album_id = db.Column(
         db.Integer,
-        db.ForeignKey("albums.id"),
+        db.ForeignKey("album.id"),
         nullable=False,
         index=True,
     )

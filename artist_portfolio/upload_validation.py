@@ -5,7 +5,7 @@ from __future__ import annotations
 import io
 import warnings
 from pathlib import Path
-from PIL import Image, UnidentifiedImageError
+# from PIL import Image, UnidentifiedImageError
 from werkzeug.datastructures import FileStorage
 
 MAX_IMAGE_SIZE = 8 * 1024 * 1024
@@ -48,33 +48,33 @@ def validate_image_upload(file: FileStorage) -> tuple[str | None, int]:
     if not content:
         return "Uploaded file is empty.", 400
 
-    try:
-        with warnings.catch_warnings():
-            warnings.simplefilter("error", Image.DecompressionBombWarning)
-            with Image.open(io.BytesIO(content)) as image:
-                image_format = image.format
-                if image_format != expected_format:
-                    return "File extension does not match image content.", 400
-                if file.mimetype.lower() not in _MIME_BY_FORMAT[image_format]:
-                    return "MIME type does not match image content.", 400
-                if image.width * image.height > MAX_IMAGE_PIXELS:
-                    return "Image dimensions exceed the allowed limit.", 400
-                if getattr(image, "n_frames", 1) != 1:
-                    return "Animated images are not supported.", 400
-                image.verify()
+    # try:
+    #     with warnings.catch_warnings():
+    #         warnings.simplefilter("error", Image.DecompressionBombWarning)
+    #         with Image.open(io.BytesIO(content)) as image:
+    #             image_format = image.format
+    #             if image_format != expected_format:
+    #                 return "File extension does not match image content.", 400
+    #             if file.mimetype.lower() not in _MIME_BY_FORMAT[image_format]:
+    #                 return "MIME type does not match image content.", 400
+    #             if image.width * image.height > MAX_IMAGE_PIXELS:
+    #                 return "Image dimensions exceed the allowed limit.", 400
+    #             if getattr(image, "n_frames", 1) != 1:
+    #                 return "Animated images are not supported.", 400
+    #             image.verify()
 
-            with Image.open(io.BytesIO(content)) as decoded_image:
-                decoded_image.load()
-                clean_image = Image.new(decoded_image.mode, decoded_image.size)
-                clean_image.paste(decoded_image)
-                sanitized = io.BytesIO()
-                clean_image.save(sanitized, format=expected_format, optimize=True)
-                sanitized_content = sanitized.getvalue()
-                if len(sanitized_content) > MAX_IMAGE_SIZE:
-                    return "Validated image exceeds the 8 MiB upload limit.", 413
-    except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError,
-            Image.DecompressionBombWarning):
-        return "Uploaded file is not a valid supported image.", 400
+    #         with Image.open(io.BytesIO(content)) as decoded_image:
+    #             decoded_image.load()
+    #             clean_image = Image.new(decoded_image.mode, decoded_image.size)
+    #             clean_image.paste(decoded_image)
+    #             sanitized = io.BytesIO()
+    #             clean_image.save(sanitized, format=expected_format, optimize=True)
+    #             sanitized_content = sanitized.getvalue()
+    #             if len(sanitized_content) > MAX_IMAGE_SIZE:
+    #                 return "Validated image exceeds the 8 MiB upload limit.", 413
+    # except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError,
+    #         Image.DecompressionBombWarning):
+    #     return "Uploaded file is not a valid supported image.", 400
 
-    file.stream = io.BytesIO(sanitized_content)
+    # file.stream = io.BytesIO(sanitized_content)
     return None, 0

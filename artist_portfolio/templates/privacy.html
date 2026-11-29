@@ -5,17 +5,45 @@
 {% endblock %}
 
 {% block page_css %}
-  <link rel="stylesheet" href="{{url_for('privacy.static', filename='privacy.css')}}">
+
+    {% if default_ui %}
+        {% if theme == "light-mode" %}
+            <link rel="stylesheet" href="{{ url_for('privacy.static', filename='default_css/light_mode.css' ) }}">
+        {% elif theme == "dark-mode" %}
+            <link rel="stylesheet" href="{{ url_for('privacy.static', filename='default_css/privacy.css' ) }}">
+        {% elif theme == "neutral-mode" %}
+            <link rel="stylesheet" href="{{ url_for('privacy.static', filename='default_css/neutral_mode.css' ) }}">
+        {% endif %}
+    {% endif %}
+
+  <!-- <link rel="stylesheet" href="{{url_for('privacy.static', filename='privacy.css')}}"> -->
+    {% if modernist_ui %}
+        <link rel="stylesheet" href="{{ url_for('home.static', filename='modernist_css/legal-pages.css') }}">
+    {% endif %}
 {% endblock %}
 
 {% block header %}
-  <header class="policy-hero">
-        <h1>Privacy Policy</h1>
-        <p class="policy-intro">This policy explains what information we collect, how we use it, and the choices you have. Last updated: <span class="last-updated"></span>.</p>
+  <header class="legal-editorial-hero legal-privacy-hero" aria-labelledby="legal-editorial-title">
+        <div class="legal-editorial-masthead">
+            <span>{{ name.title() }} / LEGAL</span>
+            <span>PRIVACY POLICY / 02</span>
+        </div>
+        <div class="legal-editorial-main">
+            <div>
+                <p class="legal-editorial-kicker">INFORMATION / CARE / CHOICE</p>
+                <h1 id="legal-editorial-title">Privacy<br><em>Policy</em></h1>
+            </div>
+            <p class="legal-editorial-deck">This policy explains what information we collect, how we use it, and the choices you have.</p>
+        </div>
+        <div class="legal-editorial-footer">
+            <span>LAST UPDATED / <time class="last-updated"></time></span>
+            <span>YOUR INFORMATION / YOUR RIGHTS</span>
+        </div>
     </header>
 {% endblock %}
 
 {% block content %}
+    <div class="legal-editorial-content">
     <section class="policy-section">
         <h2>1. Scope</h2>
         <p>This Privacy Policy applies to information collected through the {{name.title()}} website and any related services provided by {{name.title()}} ("we", "us", "the site"). It does not apply to information collected offline or by third parties unaffiliated with us.</p>
@@ -90,6 +118,7 @@
             <h2>12. Contact</h2>
             <p>For questions or requests regarding this policy, contact us via the <a href="{{url_for('contact.contact_route')}}">contact page</a> or email <strong>{{email}}</strong>.</p>
         </section>
+    </div>
 {% endblock %}
 
 {% block page_js %}

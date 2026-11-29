@@ -98,5 +98,64 @@ if (dataSpan) {
     dataSpan.textContent = new Date().getFullYear();
 }
 
+// 6. Inline album track playback
+const tracklist = document.querySelector(".album-tracklist");
+if (tracklist) {
+    const trackRows = [...tracklist.querySelectorAll(".track-row")];
+    const tracklistStatus = tracklist.querySelector(".tracklist-status");
+
+    trackRows.forEach(row => {
+        const audio = row.querySelector(".track-audio");
+        const button = row.querySelector(".track-play");
+        const buttonLabel = button.querySelector(".track-play-label");
+        const title = row.querySelector(".track-title").textContent.trim();
+
+        const setPlaying = isPlaying => {
+            row.classList.toggle("is-playing", isPlaying);
+            button.setAttribute("aria-pressed", String(isPlaying));
+            button.setAttribute("aria-label", `${isPlaying ? "Pause" : "Play"} ${title}`);
+            buttonLabel.textContent = isPlaying ? "Pause" : "Play";
+        };
+
+        button.addEventListener("click", async () => {
+            if (!audio.paused) {
+                audio.pause();
+                tracklistStatus.textContent = `Paused: ${title}`;
+                return;
+            }
+
+            trackRows.forEach(otherRow => {
+                const otherAudio = otherRow.querySelector(".track-audio");
+                if (otherAudio !== audio) otherAudio.pause();
+            });
+
+            try {
+                await audio.play();
+            } catch (error) {
+                if (error.name === "AbortError") return;
+
+                setPlaying(false);
+                tracklistStatus.textContent = `Unable to play ${title}. Check its audio URL and try again.`;
+                console.error(`Track playback failed for "${title}".`, error);
+            }
+        });
+
+        audio.addEventListener("play", () => {
+            setPlaying(true);
+            tracklistStatus.textContent = `Now playing: ${title}`;
+        });
+
+        audio.addEventListener("pause", () => setPlaying(false));
+        audio.addEventListener("ended", () => {
+            setPlaying(false);
+            tracklistStatus.textContent = `Finished: ${title}`;
+        });
+        audio.addEventListener("error", () => {
+            setPlaying(false);
+            tracklistStatus.textContent = `Unable to load ${title}. Check its audio URL.`;
+        });
+    });
+}
+
 // Initialize
 createParticles();

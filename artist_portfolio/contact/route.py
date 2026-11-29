@@ -1,7 +1,7 @@
 from flask import render_template, request, redirect, url_for, flash, Blueprint
 import logging
 logging.basicConfig(level=logging.DEBUG)
-from ..models import Message, User, Admin, Client
+from ..models import Message, User, Admin, Client, get_ui_appearance
 from ..app import db
 
 contct = Blueprint(
@@ -47,4 +47,17 @@ def contact_route():
     name = user.name.upper() if user else ''
     ga_id = Client.query.filter_by(name='oom_dass').first()
     ga_id = ga_id.ga4_measurement_id if ga_id else None
-    return render_template('contact.html', name=name, email=email, ga_id=ga_id)
+    
+    appearance = get_ui_appearance()
+    modernist_ui = appearance["modernist_ui"]
+    default_ui = appearance["default_ui"]
+    theme = appearance["theme"]
+
+
+    return render_template('contact.html', 
+                           name=name, 
+                           email=email, 
+                           ga_id=ga_id, 
+                           modernist_ui=modernist_ui,
+                           default_ui=default_ui,
+                           theme=theme,)

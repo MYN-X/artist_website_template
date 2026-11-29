@@ -1,0 +1,511 @@
+.contact-editorial-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    width: min(100% - 3rem, 1440px);
+    min-height: min(650px, calc(85vh - 76px));
+    flex-direction: column;
+    justify-content: space-between;
+    margin: 0 auto clamp(3rem, 7vw, 6rem);
+    padding: clamp(1.25rem, 4vw, 3.5rem) 0;
+    overflow: hidden;
+    color: #202a33;
+}
+
+.contact-editorial-hero::before {
+    position: absolute;
+    z-index: -1;
+    top: 46%;
+    right: -0.07em;
+    color: rgba(32, 42, 51, 0.035);
+    content: "C";
+    font-family: "Bodoni 72", Didot, "Times New Roman", serif;
+    font-size: clamp(24rem, 62vw, 58rem);
+    font-weight: 700;
+    line-height: 0.7;
+    transform: translateY(-45%);
+    pointer-events: none;
+}
+
+.contact-editorial-masthead,
+.contact-editorial-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: #68727a;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.contact-editorial-masthead {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(32, 42, 51, 0.2);
+}
+
+.contact-editorial-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.65fr);
+    align-items: end;
+    gap: clamp(2rem, 8vw, 8rem);
+    padding: clamp(4rem, 10vh, 7rem) 0;
+}
+
+.contact-editorial-heading {
+    min-width: 0;
+}
+
+.contact-editorial-kicker {
+    margin: 0 0 clamp(1rem, 2vw, 1.75rem);
+    color: #315b74;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.contact-editorial-heading h1 {
+    margin: 0;
+    color: #202a33;
+    font-family: "Bodoni 72", Didot, "Times New Roman", serif;
+    font-size: clamp(4.5rem, 11vw, 10rem);
+    font-weight: 700;
+    line-height: 0.78;
+    letter-spacing: -0.075em;
+}
+
+.contact-editorial-heading h1 em {
+    color: #315b74;
+    font-weight: 400;
+}
+
+.contact-editorial-note {
+    max-width: 27rem;
+    padding: 1.4rem 0 0 1.5rem;
+    border-top: 3px solid #315b74;
+}
+
+.contact-editorial-index {
+    display: block;
+    margin-bottom: 0.8rem;
+    color: #315b74;
+    font-family: "Bodoni 72", Didot, "Times New Roman", serif;
+    font-size: 1.1rem;
+    font-style: italic;
+}
+
+.contact-editorial-note p {
+    margin: 0;
+    color: #39454d;
+    font-family: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    line-height: 1.55;
+}
+
+.contact-editorial-signoff {
+    display: block;
+    margin-top: 1.5rem;
+    color: #68727a;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.contact-editorial-footer {
+    padding-top: 1rem;
+    border-top: 1px solid rgba(32, 42, 51, 0.2);
+}
+
+@media (max-width: 760px) {
+    .contact-editorial-hero {
+        width: min(100% - 2rem, 1440px);
+        min-height: min(640px, calc(85svh - 68px));
+    }
+
+    .contact-editorial-main {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: clamp(2.5rem, 7vh, 4rem);
+        padding: clamp(4rem, 10vh, 6rem) 0;
+    }
+
+    .contact-editorial-heading h1 {
+        font-size: clamp(4.5rem, 16vw, 7.5rem);
+    }
+
+    .contact-editorial-note {
+        width: min(85%, 28rem);
+        justify-self: end;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-editorial-masthead,
+    .contact-editorial-footer {
+        font-size: 0.53rem;
+        letter-spacing: 0.09em;
+    }
+
+    .contact-editorial-masthead span:last-child,
+    .contact-editorial-footer span:last-child {
+        text-align: right;
+    }
+
+    .contact-editorial-heading h1 {
+        font-size: clamp(4rem, 17vw, 5.5rem);
+    }
+
+    .contact-editorial-note {
+        width: 100%;
+        padding-left: 1rem;
+    }
+}
+
+.contact-content-editorial {
+    width: min(100% - 3rem, 1280px);
+    margin: 0 auto clamp(4rem, 9vw, 8rem);
+    padding-top: clamp(2.5rem, 6vw, 5rem);
+    border-top: 1px solid rgba(32, 42, 51, 0.2);
+    color: #202a33;
+}
+
+.contact-content-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(230px, 0.55fr);
+    align-items: end;
+    gap: clamp(2rem, 7vw, 7rem);
+    margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.contact-content-kicker,
+.contact-fragment-kicker {
+    margin: 0;
+    color: #315b74;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.contact-content-heading h2 {
+    margin: 1.1rem 0 0;
+    color: #202a33;
+    font-family: "Bodoni 72", Didot, "Times New Roman", serif;
+    font-size: clamp(3rem, 6.5vw, 6rem);
+    font-weight: 600;
+    line-height: 0.86;
+    letter-spacing: -0.06em;
+}
+
+.contact-content-heading h2 em {
+    color: #315b74;
+    font-weight: 400;
+}
+
+.contact-content-intro {
+    max-width: 32ch;
+    margin: 0 0 0.25rem;
+    color: #68727a;
+    font-family: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+    font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+    line-height: 1.6;
+}
+
+.contact-content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.55fr);
+    align-items: start;
+    gap: clamp(2rem, 7vw, 6rem);
+}
+
+.contact-form-editorial {
+    min-width: 0;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border: 1px solid rgba(32, 42, 51, 0.2);
+    background: rgba(255, 255, 255, 0.45);
+    box-shadow: 0 18px 48px rgba(32, 42, 51, 0.06);
+}
+
+.contact-form-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(32, 42, 51, 0.18);
+}
+
+.contact-form-index {
+    color: #315b74;
+    font-family: "Bodoni 72", Didot, "Times New Roman", serif;
+    font-size: 1.15rem;
+    font-style: italic;
+}
+
+.contact-form-heading h3,
+.contact-editorial-sidebar h3 {
+    margin: 0.45rem 0 0;
+    color: #202a33;
+    font-family: "Bodoni 72", Didot, "Times New Roman", serif;
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.035em;
+}
+
+.hire-form-editorial {
+    display: grid;
+    gap: 1.4rem;
+}
+
+.contact-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.contact-field {
+    display: grid;
+    min-width: 0;
+    gap: 0.5rem;
+}
+
+.contact-field label {
+    color: #39454d;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.contact-field input,
+.contact-field textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 0.85rem 0;
+    border: 0;
+    border-bottom: 1px solid rgba(32, 42, 51, 0.28);
+    border-radius: 0;
+    outline: 0;
+    background: transparent;
+    color: #202a33;
+    font-family: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+    font-size: 1rem;
+}
+
+.contact-field textarea {
+    min-height: 9rem;
+    resize: vertical;
+}
+
+.contact-field input::placeholder,
+.contact-field textarea::placeholder {
+    color: #879097;
+    opacity: 1;
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus {
+    border-bottom-color: #315b74;
+    box-shadow: 0 1px 0 #315b74;
+}
+
+.contact-field input:focus-visible,
+.contact-field textarea:focus-visible {
+    outline: 2px solid rgba(49, 91, 116, 0.35);
+    outline-offset: 3px;
+}
+
+.contact-form-submit-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-top: 0.3rem;
+}
+
+.contact-nda-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #39454d;
+    cursor: pointer;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+}
+
+.contact-nda-option input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: #315b74;
+}
+
+.contact-nda-option input:focus-visible {
+    outline: 2px solid #315b74;
+    outline-offset: 3px;
+}
+
+.contact-response-note {
+    margin: 0.55rem 0 0;
+    color: #68727a;
+    font-family: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.contact-submit-button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid #315b74;
+    background: #315b74;
+    color: #fff;
+    cursor: pointer;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.contact-submit-button:hover {
+    background: transparent;
+    color: #315b74;
+}
+
+.contact-submit-button:focus-visible {
+    outline: 2px solid #315b74;
+    outline-offset: 4px;
+}
+
+.contact-submit-button span {
+    font-size: 1rem;
+}
+
+.contact-editorial-sidebar {
+    padding-top: 0.25rem;
+}
+
+.contact-editorial-sidebar h3 {
+    max-width: 13ch;
+    margin-top: 1rem;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    line-height: 1.02;
+}
+
+.contact-sidebar-copy,
+.contact-sidebar-note {
+    color: #68727a;
+    font-family: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.contact-sidebar-copy {
+    margin: 1rem 0 0;
+}
+
+.contact-sidebar-rule {
+    width: 2.5rem;
+    height: 2px;
+    margin: 2rem 0 1.25rem;
+    background: #315b74;
+}
+
+.contact-editorial-sidebar h4 {
+    margin: 0;
+    color: #202a33;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.contact-sidebar-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    max-width: 100%;
+    margin-top: 0.8rem;
+    color: #315b74;
+    font-family: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+    font-size: 1.05rem;
+    overflow-wrap: anywhere;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+.contact-sidebar-email span {
+    flex: 0 0 auto;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.85rem;
+}
+
+.contact-sidebar-email:focus-visible {
+    outline: 2px solid #315b74;
+    outline-offset: 4px;
+}
+
+.contact-sidebar-note {
+    margin: 0.55rem 0 0;
+    font-size: 0.92rem;
+}
+
+@media (max-width: 760px) {
+    .contact-content-editorial {
+        width: min(100% - 2rem, 1280px);
+    }
+
+    .contact-content-heading {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 1.25rem;
+    }
+
+    .contact-content-heading h2 {
+        font-size: clamp(3rem, 12vw, 5rem);
+    }
+
+    .contact-content-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .contact-editorial-sidebar {
+        padding: 1.5rem 0 0;
+        border-top: 1px solid rgba(32, 42, 51, 0.2);
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form-submit-row {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .contact-submit-button {
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-submit-button {
+        transition: none;
+    }
+}

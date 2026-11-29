@@ -1,0 +1,110 @@
+<section class="latest-album">
+    <h2>LATEST ALBUM</h2>
+
+    <div class="sub-sections">
+        <div class="album-detail">
+            {% if album_img_url %}
+             <div class="img-card album">
+                 <img class="album-img" src="{{ album_img_url }}" alt="album-img">
+             </div>
+            {% else %}
+                <div class="img-card album">
+                    <img class="album-img" src="{{ url_for('static', filename='images.jpeg') }}" alt="album-img">
+                </div>
+            {% endif %}
+
+            <div class="details">
+                <span class="album-title">POSITIONS</span>
+                <p class="description">
+                    By {{name}} is her sixth album.
+                    it's soft-pop-trap record about
+                    being in love and feeling settlte,
+                    but also keeping your independence.
+                </p>
+            </div>
+        </div>
+
+
+        <div class="album-tracklist" aria-label="Album tracklist">
+            <div class="tracklist-heading">
+                <span>Tracklist</span>
+                <span>5 tracks</span>
+            </div>
+            <ol class="track-list">
+                <li class="track-row">
+                    <span class="track-number">01</span>
+                    <span class="track-title">Opening Notes</span>
+                    <time class="track-duration" datetime="PT3M14S">3:14</time>
+                    <button class="track-play" type="button" aria-label="Play Opening Notes" aria-pressed="false">
+                        <span class="track-play-icon" aria-hidden="true"></span>
+                        <span class="track-play-label">Play</span>
+                    </button>
+                    <audio class="track-audio" preload="none" playsinline src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+                </li>
+                <li class="track-row">
+                    <span class="track-number">02</span>
+                    <span class="track-title">Blue Hour</span>
+                    <time class="track-duration" datetime="PT2M48S">2:48</time>
+                    <button class="track-play" type="button" aria-label="Play Blue Hour" aria-pressed="false">
+                        <span class="track-play-icon" aria-hidden="true"></span>
+                        <span class="track-play-label">Play</span>
+                    </button>
+                    <audio class="track-audio" preload="none" playsinline src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+                </li>
+                <li class="track-row">
+                    <span class="track-number">03</span>
+                    <span class="track-title">Paper Moons</span>
+                    <time class="track-duration" datetime="PT3M36S">3:36</time>
+                    <button class="track-play" type="button" aria-label="Play Paper Moons" aria-pressed="false">
+                        <span class="track-play-icon" aria-hidden="true"></span>
+                        <span class="track-play-label">Play</span>
+                    </button>
+                    <audio class="track-audio" preload="none" playsinline src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"></audio>
+                </li>
+                <li class="track-row">
+                    <span class="track-number">04</span>
+                    <span class="track-title">Slow Motion</span>
+                    <time class="track-duration" datetime="PT4M2S">4:02</time>
+                    <button class="track-play" type="button" aria-label="Play Slow Motion" aria-pressed="false">
+                        <span class="track-play-icon" aria-hidden="true"></span>
+                        <span class="track-play-label">Play</span>
+                    </button>
+                    <audio class="track-audio" preload="none" playsinline src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"></audio>
+                </li>
+                <li class="track-row">
+                    <span class="track-number">05</span>
+                    <span class="track-title">After the Rain</span>
+                    <time class="track-duration" datetime="PT3M21S">3:21</time>
+                    <button class="track-play" type="button" aria-label="Play After the Rain" aria-pressed="false">
+                        <span class="track-play-icon" aria-hidden="true"></span>
+                        <span class="track-play-label">Play</span>
+                    </button>
+                    <audio class="track-audio" preload="none" playsinline src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"></audio>
+                </li>
+            </ol>
+            <p class="tracklist-status" role="status" aria-live="polite">Choose a track to play.</p>
+
+            <div class="streaming-links">
+                <span class="streaming-label">STREAM ALBUM</span>
+                <div class="streaming-icons" aria-label="Streaming platforms">
+                    <span class="streaming-icon">
+                        <img src="{{ url_for('home.static', filename='img/img.icons8.png') }}" alt="Spotify">
+                    </span>
+                    <span class="streaming-icon">
+                        <img src="{{ url_for('home.static', filename='img/img.icons8-yt-music.png') }}" alt="YouTube Music">
+                    </span>
+                    <span class="streaming-icon">
+                        <img src="{{ url_for('home.static', filename='img/img.icons8-souncloud.png') }}" alt="SoundCloud">
+                    </span>
+                    <span class="streaming-icon">
+                        <img src="{{ url_for('home.static', filename='img/img.icons8-amazon-musix.png') }}" alt="Amazon Music">
+                    </span>
+                </div>
+            </div>
+        </div>
+
+
+        </div>
+    </div>
+
+</section>

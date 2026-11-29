@@ -1,0 +1,97 @@
+{% set platforms = [
+    {
+        "key": "spotify",
+        "name": "Spotify",
+        "desc": "Listen on the world's largest music platform.",
+        "icon": "img/icons8-spotify-48.png",
+        "btn": "Open Spotify"
+    },
+    {
+        "key": "soundcloud",
+        "name": "SoundCloud",
+        "desc": "Discover behind-the-scenes tracks and demos.",
+        "icon": "img/icons8-soundcloud-48.png",
+        "btn": "Visit SoundCloud"
+    },
+    {
+        "key": "youtubemusic",
+        "name": "YouTube Music",
+        "desc": "Watch music videos and listen to the catalogue.",
+        "icon": "img/icons8-youtube-music-48.png",
+        "btn": "Open YouTube Music"
+    },
+    {
+        "key": "applemusic",
+        "name": "Apple Music",
+        "desc": "Stream with lossless audio quality.",
+        "icon": "img/icons8-apple-music-48.png",
+        "btn": "Open Apple Music"
+    },
+    {
+        "key": "audiomack",
+        "name": "Audiomack",
+        "desc": "Access exclusive independent artist content.",
+        "icon": "img/icons8-audiomack-48.png",
+        "btn": "Visit Audiomack"
+    },
+    {
+        "key": "bandcamp",
+        "name": "Bandcamp",
+        "desc": "Direct support: stream and purchase.",
+        "icon": "img/icons8-bandcamp-30.png",
+        "btn": "Visit Bandcamp"
+    },
+    {
+        "key": "amazonmusic",
+        "name": "Amazon Music",
+        "desc": "Stream on Amazon Music.",
+        "icon": "img/icons8-amazon-music-48.png",
+        "btn": "Open Amazon Music"
+    },
+    {
+        "key": "itunes",
+        "name": "iTunes",
+        "desc": "Buy and download music on iTunes.",
+        "icon": "img/icons8-itunes-64.png",
+        "btn": "Open iTunes"
+    }
+] %}
+{% set service_state = namespace(count=0) %}
+
+<section class="media-services-editorial" aria-labelledby="media-services-title">
+    <div class="media-services-heading">
+        <div>
+            <p class="media-services-kicker">LISTEN / FIND / SUPPORT</p>
+            <h2 id="media-services-title">Streaming services</h2>
+        </div>
+        <p class="media-services-deck">
+            Choose your preferred platform and explore the catalogue.
+        </p>
+    </div>
+
+    <div class="media-services-list">
+        {% for platform in platforms %}
+            {% set stream_url = (streaming or {}).get(platform.key, '')|trim %}
+            {% if stream_url %}
+                {% set service_state.count = service_state.count + 1 %}
+                <article class="media-service">
+                    <span class="media-service-number" aria-hidden="true">{{ "%02d"|format(service_state.count) }}</span>
+                    <span class="media-service-icon">
+                        <img src="{{ url_for('media.static', filename=platform.icon) }}" alt="" aria-hidden="true">
+                    </span>
+                    <div class="media-service-copy">
+                        <h3>{{ platform.name }}</h3>
+                        <p>{{ platform.desc }}</p>
+                    </div>
+                    <a class="media-service-link" href="{{ stream_url }}" target="_blank" rel="noopener noreferrer">
+                        {{ platform.btn }} <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </article>
+            {% endif %}
+        {% endfor %}
+
+        {% if service_state.count == 0 %}
+            <p class="media-services-empty">Streaming links will be added here soon.</p>
+        {% endif %}
+    </div>
+</section>

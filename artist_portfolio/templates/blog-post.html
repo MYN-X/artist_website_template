@@ -5,28 +5,42 @@
 {% endblock %}
 
 {% block page_css %}
- <link rel="stylesheet" href="{{ url_for('blog_post.static', filename='blog-post.css') }}">
+
+    {% if default_ui %}
+        {% if theme == "light-mode" %}
+            <link rel="stylesheet" href="{{ url_for('blog_post.static', filename='default_css/light_mode.css' ) }}">
+        {% elif theme == "dark-mode" %}
+            <link rel="stylesheet" href="{{ url_for('blog_post.static', filename='default_css/index.css' ) }}">
+        {% elif theme == "neutral-mode" %}
+            <link rel="stylesheet" href="{{ url_for('blog_post.static', filename='default_css/neutral_mode.css' ) }}">
+        {% endif %}
+    {% endif %}    
+
+ <!-- <link rel="stylesheet" href="{{ url_for('blog_post.static', filename='default_css/light_mode.css') }}"> -->
+    {% if modernist_ui %}
+        <link rel="stylesheet" href="{{ url_for('blog_post.static', filename='modernist_css/blog-post.css') }}">
+        {% if theme == "dark-mode" %}
+            <link rel="stylesheet" href="{{ url_for('blog_post.static', filename='modernist_css/dark-mode.css') }}">
+        {% endif %}
+    {% endif %}
 {% endblock %}
 
 {% block header %}
-    <header class="post-hero">
-        <div style="margin-bottom: 1rem;">
-            <a href="{{ url_for('all_blogs.index') }}" style="color: #a855f7; text-decoration: none;">← Back to Blog</a>
-        </div>
-        <h1 class="post-title">{{ blog.title }}</h1>
-            <div class="post-meta">
-                <span class="post-date">{{ blog.date.strftime('%B %d, %Y') if blog.date else 'Recent Transmission' }}</span>
-                <span>•</span>
-                <span id="readingTime">{{ blog.reading_time or "" }} min read</span>
-            </div>
-        <p style="color:#9ca3af;max-width:900px;font-style: italic;">{{ blog.excerpt }}</p>
-    </header>
+
+    {% if default_ui %}
+        {% include "default_components/blog_post/header.html" %}
+    {% elif modernist_ui %}
+        {% include "modernist_components/blog-post/header.html" %}
+    {% endif %}
+    
 {% endblock %}
 
 {% block content %}
-    <article class="post-content" id="postContent">
-        {{ html_content | safe }}
-    </article>
+    {% if default_ui %}
+        {% include "default_components/blog_post/post.html" %}
+    {% elif modernist_ui %}
+        {% include "modernist_components/blog-post/post.html" %}
+    {% endif %}
 {% endblock %}
 
 {% block page_js %}

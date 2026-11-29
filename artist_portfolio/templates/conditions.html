@@ -5,18 +5,45 @@
 {% endblock %}
 
 {% block page_css %}
-  <link rel="stylesheet" href="{{url_for('conditions.static', filename='conditions.css')}}">
+
+  {% if default_ui %}
+    {% if theme == "light-mode" %}
+        <link rel="stylesheet" href="{{ url_for('conditions.static', filename='default_css/light_mode.css' ) }}">
+    {% elif theme == "dark-mode" %}
+        <link rel="stylesheet" href="{{ url_for('conditions.static', filename='default_css/conditions.css' ) }}">
+    {% elif theme == "neutral-mode" %}
+        <link rel="stylesheet" href="{{ url_for('conditions.static', filename='default_css/neutral_mode.css' ) }}">
+    {% endif %}
+  {% endif %}
+
+  <!-- <link rel="stylesheet" href="{{url_for('conditions.static', filename='conditions.css')}}"> -->
+  {% if modernist_ui %}
+    <link rel="stylesheet" href="{{ url_for('home.static', filename='modernist_css/legal-pages.css') }}">
+  {% endif %}
 {% endblock %}
 
 {% block header %}
-  <header class="terms-hero">
-    <h1>Conditions of Use</h1>
-    <p>These Conditions govern your access to and use of {{name.title()}}'s website, content, and services. Please read them carefully.</p>
+  <header class="legal-editorial-hero legal-conditions-hero" aria-labelledby="legal-editorial-title">
+    <div class="legal-editorial-masthead">
+      <span>{{ name.title() }} / LEGAL</span>
+      <span>CONDITIONS OF USE / 03</span>
+    </div>
+    <div class="legal-editorial-main">
+      <div>
+        <p class="legal-editorial-kicker">ACCESS / CONDUCT / RESPONSIBILITY</p>
+        <h1 id="legal-editorial-title">Conditions<br><em>of Use</em></h1>
+      </div>
+      <p class="legal-editorial-deck">These Conditions govern your access to and use of {{name.title()}}'s website, content, and services. Please read them carefully.</p>
+    </div>
+    <div class="legal-editorial-footer">
+      <span>LAST UPDATED / <time class="last-updated"></time></span>
+      <span>PLEASE READ CAREFULLY</span>
+    </div>
   </header>
 {% endblock %}
 
 {% block content %}
-    <div style="text-align: center; margin-bottom: 1rem;">Last updated: <span class="last-updated"></span></div>
+    <div class="legal-editorial-content">
 
     <section class="terms-section">
       <h2>1. Acceptance of Terms</h2>
@@ -104,6 +131,7 @@
       <h2>15. Contact</h2>
       <p>If you have questions about these Conditions, please contact us at <a href="mailto:{{email}}">{{email}}</a> or use the <a href="{{url_for('contact.contact_route')}}">Contact</a> page.</p>
     </section>
+    </div>
 {% endblock %}
 
 {% block page_js %}

@@ -1,0 +1,25 @@
+<section class="bio-section">
+    <div class="bio-grid">
+        <div class="bio-visual">
+        <img src="{{ url_for('about.static', filename='img/icons8-open-book-50.png') }}" alt="book icon">
+        </div>
+        
+        <div class="bio-text">
+        <h2>The Foundation</h2>
+
+        <p>{{foundation[0].paragraphs}}</p>
+        </div>
+    </div>
+
+    <div class="bio-grid">
+        <div class="bio-text">
+        <h2>The Craft</h2>
+        
+        <p>{{foundation[1].paragraphs}}</p>
+        </div>
+
+        <div class="bio-visual">
+        <img src="{{ url_for('about.static', filename='img/icons8-radio-studio-50.png') }}" alt="mic icon">
+        </div>
+    </div>
+</section>

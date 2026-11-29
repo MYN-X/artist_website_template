@@ -1,0 +1,32 @@
+<header class="hero-modernist">
+    <div class="sider-section">
+        <div class="name">{{ name }}</div>
+
+        {% if banner_picture_url %}
+            <img class="side-img" src="{{ banner_picture_url }}" alt="side-img">
+        {% else %}
+            <div class="img-card">
+                <img class="side-img" src="{{ url_for('static', filename='images.jpeg') }}" alt="side-img">
+            </div>
+        {% endif %}
+
+        <div class="short-about">
+            <p>
+                Ariana Grande is an American singer,
+                song-writer and actress - one the
+                biggest pop stars in the world right now.
+            </p>
+            <!-- <p>
+                {{ short_about }}
+            </p> -->
+        </div>
+    </div>
+    <div class="main-section">
+        {% if profile_picture_url %}
+            <img class="main-img" src="{{ profile_picture_url }}" alt="profile-img">
+        {% else %}
+            <img class="main-img" src="{{ url_for('static', filename='Untitled.webp') }}" alt="profile-img">
+        {% endif %}
+    </div>
+</header>
+

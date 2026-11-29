@@ -1,5 +1,5 @@
 from pathlib import Path
-from ..models import Admin, User, Skills, Blog, ProfileImg, Service, FAQ, Message, Gallery, AboutSection, MediaConfig, Event, LinktreeLink, LinktreeConfig, Singles, Albums, Expertise, HeroAbout, Testimonials, FoundationAbout, Journey, Client
+from ..models import Admin, User, Skills, Blog, ProfileImg, Service, FAQ, Message, Gallery, AboutSection, MediaConfig, Event, LinktreeLink, LinktreeConfig, Singles, Albums, Expertise, HeroAbout, Testimonials, FoundationAbout, Journey, Client, Ui, Theme, get_ui_appearance
 from flask import Blueprint, render_template, request, flash, redirect, url_for, session, jsonify
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import login_user, login_required, current_user
@@ -30,8 +30,61 @@ def allowed_file(filename):
 def admin_dashboard():
     from ..app import db
     skills = Skills.query.all()
+    appearance = get_ui_appearance()
     logging.debug([s.skill for s in skills])
-    return render_template("admin_dashboard.html", skills=skills)
+    return render_template(
+        "admin_dashboard.html",
+        skills=skills,
+        appearance=appearance,
+    )
+
+
+@admin_home.route('/update/appearance', methods=['POST'])
+@login_required
+def update_appearance():
+    from ..app import db
+
+    data = request.get_json(silent=True) or {}
+    ui_choice = data.get("ui")
+    theme_choice = data.get("theme")
+
+    if ui_choice not in ("default", "modernist"):
+        return jsonify({"success": False, "message": "Choose a valid UI."}), 400
+    if theme_choice not in ("dark", "neutral", "light"):
+        return jsonify({"success": False, "message": "Choose a valid theme."}), 400
+
+    try:
+        ui = Ui.query.first()
+        if not ui:
+            ui = Ui()
+            db.session.add(ui)
+            db.session.flush()
+
+        ui.default_ui = ui_choice == "default"
+        ui.modernist_ui = ui_choice == "modernist"
+
+        theme = Theme.query.filter_by(ui_id=ui.id).first()
+        if not theme:
+            theme = Theme(ui_id=ui.id)
+            db.session.add(theme)
+
+        theme.dark_mode = theme_choice == "dark"
+        theme.neutral_mode = theme_choice == "neutral"
+        theme.light_mode = theme_choice == "light"
+        db.session.commit()
+
+        return jsonify({
+            "success": True,
+            "message": "Portfolio appearance updated.",
+            "appearance": get_ui_appearance(),
+        }), 200
+    except Exception:
+        db.session.rollback()
+        logging.exception("Unable to update portfolio appearance")
+        return jsonify({
+            "success": False,
+            "message": "Unable to update portfolio appearance.",
+        }), 500
 
 
 @admin_home.route('/save/update/ga4', methods=['POST'])

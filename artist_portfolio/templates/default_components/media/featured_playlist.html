@@ -1,0 +1,11 @@
+<section class="featured-playlist">
+    <h3>Featured Playlist: Greatest Hits</h3>
+    <p>A curated collection of fan-favorite tracks spanning five years.</p>
+    <div class="playlist-embed">
+        {% if featured_playlist %}
+        <iframe style="border-radius:12px" src="{{ featured_playlist }}" width="100%" height="380" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        {% else %}
+        <p style="color:#cbd5e1">No featured playlist set. Set one in the admin.</p>
+        {% endif %}
+    </div>
+</section>

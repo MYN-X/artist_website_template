@@ -5,17 +5,45 @@
 {% endblock %}
 
 {% block page_css %}
-   <link rel="stylesheet" href="{{url_for('terms.static', filename='terms.css')}}">
+
+    {% if default_ui %}
+        {% if theme == "light-mode" %}
+            <link rel="stylesheet" href="{{ url_for('terms.static', filename='default_css/light_mode.css' ) }}">
+        {% elif theme == "dark-mode" %}
+            <link rel="stylesheet" href="{{ url_for('terms.static', filename='default_css/terms.css' ) }}">
+        {% elif theme == "neutral-mode" %}
+            <link rel="stylesheet" href="{{ url_for('terms.static', filename='default_css/neutral_mode.css' ) }}">
+        {% endif %}
+    {% endif %}
+
+   <!-- <link rel="stylesheet" href="{{url_for('terms.static', filename='terms.css')}}"> -->
+  {% if modernist_ui %}
+      <link rel="stylesheet" href="{{ url_for('home.static', filename='modernist_css/legal-pages.css') }}">
+  {% endif %}
 {% endblock %}
 
 {% block header %}
-    <header class="terms-hero">
-        <h1>Terms of Service</h1>
-        <p class="terms-intro">These Terms govern your access to and use of the {{ name.title() }} website and services. Last updated: <span class="last-updated"></span></p>
+  <header class="legal-editorial-hero legal-terms-hero" aria-labelledby="legal-editorial-title">
+      <div class="legal-editorial-masthead">
+          <span>{{ name.title() }} / LEGAL</span>
+          <span>TERMS OF SERVICE / 01</span>
+      </div>
+      <div class="legal-editorial-main">
+          <div>
+              <p class="legal-editorial-kicker">SITE USE / AGREEMENT</p>
+              <h1 id="legal-editorial-title">Terms of<br><em>Service</em></h1>
+          </div>
+          <p class="legal-editorial-deck">These Terms govern your access to and use of the {{ name.title() }} website and services.</p>
+      </div>
+      <div class="legal-editorial-footer">
+          <span>LAST UPDATED / <time class="last-updated"></time></span>
+          <span>PLEASE READ CAREFULLY</span>
+      </div>
     </header>
 {% endblock %}
 
 {% block content %}
+  <div class="legal-editorial-content">
   <section class="terms-section">
         <h2>1. Acceptance of Terms</h2>
         <p>By accessing or using our website and services you agree to be bound by these Terms.</p>
@@ -30,6 +58,7 @@
         <h2>11. Contact</h2>
         <p>Questions about these Terms should be directed via the <a href="{{ url_for('contact.contact_route') }}">contact page</a>.</p>
     </section>
+  </div>
 {% endblock %}
 
 {% block page_js %}

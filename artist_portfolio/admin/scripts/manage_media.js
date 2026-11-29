@@ -1,4 +1,6 @@
 import { showNotification } from './small_scripts/show_notification.js';
+import { addTrack, addStreamingLink, removeTemplate } from './small_scripts/add_album_templates.js';
+import { saveNewAlbum, updateAlbum } from './small_scripts/save_track.js';
 
 let d = {
     "spotify": "https://spotify.com",
@@ -139,44 +141,103 @@ async function saveAlbum(btn) {
     }
 }
 
+function getAlbumDeleteModal() {
+    let modal = document.getElementById('album-delete-confirm-modal');
+
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'album-delete-confirm-modal';
+        modal.className = 'album-delete-confirm-modal';
+        modal.innerHTML = `
+            <div class="album-delete-confirm-backdrop"></div>
+            <div class="album-delete-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="album-delete-confirm-title">
+                <div class="album-delete-confirm-header">
+                    <h3 id="album-delete-confirm-title">Delete album?</h3>
+                    <button type="button" class="album-delete-close" aria-label="Close confirmation">×</button>
+                </div>
+                <p class="album-delete-confirm-text">This action will permanently remove <strong class="album-delete-name"></strong> from the site.</p>
+                <div class="album-delete-confirm-actions">
+                    <button type="button" class="save-btn album-delete-cancel">Cancel</button>
+                    <button type="button" class="save-btn danger album-delete-submit">Delete album</button>
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(modal);
+
+        modal.querySelector('.album-delete-close').addEventListener('click', () => modal.classList.remove('show'));
+        modal.querySelector('.album-delete-cancel').addEventListener('click', () => modal.classList.remove('show'));
+        modal.querySelector('.album-delete-confirm-backdrop').addEventListener('click', () => modal.classList.remove('show'));
+    }
+
+    return modal;
+}
+
 async function removeAlbum(btn) {
     const row = btn.closest('.album-item');
+    const albumId = row?.dataset?.albumId ? Number(row.dataset.albumId) : null;
 
-    const data = {
-        title: row.querySelector('.title').value.trim(),
-        artist: row.querySelector('.artist').value.trim(),
-        released_date: row.querySelector('.released_date').value
+    const legacyData = {
+        title: row?.querySelector('.title')?.value.trim(),
+        artist: row?.querySelector('.artist')?.value.trim(),
+        released_date: row?.querySelector('.released_date')?.value
     };
 
-    if (!data.title || !data.artist || !data.released_date) {
-        btn.parentElement.remove()
-        // alert('Cannot delete album with missing data');
+    const data = albumId ? { album_id: albumId } : legacyData;
+
+    if (!albumId && (!data.title || !data.artist || !data.released_date)) {
+        btn.parentElement.remove();
         return;
     }
 
-    if (!confirm('Delete this album permanently?')) return;
+    const modal = getAlbumDeleteModal();
+    const targetName = row?.querySelector('.album-name')?.value.trim()
+        || row?.querySelector('.title')?.value.trim()
+        || 'this album';
 
-    try {
-        const res = await fetch('/delete/album', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json',
-                "X-CSRFToken": document.querySelector('meta[name="csrf-token"]').content
-             },
-            body: JSON.stringify(data)
-        });
+    modal.querySelector('.album-delete-name').textContent = targetName;
+    modal.classList.add('show');
 
-        const result = await res.json();
+    const confirmBtn = modal.querySelector('.album-delete-submit');
+    confirmBtn.onclick = async () => {
+        confirmBtn.disabled = true;
+        try {
+            const res = await fetch('/delete/album', {
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json',
+                    "X-CSRFToken": document.querySelector('meta[name="csrf-token"]').content
+                },
+                body: JSON.stringify(data)
+            });
 
-        if (!res.ok) {
-            throw new Error(result.message);
+            const result = await res.json();
+
+            if (!res.ok) {
+                throw new Error(result.message || 'Failed to delete album');
+            }
+
+            if (row) {
+                row.remove();
+                const albumContainer = document.querySelector('.albums-container');
+                if (albumId && albumContainer && !albumContainer.querySelector('.album-item')) {
+                    const emptyState = document.createElement('p');
+                    emptyState.className = 'no-albums';
+                    emptyState.textContent = 'No albums found.';
+                    albumContainer.appendChild(emptyState);
+                }
+            }
+
+            modal.classList.remove('show');
+            showNotification('Success', result.message || 'Album deleted');
+
+        } catch (err) {
+            console.error(err);
+            showNotification('Error', err.message || 'Failed to delete album');
+        } finally {
+            confirmBtn.disabled = false;
         }
-
-        row.remove();
-
-    } catch (err) {
-        console.error(err);
-        showNotification("Error", 'Failed to delete album');
-    }
+    };
 }
 async function removeSingle(btn) {
     const row = btn.closest('.s-item');
@@ -335,9 +396,6 @@ async function saveEPS(){
     }
 }
 
-
-
-
 function saveLatest() {
     const sInput = document.getElementById('s-url');
     const vInput = document.getElementById('v-url');
@@ -448,6 +506,78 @@ document.addEventListener("click", event => {
     const handler = mediaActionHandlers[button.dataset.mediaAction];
     if (handler) handler(button);
 });
+
+
+// Add new album
+let addAlbumBtn = document.querySelector(".add-album");
+// let albumContainer = document.querySelector(".albums-container");
+
+addAlbumBtn.addEventListener("click", async () => {
+
+    try {
+        const response = await fetch("/components/album-form", {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": document.querySelector('meta[name="csrf-token"]').content
+            }
+        });
+
+        if (!response.ok) {
+            showNotification("Error", "Failed to fetch album form.");
+            return;
+        }
+
+        const html = await response.text();
+        // albumContainer.insertAdjacentHTML("beforeend", html);
+        const container = document.querySelector(".albums-container");
+        container.querySelector(".no-albums")?.remove();
+        container.insertAdjacentHTML("beforeend", html);
+        
+
+    } catch (error) {
+        console.error(error);
+        showNotification("Error", "An error occurred while adding the album.");
+    }
+
+    let addTrackBtn = document.querySelector(".add-track");
+    addTrackBtn.addEventListener('click', () => {
+        addTrack();
+        removeTemplate();
+        
+    });
+
+    let addLinkBtn = document.querySelector(".add-steaming-link");
+    addLinkBtn.addEventListener('click', () => {
+        addStreamingLink();
+        removeTemplate();
+        
+        })
+
+    
+    let saveBtnAlbum = document.querySelector(".save-new-album");
+    
+    saveBtnAlbum.addEventListener('click', async () => {
+        console.log(this)
+        let btnParent =  saveBtnAlbum.parentElement;
+        
+        await saveNewAlbum(showNotification, btnParent);
+    });
+
+    
+});
+
+let updateAlbumBtn = document.querySelectorAll(".update-album-btn");
+
+updateAlbumBtn.forEach(btn => {
+    btn.addEventListener('click', () => {
+        let btnContainer = btn.closest(".album-item");
+        if (!btnContainer){
+            showNotification("Error", "No container found");
+        }
+        updateAlbum(btnContainer, showNotification);});
+});
+
 
 const hamburger = document.getElementById("hamburger");
 const navLinks = document.getElementById("navLinks");

@@ -1,0 +1,21 @@
+{# Expertise Section #}
+<section class="bio-section">
+    <h2 >
+        {{ sections.get('expertise', {}).get('title') or 'Expertise & Specialties' }}
+    </h2>
+
+    <div class="expertise-grid" id="expertiseGrid">
+        {% for exp in expertise %}
+        <div class="expertise-card" data-exp-id="{{ exp.exp_id }}">
+            <div class="expertise-icon">{{ exp.icon }}</div>
+            <div class="expertise-title">{{ exp.expertise }}</div>
+            <div class="expertise-desc">{{ exp.desc }}</div>
+        </div>
+        {% endfor %}
+
+        {# Optional: empty state #}
+        {% if expertise|length == 0 %}
+        <p style="text-align:center;opacity:0.7;">No expertise added yet.</p>
+        {% endif %}
+    </div>
+</section>

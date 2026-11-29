@@ -21,6 +21,52 @@
     <!-- Manage Blogs Link -->
     {% include 'admin_components/home_nav.html' %}
 
+    <!-- theme section -->
+    <div class="admin-section appearance-section">
+        <h3>Portfolio appearance</h3>
+        <p class="section-description">Choose the visual style and colour mode used across your public portfolio.</p>
+
+        <fieldset class="ui-options">
+            <legend>Choose UI</legend>
+            <label class="ui-choice" for="default-ui">
+                <input id="default-ui" name="ui-choice" type="radio" value="default"
+                    {% if appearance.default_ui %}checked{% endif %}>
+                <span class="choice-preview default-preview" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </span>
+                <span>
+                    <strong>Default UI</strong>
+                    <small>Classic, gallery-focused layout</small>
+                </span>
+            </label>
+
+            <label class="ui-choice" for="modernist-ui">
+                <input id="modernist-ui" name="ui-choice" type="radio" value="modernist"
+                    {% if appearance.modernist_ui %}checked{% endif %}>
+                <span class="choice-preview modernist-preview" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </span>
+                <span>
+                    <strong>Modernist UI</strong>
+                    <small>Bold, editorial-style layout</small>
+                </span>
+            </label>
+        </fieldset>
+
+        <div class="theme-control">
+            <label for="theme-select">Choose a theme</label>
+            <select id="theme-select" name="theme">
+                <option value="dark" {% if appearance.theme == 'dark-mode' %}selected{% endif %}>Dark Mode</option>
+                <option value="neutral" {% if appearance.theme == 'neutral-mode' %}selected{% endif %}>Neutral Mode</option>
+                <option value="light" {% if appearance.theme == 'light-mode' %}selected{% endif %}>Light Mode</option>
+            </select>
+        </div>
+
+        <button id="appearance-save-btn" class="save-btn" type="button">Save Appearance</button>
+        <p id="appearance-message" class="appearance-message" aria-live="polite"></p>
+    </div>
+    
+
     <!-- Edit Name Section -->
     <div class="admin-section">
         <h3>Edit Name</h3>

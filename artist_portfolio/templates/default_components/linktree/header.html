@@ -1,0 +1,9 @@
+{% if profile_picture_url or "" %}
+    <img  src="{{ profile_picture_url }}" class="profile-pic" alt="profile picture">
+{% else %}
+    <div class="lt-avatar">{{ name[0] }}</div>
+{% endif %}
+
+<div class="lt-name">{{ name }}</div>
+<div class="lt-handle">{{ config.handle }}</div>
+<div class="lt-bio">{{ config.bio }}</div>

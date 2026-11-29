@@ -1,0 +1,31 @@
+<header class="hero">
+        {% if banner_picture_url %}
+           
+            <img  src="{{ banner_picture_url }}" class="banner-overlay" alt="banner picture">
+        {% endif %}
+
+        <div class="hero-inner">
+            <div class="profile-container">
+                <div class="profile-frame">
+                    {% if profile_picture_url %}
+                        <img  src="{{ profile_picture_url }}" class="profile-pic" alt="profile picture">
+                    {% else %}
+                        <div class="profile-pic">{{ name[0] }}</div>
+                    {% endif %}
+                </div>
+
+                <h1 class="profile-name">{{ name }}</h1>
+
+                <ul class="profile-title">
+                    {% for skill in skills %}
+                        <li>• {{ skill.title() }}</li>
+                    {% endfor %}
+                </ul>
+
+                <div class="hero-actions">
+                    <a href="{{ url_for('media.media_route') }}" class="primary-link">Enter the Work</a>
+                    <a href="{{ url_for('contact.contact_route') }}" class="secondary-link">Contact</a>
+                </div>
+            </div>
+        </div>
+</header>

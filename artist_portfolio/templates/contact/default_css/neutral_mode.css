@@ -1,0 +1,331 @@
+/* =========================================================
+   CONTACT — MONOLITH (NEUTRAL)
+   Contemporary minimalist slate & gold.
+   Neutral counterpart to contact.css (Onyx) and
+   contact_light_mode.css (Ivory). Pair with neutral_mode.css.
+
+   Same tokens as the other neutral pages:
+   --muted     0.72 opacity (was 0.66 in neutral_mode.css)
+   --gold-text #765D24      (was #80652A in neutral_mode.css)
+
+   Design direction:
+   - Cool slate-grey foundations
+   - Restrained gold accents (quiet glows, soft fills)
+   - Flat, understated surfaces; tighter corner radii
+   - Subtle borders and shadows
+   - Form fields keep a firmer slate border than other
+     components so they stay clearly identifiable as inputs
+========================================================= */
+
+:root {
+  color-scheme: light;
+
+  /* Gold accent */
+  --gold:        #B99B56;
+  --gold-bright: #D0B46F;
+  --gold-text:   #765D24;
+  --gold-soft:   rgba(185, 155, 86, 0.12);
+  --gold-glow:   rgba(185, 155, 86, 0.18);
+  --on-gold:     #252A30;
+
+  /* Slate surfaces */
+  --page:        #DDE1E6;
+  --surface:     #F0F2F4;
+  --surface2:    #E4E7EB;
+  --paper:       #F7F8F9;
+
+  /* Typography */
+  --text:        #252A30;
+  --muted:       rgba(37, 42, 48, 0.72);
+
+  /* Borders and depth */
+  --line:        rgba(82, 101, 121, 0.18);
+  --field-line:  rgba(82, 101, 121, 0.75);   /* input borders: ~3:1 vs card */
+  --shadow:      rgba(37, 42, 48, 0.07);
+  --shadow2:     rgba(37, 42, 48, 0.12);
+
+  /* Translucent surfaces */
+  --glass:        rgba(221, 225, 230, 0.92);
+  --glass-strong: rgba(240, 242, 244, 0.98);
+  --panel:        rgba(240, 242, 244, 0.96);
+}
+
+/* =========================
+   HERO
+========================= */
+.contact-hero {
+  padding: 5rem 5% 2.2rem;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  background:
+    radial-gradient(circle at 50% 30%, rgba(185, 155, 86, 0.09), transparent 52%),
+    linear-gradient(180deg, rgba(221, 225, 230, 0.90), rgba(221, 225, 230, 0.76));
+  border-bottom: 1px solid var(--line);
+  border-radius: 20px;
+  margin-top: -2rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 14px 40px var(--shadow);
+}
+
+/* restrained gold highlight */
+.contact-hero::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 64%;
+  transform: translate(-50%, -50%);
+  width: min(520px, 86vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 999px;
+  z-index: -1;
+
+  background: radial-gradient(circle at 50% 50%, rgba(185, 155, 86, 0.13), transparent 50%);
+  filter: blur(1px);
+}
+
+.contact-hero h1 {
+  color: var(--text);
+  font-size: clamp(1.7rem, 3.6vw, 2.8rem);
+  margin-bottom: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.contact-hero h1::after {
+  content: "";
+  display: block;
+  width: 92px;
+  height: 2px;
+  margin: 1rem auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.contact-hero p {
+  color: var(--muted);
+  max-width: 900px;
+  margin: 0.75rem auto 0;
+  line-height: 1.8;
+  font-size: 1.02rem;
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+.contact-main {
+  max-width: 1100px;
+  margin: 2rem auto 3.5rem;
+  padding: 0 5%;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 1.4rem;
+}
+
+/* =========================
+   FORM CARD
+========================= */
+.hire-form {
+  background: var(--panel);
+  padding: 1.4rem;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  box-shadow:
+    0 14px 40px var(--shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* very subtle corner highlight */
+.hire-form::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background: radial-gradient(circle at 20% 20%, rgba(185, 155, 86, 0.07), transparent 55%);
+  pointer-events: none;
+}
+
+.form-row {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 0.9rem;
+}
+
+.form-row .field { flex: 1; }
+
+label {
+  display: block;
+  color: rgba(37, 42, 48, 0.84);
+  font-weight: 800;
+  margin-bottom: 0.45rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* inputs: paper fill with a firm slate border so fields are
+   clearly identifiable on the light panel */
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--field-line);
+  background: var(--paper);
+  color: var(--text);
+  outline: none;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+/* select arrow in deep gold */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23765D24' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.2rem;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(37, 42, 48, 0.68);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--gold-text);   /* deep gold: >= 3:1 focus indicator */
+  box-shadow: 0 0 0 4px rgba(185, 155, 86, 0.22);
+  background: #FFFFFF;
+}
+
+textarea {
+  min-height: 170px;
+  resize: vertical;
+}
+
+/* =========================
+   SIDEBAR CARD
+========================= */
+.sidebar {
+  background: var(--surface);
+  padding: 1.2rem;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  box-shadow: 0 8px 24px var(--shadow);
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* very subtle corner highlight */
+.sidebar::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background: radial-gradient(circle at 20% 20%, rgba(185, 155, 86, 0.07), transparent 58%);
+  pointer-events: none;
+}
+
+/* =========================
+   SUBMIT ROW
+========================= */
+.submit-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.6rem;
+}
+
+.note {
+  color: rgba(37, 42, 48, 0.70);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 0.9rem 2.2rem;
+  background: var(--gold);
+  color: var(--on-gold);
+  text-decoration: none;
+  font-weight: 900;
+  border-radius: 999px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(185, 155, 86, 0.20);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.cta-button:hover {
+  background: var(--gold-bright);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(185, 155, 86, 0.25);
+}
+
+/* =========================
+   NAV MOBILE SUPPORT
+========================= */
+.h-menu {
+  display: none;
+  cursor: pointer;
+  font-size: 1.4rem;
+  color: var(--text);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 1024px) {
+  .contact-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-hero {
+    padding: 3.4rem 1.25rem 2rem;
+    border-radius: 18px;
+  }
+
+  .contact-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+    padding: 0 1.25rem;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+
+  .submit-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cta-button {
+    width: 100%;
+    text-align: center;
+  }
+
+  textarea { min-height: 140px; }
+}
+
+@media (max-width: 360px) {
+  body { font-size: 14px; }
+}

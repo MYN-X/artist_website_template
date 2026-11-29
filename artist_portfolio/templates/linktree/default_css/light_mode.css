@@ -1,0 +1,489 @@
+/* =========================
+   LINKTREE — IVORY CROWN (LIGHT)
+   Light counterpart to linktree.css.
+   Same tokens as the other light files.
+   Gold = fills/glows; --gold-text = gold used as text.
+========================= */
+
+:root {
+  color-scheme: light;
+
+  --gold:        #C9A84C;
+  --gold-bright: #E0B53A;
+  --gold-text:   #8A6A12;
+  --gold-soft:   rgba(201, 168, 76, 0.20);
+  --gold-glow:   rgba(201, 168, 76, 0.34);
+  --on-gold:     #1C1710;
+
+  --ivory:    #FAF7F0;
+  --surface:  #FFFFFF;
+  --surface2: #F3EEE1;
+  --paper:    #FFFDF8;
+
+  --text:     #1C1710;
+  --muted:    rgba(28, 23, 16, 0.64);
+
+  --line:    rgba(138, 106, 18, 0.20);
+  --shadow:  rgba(70, 52, 10, 0.12);
+  --shadow2: rgba(70, 52, 10, 0.20);
+
+  --glass:        rgba(250, 247, 240, 0.88);
+}
+
+/* Base */
+* { box-sizing: border-box; }
+
+/* Background banner image: washed out and faded so it reads as
+   a soft texture behind ivory, not a dark photo */
+.banner-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  filter: saturate(0.55) contrast(0.85) brightness(1.15);
+  opacity: 0.30;
+}
+
+/* Ivory veil over the image */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 22%, rgba(201, 168, 76, 0.20), transparent 53%),
+    radial-gradient(circle at 50% 60%, rgba(201, 168, 76, 0.10), transparent 67%),
+    linear-gradient(180deg, rgba(252, 250, 244, 0.86), rgba(244, 239, 226, 0.90));
+  backdrop-filter: blur(6px);
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: linear-gradient(180deg, #FCFAF4, #F4EFE2);
+  overflow-x: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Keep content above background */
+nav, .lt-wrap { position: relative; z-index: 2; }
+
+/* =========================
+   NAV
+========================= */
+nav {
+  width: 100%;
+  padding: 1rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: var(--glass);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 24px var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+.logo {
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 1rem;
+  color: var(--gold-text);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  position: relative;
+  transition: color 0.18s ease;
+}
+
+.nav-links a:hover { color: var(--text); }
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  bottom: -10px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.18s ease;
+  opacity: 1;
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(1);
+}
+
+/* =========================
+   WRAP / PROFILE
+========================= */
+.lt-wrap {
+  max-width: 980px;
+  margin: 2.5rem auto 3.5rem;
+  padding: 0 5%;
+  text-align: center;
+}
+
+/* Profile image */
+.profile-pic {
+  width: 140px;
+  height: 140px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 3px solid rgba(160, 124, 28, 0.60);
+  box-shadow:
+    0 0 24px rgba(201, 168, 76, 0.30),
+    0 18px 50px var(--shadow2);
+  background: var(--surface2);
+}
+
+/* Avatar fallback */
+.lt-avatar {
+  width: 140px;
+  height: 140px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+  border: 3px solid rgba(160, 124, 28, 0.60);
+  background:
+    radial-gradient(circle at 50% 30%, rgba(201, 168, 76, 0.28), transparent 58%),
+    var(--surface);
+  box-shadow:
+    0 0 24px rgba(201, 168, 76, 0.30),
+    0 18px 50px var(--shadow2);
+}
+
+/* Name / handle / bio */
+.lt-name {
+  margin-top: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  color: var(--gold-text);
+  text-shadow: 0 2px 24px rgba(201, 168, 76, 0.40);
+}
+
+.lt-handle {
+  margin-top: 0.45rem;
+  color: rgba(28, 23, 16, 0.58);
+  font-weight: 800;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+}
+
+.lt-bio {
+  max-width: 720px;
+  margin: 0.9rem auto 0;
+  color: var(--muted);
+  line-height: 1.85;
+}
+
+/* =========================
+   LINKS SECTION CARD
+========================= */
+.lt-links {
+  margin-top: 2rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow:
+    0 22px 60px var(--shadow2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(14px);
+  padding: 1.4rem 1.2rem 1.6rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.lt-links::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(201, 168, 76, 0.14), transparent 56%),
+    radial-gradient(circle at 60% 30%, rgba(201, 168, 76, 0.09), transparent 62%);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.section-header {
+  position: relative;
+  z-index: 1;
+  margin: 0.4rem 0 1.2rem;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.section-header::after {
+  content: "";
+  display: block;
+  width: 92px;
+  height: 2px;
+  margin: 0.9rem auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 1;
+}
+
+/* =========================
+   CAROUSEL LAYOUT
+========================= */
+.carousel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.carousel-viewport {
+  overflow: hidden;
+  border-radius: 22px;
+}
+
+.carousel-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(260px, 1fr);
+  gap: 14px;
+
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 6px;
+}
+
+.carousel-track::-webkit-scrollbar { display: none; }
+
+/* Carousel buttons */
+.carousel-btn {
+  border: 1px solid rgba(160, 124, 28, 0.45);
+  background: rgba(201, 168, 76, 0.14);
+  color: var(--text);
+  border-radius: 999px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.carousel-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(201, 168, 76, 0.30);
+  border-color: var(--gold-text);
+  box-shadow: 0 10px 26px var(--shadow);
+}
+
+.carousel-btn:disabled {
+  opacity: 0.40;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Dots */
+.carousel-dots {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.carousel-dots .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(138, 106, 18, 0.60);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.carousel-dots .dot[aria-current="true"] {
+  background: var(--gold);
+  border-color: var(--gold-text);
+}
+
+/* =========================
+   STREAMING CARD
+========================= */
+.streaming-card {
+  scroll-snap-align: start;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 50% 28%, rgba(201, 168, 76, 0.16), transparent 60%),
+    radial-gradient(circle at 55% 18%, rgba(201, 168, 76, 0.10), transparent 55%),
+    var(--surface);
+  box-shadow: 0 10px 32px var(--shadow);
+  overflow: hidden;
+  padding: 1.2rem 1.1rem;
+  text-align: left;
+
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.streaming-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(160, 124, 28, 0.50);
+  box-shadow:
+    0 22px 56px var(--shadow2),
+    0 0 20px rgba(201, 168, 76, 0.14);
+}
+
+.streaming-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: rgba(201, 168, 76, 0.18);
+  border: 1px solid rgba(160, 124, 28, 0.38);
+  box-shadow: 0 6px 18px var(--shadow);
+  margin-bottom: 0.9rem;
+}
+
+.streaming-icon img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  /* darker tint so light-colored icons don't wash out on cream */
+  filter: brightness(0.70) sepia(0.6) saturate(2) hue-rotate(5deg);
+}
+
+.streaming-title {
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+  font-size: 0.92rem;
+  margin-bottom: 0.45rem;
+}
+
+.streaming-desc {
+  color: var(--muted);
+  line-height: 1.75;
+  margin: 0 0 1.05rem;
+  font-size: 0.95rem;
+}
+
+/* CTA button */
+.streaming-btn {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  padding: 0.85rem 1.05rem;
+  border-radius: 999px;
+  text-decoration: none;
+
+  background: var(--gold);
+  color: var(--on-gold);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+
+  box-shadow: 0 10px 28px rgba(160, 124, 28, 0.30);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.streaming-btn:hover {
+  background: var(--gold-bright);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(160, 124, 28, 0.40);
+}
+
+/* =========================
+   LEGAL LINE
+========================= */
+.lt-small {
+  margin-top: 1.4rem;
+  color: rgba(28, 23, 16, 0.58);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.lt-small a {
+  color: var(--gold-text);
+  opacity: 1;
+  font-weight: 900;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(138, 106, 18, 0.45);
+  transition: color 0.18s ease, opacity 0.18s ease;
+}
+
+.lt-small a:hover {
+  color: #5E4608;
+  border-bottom-color: #5E4608;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  nav { padding: 0.85rem 5%; }
+  .nav-links { gap: 1rem; }
+
+  .lt-links {
+    padding: 1.2rem 0.9rem;
+    border-radius: 22px;
+  }
+
+  .carousel {
+    grid-template-columns: 1fr;
+  }
+
+  .carousel-btn {
+    display: none; /* swipe + dots on mobile */
+  }
+
+  .carousel-viewport { border-radius: 18px; }
+
+  .carousel-track {
+    grid-auto-columns: minmax(240px, 82%);
+  }
+}
+
+@media (max-width: 420px) {
+  .profile-pic,
+  .lt-avatar {
+    width: 118px;
+    height: 118px;
+  }
+
+  .lt-name { letter-spacing: 0.12em; }
+  .streaming-desc { font-size: 0.92rem; }
+}

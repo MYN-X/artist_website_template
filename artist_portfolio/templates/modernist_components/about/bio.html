@@ -1,0 +1,37 @@
+<section class="about-bio-editorial" aria-labelledby="about-bio-title">
+    <div class="about-bio-intro">
+        <p class="about-bio-kicker">A LIFE IN SOUND / THE ORIGIN STORY</p>
+        <h2 id="about-bio-title">The story<br>behind the work.</h2>
+        <p class="about-bio-deck">
+            The foundations, influences, and creative practice that shape the artist.
+        </p>
+    </div>
+
+    <div class="about-bio-stories">
+        {% if foundation and foundation|length > 0 %}
+            <article class="about-bio-story">
+                <span class="about-bio-number" aria-hidden="true">01</span>
+                <div>
+                    <p class="about-bio-label">THE BEGINNING</p>
+                    <h3>The Foundation</h3>
+                    <p class="about-bio-copy">{{ foundation[0].paragraphs }}</p>
+                </div>
+            </article>
+        {% endif %}
+
+        {% if foundation and foundation|length > 1 %}
+            <article class="about-bio-story">
+                <span class="about-bio-number" aria-hidden="true">02</span>
+                <div>
+                    <p class="about-bio-label">THE PRACTICE</p>
+                    <h3>The Craft</h3>
+                    <p class="about-bio-copy">{{ foundation[1].paragraphs }}</p>
+                </div>
+            </article>
+        {% endif %}
+
+        {% if not foundation or foundation|length == 0 %}
+            <p class="about-bio-empty">The artist's story will be shared here soon.</p>
+        {% endif %}
+    </div>
+</section>

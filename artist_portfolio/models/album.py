@@ -5,7 +5,7 @@ from ..extensions import db
 
 
 class Album(db.Model):
-    __tablename__ = "albums"
+    __tablename__ = "album"
 
     id = db.Column(db.Integer, primary_key=True)
 

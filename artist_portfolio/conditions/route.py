@@ -1,5 +1,5 @@
 from flask import render_template, Blueprint, abort
-from ..models import User, Admin, Client
+from ..models import User, Admin, Client, get_ui_appearance
 import logging
 
 logging.basicConfig(level=logging.DEBUG)
@@ -17,15 +17,23 @@ def conditions_route():
     user = User.query.first()
 
     ga_id = Client.query.filter_by(name='oom_dass').first()
-    ga_id = ga_id.value if ga_id else None
+    ga_id = ga_id.ga4_measurement_id if ga_id else None
 
     admin = Admin.query.first()
     name = user.name.upper()
     email = admin.email if admin else ""
 
+    appearance = get_ui_appearance()
+    default_ui = appearance["default_ui"]
+    modernist_ui = appearance["modernist_ui"]
+    theme = appearance["theme"]
+
     return render_template(
         'conditions.html',
         name=name,
         email=email,
-        ga_id=ga_id
+        ga_id=ga_id,
+        default_ui=default_ui,
+        modernist_ui=modernist_ui,
+        theme=theme,
     )

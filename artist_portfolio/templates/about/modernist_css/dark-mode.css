@@ -1,0 +1,122 @@
+:root {
+    color-scheme: dark;
+    --editorial-paper: #171b1e;
+    --editorial-ink: #f0ede6;
+    --editorial-muted: #b4bdc0;
+    --editorial-rule: rgba(232, 237, 237, 0.2);
+    --editorial-accent: #a7c8d8;
+    --editorial-surface: #202629;
+    --editorial-surface-raised: #282f33;
+}
+
+.about-editorial-hero {
+    color: var(--editorial-ink);
+}
+
+.about-editorial-hero::before {
+    color: rgba(232, 237, 237, 0.045);
+}
+
+.about-editorial-masthead,
+.about-editorial-footer,
+.about-editorial-byline,
+.about-bio-deck,
+.about-bio-empty,
+.about-timeline-deck,
+.about-timeline-empty,
+.about-testimonials-count,
+.about-testimonials-empty {
+    color: var(--editorial-muted);
+}
+
+.about-editorial-masthead,
+.about-editorial-footer,
+.about-bio-editorial,
+.about-bio-stories,
+.about-bio-story,
+.about-timeline-editorial,
+.about-timeline-list,
+.about-timeline-entry,
+.about-testimonials-editorial,
+.about-testimonials-grid,
+.about-testimonial,
+.about-testimonials-empty {
+    border-color: var(--editorial-rule);
+}
+
+.about-editorial-kicker,
+.about-editorial-index,
+.about-bio-kicker,
+.about-bio-label,
+.about-bio-number,
+.about-timeline-kicker,
+.about-timeline-year,
+.about-testimonials-kicker,
+.about-testimonial-mark,
+.about-testimonial-link-mark {
+    color: var(--editorial-accent);
+}
+
+.about-editorial-heading h1,
+.about-bio-intro h2,
+.about-bio-story h3,
+.about-timeline-heading h2,
+.about-testimonials-heading h2,
+.about-testimonial figcaption a,
+.about-testimonial-author {
+    color: var(--editorial-ink);
+}
+
+.about-editorial-aside {
+    border-top-color: var(--editorial-accent);
+}
+
+.about-editorial-brief {
+    color: #d7dddc;
+}
+
+.about-bio-copy,
+.about-timeline-description {
+    color: #c4ccce;
+}
+
+.about-timeline-marker {
+    border-color: var(--editorial-accent);
+    background: var(--editorial-paper);
+}
+
+.about-timeline-marker::before {
+    border-left-color: rgba(167, 200, 216, 0.4);
+}
+
+.about-timeline-number {
+    color: #9da8ac;
+}
+
+.about-testimonial {
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.about-testimonial:hover {
+    background: rgba(255, 255, 255, 0.075);
+}
+
+.about-testimonial blockquote {
+    color: #e0e3de;
+}
+
+.about-testimonial figcaption {
+    color: var(--editorial-muted);
+}
+
+.about-testimonial figcaption a:hover {
+    color: #d3e6ee;
+}
+
+.about-testimonial-rule {
+    background: var(--editorial-accent);
+}
+
+.about-testimonials-empty {
+    color: var(--editorial-muted);
+}

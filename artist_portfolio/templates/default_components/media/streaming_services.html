@@ -1,0 +1,86 @@
+<section>
+    <h2 class="section-header"><span><img src="{{url_for('media.static', filename='img/icons8-streaming-50.png')}}" alt="streaming icon" class="s-icon"> </span> 
+    <span> Streaming Everywhere</span></h2>
+        <div class="streaming-section">
+
+        {% set platforms = [
+        {
+        "key": "spotify",
+        "name": "Spotify",
+        "desc": "Listen on the world's largest music platform.",
+        "icon": "img/icons8-spotify-48.png",
+        "btn": "Open Spotify"
+        },
+        {
+        "key": "soundcloud",
+        "name": "SoundCloud",
+        "desc": "Discover behind-the-scenes tracks and demos.",
+        "icon": "img/icons8-soundcloud-48.png",
+        "btn": "Visit SoundCloud"
+        },
+        {
+        "key": "youtubemusic",
+        "name": "YouTube Music",
+        "desc": "Watch music videos and listen to the catalogue.",
+        "icon": "img/icons8-youtube-music-48.png",
+        "btn": "Open YouTube Music"
+        },
+        {
+        "key": "applemusic",
+        "name": "Apple Music",
+        "desc": "Stream with lossless audio quality.",
+        "icon": "img/icons8-apple-music-48.png",
+        "btn": "Open Apple Music"
+        },
+        {
+        "key": "audiomack",
+        "name": "Audiomack",
+        "desc": "Access exclusive independent artist content.",
+        "icon": "img/icons8-audiomack-48.png",
+        "btn": "Visit Audiomack"
+        },
+        {
+        "key": "bandcamp",
+        "name": "Bandcamp",
+        "desc": "Direct support: stream and purchase.",
+        "icon": "img/icons8-bandcamp-30.png",
+        "btn": "Visit Bandcamp"
+        },
+        {
+        "key": "amazonmusic",
+        "name": "Amazon Music",
+        "desc": "Stream on Amazon Music.",
+        "icon": "img/icons8-amazon-music-48.png",
+        "btn": "Open Amazon Music"
+        },
+        {
+        "key": "itunes",
+        "name": "iTunes",
+        "desc": "Buy and download music on iTunes.",
+        "icon": "img/icons8-itunes-64.png",
+        "btn": "Open iTunes"
+        }] %}
+
+        {% set s = streaming or {} %}
+
+    {% for platform in platforms %}
+        {% if s.get(platform.key) %}
+        <div class="streaming-card">
+        <div class="streaming-icon">
+            <img src="{{ url_for('media.static', filename=platform.icon) }}"
+                alt="{{ platform.name }} icon">
+        </div>
+
+        <div class="streaming-title">{{ platform.name }}</div>
+        <p class="streaming-desc">{{ platform.desc }}</p>
+
+        <a href="{{ s.get(platform.key)|trim }}"
+            class="streaming-btn"
+            target="_blank"
+            rel="noopener noreferrer">
+            {{ platform.btn }}
+        </a>
+        </div>
+        {% endif %}
+    {% endfor %}
+</section>

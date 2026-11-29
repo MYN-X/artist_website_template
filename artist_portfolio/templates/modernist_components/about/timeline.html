@@ -1,0 +1,24 @@
+<section class="about-timeline-editorial" aria-labelledby="about-timeline-title">
+    <div class="about-timeline-heading">
+        <p class="about-timeline-kicker">MILESTONES / A CREATIVE LIFE</p>
+        <h2 id="about-timeline-title">The journey<br>so far.</h2>
+        <p class="about-timeline-deck">
+            A selection of moments that mark the evolution of the work.
+        </p>
+    </div>
+
+    <div class="about-timeline-list">
+        {% if journey_items %}
+            {% for item in journey_items %}
+                <article class="about-timeline-entry">
+                    <time class="about-timeline-year" datetime="{{ item.year }}">{{ item.year }}</time>
+                    <span class="about-timeline-marker" aria-hidden="true"></span>
+                    <p class="about-timeline-description">{{ item.desc }}</p>
+                    <span class="about-timeline-number" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>
+                </article>
+            {% endfor %}
+        {% else %}
+            <p class="about-timeline-empty">New milestones will be added here soon.</p>
+        {% endif %}
+    </div>
+</section>

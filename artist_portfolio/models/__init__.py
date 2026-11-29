@@ -16,6 +16,8 @@ from .skills import Skills
 from .album import Album
 from .album_track import AlbumTrack
 from .album_streaming_link import AlbumStreamingLink
+from .ui import Ui, get_ui_appearance
+from .themes import Theme
 
 
 __all__ = [
@@ -30,4 +32,5 @@ __all__ = [
     "FAQ", "MediaConfig", "Message",
     "ProfileImg", "Service", "Skills",
     "Album", "AlbumTrack", "AlbumStreamingLink",
+    "Ui", "Theme", "get_ui_appearance"
     ]

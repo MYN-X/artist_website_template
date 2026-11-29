@@ -1,0 +1,30 @@
+<section class="featured-playlist-editorial" aria-labelledby="featured-playlist-title">
+    <div class="featured-playlist-copy">
+        <p class="featured-playlist-kicker">CURATED LISTENING / 01</p>
+        <h2 id="featured-playlist-title">Featured<br><em>Playlist</em></h2>
+        <span class="featured-playlist-rule" aria-hidden="true"></span>
+        <h3 class="featured-playlist-name">Greatest Hits</h3>
+        <p class="featured-playlist-description">
+            A curated collection of fan-favorite tracks spanning five years.
+        </p>
+        <p class="featured-playlist-byline">A selection for {{ name.title() }}</p>
+    </div>
+
+    <div class="featured-playlist-panel">
+        <div class="featured-playlist-panel-head">
+            <span>ON REPEAT</span>
+            <span>PLAYLIST / 01</span>
+        </div>
+        {% if featured_playlist %}
+            <iframe
+                src="{{ featured_playlist }}"
+                title="Featured playlist for {{ name.title() }}"
+                loading="lazy"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        {% else %}
+            <p class="featured-playlist-empty">No featured playlist is available yet.</p>
+        {% endif %}
+    </div>
+</section>

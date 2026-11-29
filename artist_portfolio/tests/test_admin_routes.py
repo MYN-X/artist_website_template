@@ -28,6 +28,28 @@ def test_add_and_delete_skill(client):
     assert resp2.json["message"] == "Skill deleted"
 
 
+def test_update_portfolio_appearance(client):
+    _login(client)
+
+    response = client.post(
+        "/update/appearance",
+        json={"ui": "modernist", "theme": "dark"},
+    )
+
+    assert response.status_code == 200
+    assert response.json["success"] is True
+    assert response.json["appearance"] == {
+        "modernist_ui": True,
+        "default_ui": False,
+        "theme": "dark-mode",
+    }
+
+    dashboard = client.get("/admin/dashboard")
+    assert dashboard.status_code == 200
+    assert b'value="modernist"' in dashboard.data
+    assert b'value="dark"' in dashboard.data
+
+
 def test_login_form_csrf_token_allows_admin_login(client):
     import re
 
@@ -337,6 +359,131 @@ def test_delete_gallery_item(client):
     del_resp = client.post(f"/delete gallery item/{item_id}")
     assert del_resp.status_code == 200
     assert del_resp.json["message"] == "Item deleted"
+
+
+def test_update_album_replaces_tracks_and_links(client):
+    import json
+    from artist_portfolio.app import db
+    from artist_portfolio.models import Album, AlbumTrack, AlbumStreamingLink
+
+    _login(client)
+    with client.application.app_context():
+        album = Album(album_name="Before", artist_name="Artist")
+        album.tracklist.append(
+            AlbumTrack(track_number=1, track_name="Old track")
+        )
+        album.streaming_links.append(
+            AlbumStreamingLink(platform="Spotify", url="https://old.example")
+        )
+        db.session.add(album)
+        db.session.commit()
+        album_id = album.id
+
+    response = client.patch(
+        "/update/album",
+        data={
+            "data": json.dumps({
+                "album-info": {
+                    "album-id": album_id,
+                    "album-name": "After",
+                    "artist-name": "Artist",
+                },
+                "tracks": [
+                    {
+                        "track_number": 1,
+                        "track_name": "New track",
+                        "duration": "4:45",
+                    }
+                ],
+                "links": [
+                    {"platform": "Spotify", "url": "https://new.example"}
+                ],
+            })
+        },
+    )
+
+    assert response.status_code == 200
+    with client.application.app_context():
+        album = db.session.get(Album, album_id)
+        assert [(track.track_number, track.track_name) for track in album.tracklist] == [
+            (1, "New track")
+        ]
+        assert [(link.platform, link.url) for link in album.streaming_links] == [
+            ("Spotify", "https://new.example")
+        ]
+
+
+def test_delete_album_removes_its_tracks_and_links(client):
+    from artist_portfolio.app import db
+    from artist_portfolio.models import Album, AlbumTrack, AlbumStreamingLink
+
+    _login(client)
+    with client.application.app_context():
+        album = Album(album_name="To delete", artist_name="Artist")
+        album.tracklist.append(
+            AlbumTrack(track_number=1, track_name="Track")
+        )
+        album.streaming_links.append(
+            AlbumStreamingLink(platform="Spotify", url="https://example.com")
+        )
+        db.session.add(album)
+        db.session.commit()
+        album_id = album.id
+        track_id = album.tracklist[0].id
+        link_id = album.streaming_links[0].id
+
+    response = client.delete(
+        "/delete/album",
+        json={"album_id": album_id},
+    )
+
+    assert response.status_code == 200
+    assert response.json["message"] == "Album deleted"
+    with client.application.app_context():
+        assert db.session.get(Album, album_id) is None
+        assert db.session.get(AlbumTrack, track_id) is None
+        assert db.session.get(AlbumStreamingLink, link_id) is None
+
+
+def test_delete_album_rejects_invalid_id(client):
+    _login(client)
+
+    response = client.delete("/delete/album", json={"album_id": "not-an-id"})
+
+    assert response.status_code == 400
+    assert response.json["message"] == "Invalid album identifier"
+
+
+def test_manage_media_paginates_albums(client):
+    from artist_portfolio.app import db
+    from artist_portfolio.models import Album
+
+    _login(client)
+    with client.application.app_context():
+        db.session.add_all([
+            Album(album_name=f"Paginated album {index}", artist_name="Artist")
+            for index in range(11)
+        ])
+        db.session.commit()
+
+    first_page = client.get("/manage/media")
+    assert first_page.status_code == 200
+    first_page_html = first_page.get_data(as_text=True)
+    assert first_page_html.count('data-album-id=') == 10
+    assert "Paginated album 10" in first_page_html
+    assert "Paginated album 0" not in first_page_html
+    assert "Page 1 of 2" in first_page_html
+
+    second_page = client.get("/manage/media?page=2")
+    assert second_page.status_code == 200
+    second_page_html = second_page.get_data(as_text=True)
+    assert second_page_html.count('data-album-id=') == 1
+    assert "Paginated album 0" in second_page_html
+    assert "Page 2 of 2" in second_page_html
+
+    out_of_range_page = client.get("/manage/media?page=99")
+    assert out_of_range_page.status_code == 200
+    assert "Page 2 of 2" in out_of_range_page.get_data(as_text=True)
 
 
 def test_create_admin_cli_requires_strong_password(client):

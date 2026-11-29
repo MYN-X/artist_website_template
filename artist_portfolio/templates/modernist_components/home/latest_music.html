@@ -1,0 +1,72 @@
+<section class="latest-releases" aria-labelledby="latest-releases-title">
+    <div class="latest-releases-heading">
+        <p class="latest-releases-kicker">NEW WORK / SELECTED RELEASES</p>
+        <h2 id="latest-releases-title">LATEST RELEASES</h2>
+    </div>
+
+    <div class="latest-release-grid">
+        {% if eps and eps|length > 0 %}
+            {% set last_ep = eps[-1] %}
+            <article class="latest-release-card">
+                <div class="release-artwork" aria-hidden="true">
+                    <span class="release-edition">EP / 01</span>
+                    <img src="{{ url_for('media.static', filename='img/icons8-disc-60.png') }}" alt="">
+                </div>
+                <div class="release-copy">
+                    <p class="release-kind">EXTENDED PLAY</p>
+                    <h3 class="release-title">{{ last_ep.title }}</h3>
+                    <p class="release-artist">By {{ name.title() }}</p>
+                    {% if last_ep.stream_url %}
+                        <a href="{{ last_ep.stream_url }}" class="release-link" target="_blank" rel="noopener noreferrer">
+                            LISTEN NOW <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    {% endif %}
+                </div>
+            </article>
+        {% endif %}
+
+        {% if singles and singles|length > 0 %}
+            {% set last_single = singles[-1] %}
+            <article class="latest-release-card">
+                <div class="release-artwork release-artwork-single" aria-hidden="true">
+                    <span class="release-edition">SINGLE / 02</span>
+                    <img src="{{ url_for('media.static', filename='img/icons8-disc-50.png') }}" alt="">
+                </div>
+                <div class="release-copy">
+                    <p class="release-kind">LATEST SINGLE</p>
+                    <h3 class="release-title">{{ last_single.title }}</h3>
+                    <p class="release-artist">By {{ last_single.artist_name }}</p>
+                    {% if last_single.link %}
+                        <a href="{{ last_single.link }}" class="release-link" target="_blank" rel="noopener noreferrer">
+                            LISTEN NOW <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    {% endif %}
+                </div>
+            </article>
+        {% endif %}
+
+        {% if albums and albums|length > 0 %}
+            {% set last_album = albums[-1] %}
+            <article class="latest-release-card">
+                <div class="release-artwork release-artwork-album" aria-hidden="true">
+                    <span class="release-edition">ALBUM / 03</span>
+                    <img src="{{ url_for('media.static', filename='img/icons8-disc-60 (1).png') }}" alt="">
+                </div>
+                <div class="release-copy">
+                    <p class="release-kind">STUDIO ALBUM</p>
+                    <h3 class="release-title">{{ last_album.title }}</h3>
+                    <p class="release-artist">By {{ last_album.artist_name }}</p>
+                    {% if last_album.link %}
+                        <a href="{{ last_album.link }}" class="release-link" target="_blank" rel="noopener noreferrer">
+                            LISTEN NOW <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    {% endif %}
+                </div>
+            </article>
+        {% endif %}
+
+        {% if not (eps and eps|length > 0) and not (singles and singles|length > 0) and not (albums and albums|length > 0) %}
+            <p class="release-empty">New releases will be featured here soon.</p>
+        {% endif %}
+    </div>
+</section>

@@ -1,0 +1,49 @@
+{% set latest_media = [
+    {
+        "type": "image",
+        "cloud_url": url_for("gallery.static", filename="img/3c5b9f05869a4f9b8ef4ef367f641070_test.png"),
+        "title": "After Hours"
+    },
+    {
+        "type": "image",
+        "cloud_url": url_for("gallery.static", filename="img/0d303883f8834ded953f37d6b1158f45_Night_drive_no_destination.png"),
+        "title": "Night Drive"
+    },
+    {
+        "type": "image",
+        "cloud_url": url_for("gallery.static", filename="img/4a4f4675730f4973b9cf489223d07ca1_pexels-efe-ersoy-393937500-20170912.jpg"),
+        "title": "In the Moment"
+    },
+    {
+        "type": "image",
+        "cloud_url": url_for("gallery.static", filename="img/47da3493580c4a55950176c20259c2a7_pexels-wendywei-2350325.jpg"),
+        "title": "On Stage"
+    }
+] %}
+
+<section class="latest-media" aria-labelledby="latest-media-title">
+    <div class="latest-media-heading">
+        <div>
+            <p class="latest-media-kicker">SELECTED MOMENTS / 01—04</p>
+            <h2 id="latest-media-title">LATEST MEDIA</h2>
+        </div>
+        <a class="latest-media-all" href="{{ url_for('gallery.gallery_route') }}">
+            VIEW THE GALLERY <span aria-hidden="true">&rarr;</span>
+        </a>
+    </div>
+
+    <div class="latest-media-grid">
+        {% for item in latest_media %}
+            <figure class="latest-media-item">
+                <div class="latest-media-image">
+                    <img src="{{ item.cloud_url }}" alt="{{ item.title }}" loading="lazy">
+                    <span class="latest-media-type">{{ item.type }}</span>
+                </div>
+                <figcaption>
+                    <span class="latest-media-title">{{ item.title }}</span>
+                    <span class="latest-media-index">{{ "%02d"|format(loop.index) }}</span>
+                </figcaption>
+            </figure>
+        {% endfor %}
+    </div>
+</section>

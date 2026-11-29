@@ -3,7 +3,7 @@ import os
 
 from flask import render_template, Blueprint
 import logging
-from ..models import User, ProfileImg,  MediaConfig, Client
+from ..models import User, ProfileImg, MediaConfig, Client, get_ui_appearance
 logging.basicConfig(level=logging.DEBUG)
 
 linktree = Blueprint(
@@ -66,5 +66,21 @@ def linktree_route():
     profile_pic_obj = ProfileImg.query.first()
     profile_picture_url = profile_pic_obj.profile_picture_url if profile_pic_obj else None
     banner_picture_url = profile_pic_obj.banner_picture_url if profile_pic_obj else None
+
+    appearance = get_ui_appearance()
+    modernist_ui = appearance["modernist_ui"]
+    default_ui = appearance["default_ui"]
+    theme = appearance["theme"]
     
-    return render_template('linktree.html', links=links, config=config, name=name, profile_picture_url=profile_picture_url, banner_picture_url=banner_picture_url, streaming=streaming, ga_id=ga_id)
+    return render_template('linktree.html', 
+                           links=links, 
+                           config=config, 
+                           name=name, 
+                           profile_picture_url=profile_picture_url, 
+                           banner_picture_url=banner_picture_url, 
+                           streaming=streaming, 
+                           ga_id=ga_id,
+                           modernist_ui=modernist_ui,
+                           default_ui=default_ui,
+                           theme=theme,
+                           )

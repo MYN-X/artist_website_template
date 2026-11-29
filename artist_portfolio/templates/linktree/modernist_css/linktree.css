@@ -1,0 +1,535 @@
+.linktree-editorial-header {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    width: min(100% - 3rem, 1280px);
+    min-height: min(660px, calc(88vh - 76px));
+    flex-direction: column;
+    justify-content: space-between;
+    margin: 0 auto clamp(3rem, 7vw, 6rem);
+    padding: clamp(1.25rem, 4vw, 3.5rem) 0;
+    overflow: hidden;
+    color: #202a33;
+}
+
+.linktree-editorial-header::before {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    right: -0.02em;
+    color: rgba(32, 42, 51, 0.035);
+    content: "L";
+    font-family: "Bodoni 72", Didot, "Times New Roman", serif;
+    font-size: clamp(25rem, 62vw, 58rem);
+    font-weight: 700;
+    line-height: 0.7;
+    transform: translateY(-45%);
+    pointer-events: none;
+}
+
+.linktree-editorial-masthead,
+.linktree-editorial-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: #68727a;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.linktree-editorial-masthead {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(32, 42, 51, 0.2);
+}
+
+.linktree-editorial-main {
+    display: grid;
+    grid-template-columns: minmax(200px, 0.48fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2.5rem, 8vw, 8rem);
+    padding: clamp(3.5rem, 9vw, 7rem) clamp(0rem, 5vw, 4rem);
+}
+
+.linktree-editorial-portrait {
+    position: relative;
+    width: min(100%, 20rem);
+    aspect-ratio: 4 / 5;
+    padding: 0.65rem 0.65rem 2.5rem;
+    border: 1px solid rgba(32, 42, 51, 0.25);
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 18px 48px rgba(32, 42, 51, 0.1);
+    transform: rotate(-2deg);
+}
+
+.linktree-editorial-portrait img,
+.linktree-editorial-avatar {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    background: #e8e3d8;
+    color: #315b74;
+    font-family: "Bodoni 72", Didot, "Times New Roman", serif;
+    font-size: clamp(5rem, 10vw, 9rem);
+    object-fit: cover;
+}
+
+.linktree-editorial-portrait-caption {
+    position: absolute;
+    right: 0.65rem;
+    bottom: 0.7rem;
+    left: 0.65rem;
+    overflow: hidden;
+    color: #68727a;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.52rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-align: center;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.linktree-editorial-copy {
+    min-width: 0;
+}
+
+.linktree-editorial-kicker {
+    margin: 0 0 1.5rem;
+    color: #315b74;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.linktree-editorial-copy h1 {
+    margin: 0;
+    color: #202a33;
+    font-family: "Bodoni 72", Didot, "Times New Roman", serif;
+    font-size: clamp(4.5rem, 10vw, 9rem);
+    font-weight: 700;
+    line-height: 0.78;
+    letter-spacing: -0.075em;
+}
+
+.linktree-editorial-copy h1 em {
+    color: #315b74;
+    font-weight: 400;
+}
+
+.linktree-editorial-name {
+    margin: 1.5rem 0 0;
+    color: #202a33;
+    font-family: "Bodoni 72", Didot, "Times New Roman", serif;
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    font-weight: 600;
+}
+
+.linktree-editorial-handle {
+    margin: 0.25rem 0 0;
+    color: #315b74;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+.linktree-editorial-bio {
+    max-width: 43ch;
+    margin: 1rem 0 0;
+    color: #68727a;
+    font-family: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    line-height: 1.6;
+}
+
+.linktree-editorial-footer {
+    padding-top: 1rem;
+    border-top: 1px solid rgba(32, 42, 51, 0.2);
+}
+
+.linktree-editorial-page {
+    padding-bottom: 1rem;
+}
+
+.linktree-editorial-links {
+    width: min(100% - 3rem, 1100px);
+    margin: 0 auto;
+}
+
+.linktree-links-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.55fr);
+    align-items: end;
+    gap: clamp(2rem, 7vw, 7rem);
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.linktree-links-kicker {
+    margin: 0;
+    color: #315b74;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.linktree-links-heading h2 {
+    margin: 1rem 0 0;
+    color: #202a33;
+    font-family: "Bodoni 72", Didot, "Times New Roman", serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 600;
+    line-height: 0.84;
+    letter-spacing: -0.06em;
+}
+
+.linktree-links-heading h2 em {
+    color: #315b74;
+    font-weight: 400;
+}
+
+.linktree-links-intro {
+    max-width: 32ch;
+    margin: 0 0 0.2rem;
+    color: #68727a;
+    font-family: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+    line-height: 1.6;
+}
+
+.linktree-carousel {
+    padding-top: 1rem;
+    border-top: 1px solid rgba(32, 42, 51, 0.2);
+}
+
+.linktree-carousel-toolbar,
+.linktree-carousel-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.linktree-carousel-toolbar {
+    margin-bottom: 1rem;
+}
+
+.linktree-carousel-label,
+.linktree-platform-count {
+    color: #68727a;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.57rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.linktree-carousel-controls {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.linktree-carousel-arrow {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border: 1px solid rgba(32, 42, 51, 0.25);
+    background: transparent;
+    color: #315b74;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.linktree-carousel-arrow:hover:not(:disabled) {
+    border-color: #315b74;
+    background: #315b74;
+    color: #fff;
+}
+
+.linktree-carousel-arrow:disabled {
+    cursor: default;
+    opacity: 0.4;
+}
+
+.linktree-carousel-arrow:focus-visible,
+.linktree-carousel-dots button:focus-visible {
+    outline: 2px solid #315b74;
+    outline-offset: 3px;
+}
+
+.linktree-carousel-viewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+}
+
+.linktree-carousel-viewport::-webkit-scrollbar {
+    display: none;
+}
+
+.linktree-carousel-track {
+    display: flex;
+    width: 100%;
+    min-width: 100%;
+    gap: 1rem;
+    overflow: visible;
+}
+
+.linktree-platform-card {
+    display: flex;
+    flex: 0 0 calc((100% - 2rem) / 3);
+    min-width: 0;
+    min-height: 20rem;
+    flex-direction: column;
+    padding: 1.25rem;
+    border: 1px solid rgba(32, 42, 51, 0.18);
+    background: rgba(255, 255, 255, 0.48);
+    scroll-snap-align: start;
+}
+
+.linktree-platform-topline {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(32, 42, 51, 0.15);
+}
+
+.linktree-platform-number {
+    color: #315b74;
+    font-family: "Bodoni 72", Didot, "Times New Roman", serif;
+    font-size: 1.1rem;
+    font-style: italic;
+}
+
+.linktree-platform-type {
+    color: #68727a;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.52rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.linktree-platform-icon {
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    margin-top: 1.3rem;
+    place-items: center;
+    border: 1px solid rgba(32, 42, 51, 0.15);
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.linktree-platform-icon img {
+    display: block;
+    width: 1.7rem;
+    height: 1.7rem;
+    object-fit: contain;
+}
+
+.linktree-platform-copy {
+    flex: 1;
+    padding: 1rem 0 1.25rem;
+}
+
+.linktree-platform-card .streaming-title {
+    margin: 0;
+    color: #202a33;
+    font-family: "Bodoni 72", Didot, "Times New Roman", serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.linktree-platform-card .streaming-desc {
+    margin: 0.55rem 0 0;
+    color: #68727a;
+    font-family: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.linktree-platform-card .linktree-platform-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.8rem 0 0.35rem;
+    border: 0;
+    border-top: 1px solid #315b74;
+    background: transparent;
+    color: #315b74;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.linktree-platform-card .linktree-platform-link span {
+    font-size: 0.95rem;
+    transition: transform 160ms ease;
+}
+
+.linktree-platform-card .linktree-platform-link:hover span {
+    transform: translateX(4px);
+}
+
+.linktree-platform-card .linktree-platform-link:focus-visible {
+    outline: 2px solid #315b74;
+    outline-offset: 4px;
+}
+
+.linktree-carousel-bottom {
+    min-height: 3rem;
+    padding-top: 0.75rem;
+}
+
+.linktree-carousel-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.linktree-carousel-dots .dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(49, 91, 116, 0.28);
+    cursor: pointer;
+}
+
+.linktree-carousel-dots .dot[aria-current="true"] {
+    background: #315b74;
+}
+
+.linktree-links-empty {
+    margin: 0;
+    padding: 1.5rem 0;
+    color: #68727a;
+    font-family: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+    font-size: 1.1rem;
+}
+
+.linktree-editorial-legal {
+    width: min(100% - 3rem, 1100px);
+    margin: 2rem auto 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(32, 42, 51, 0.18);
+    color: #68727a;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+}
+
+.linktree-editorial-legal a {
+    color: #315b74;
+    text-underline-offset: 0.2em;
+}
+
+@media (max-width: 760px) {
+    .linktree-editorial-header {
+        width: min(100% - 2rem, 1280px);
+        min-height: min(700px, calc(90svh - 68px));
+    }
+
+    .linktree-editorial-main {
+        grid-template-columns: minmax(120px, 0.38fr) minmax(0, 1fr);
+        gap: clamp(1.25rem, 5vw, 3rem);
+        padding: 4rem 0;
+    }
+
+    .linktree-editorial-copy h1 {
+        font-size: clamp(3.7rem, 10vw, 6rem);
+    }
+
+    .linktree-editorial-links,
+    .linktree-editorial-legal {
+        width: min(100% - 2rem, 1100px);
+    }
+
+    .linktree-links-heading {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 1rem;
+    }
+
+    .linktree-platform-card {
+        flex-basis: calc((100% - 1rem) / 2);
+    }
+}
+
+@media (max-width: 480px) {
+    .linktree-editorial-masthead,
+    .linktree-editorial-footer {
+        font-size: 0.51rem;
+        letter-spacing: 0.08em;
+    }
+
+    .linktree-editorial-main {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 2.5rem;
+        padding: 3.5rem 0;
+    }
+
+    .linktree-editorial-portrait {
+        width: min(58%, 14rem);
+    }
+
+    .linktree-editorial-copy {
+        width: 100%;
+        text-align: center;
+    }
+
+    .linktree-editorial-kicker {
+        font-size: 0.58rem;
+    }
+
+    .linktree-editorial-copy h1 {
+        font-size: clamp(4rem, 17vw, 5.5rem);
+    }
+
+    .linktree-editorial-bio {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .linktree-platform-card {
+        flex-basis: 84%;
+        min-height: 18rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .linktree-carousel-arrow,
+    .linktree-platform-card .linktree-platform-link span {
+        transition: none;
+    }
+
+    .linktree-carousel-track {
+        scroll-behavior: auto;
+    }
+
+    .linktree-carousel-viewport {
+        scroll-behavior: auto;
+    }
+}

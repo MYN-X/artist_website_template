@@ -1,0 +1,111 @@
+:root {
+    color-scheme: dark;
+    --editorial-paper: #171b1e;
+    --editorial-ink: #f0ede6;
+    --editorial-muted: #b4bdc0;
+    --editorial-rule: rgba(232, 237, 237, 0.2);
+    --editorial-accent: #a7c8d8;
+}
+
+body {
+    background: var(--editorial-paper);
+    color: var(--editorial-ink);
+}
+
+.site-nav {
+    background: rgba(23, 27, 30, 0.96);
+}
+
+.nav-links,
+.site-footer {
+    background: var(--editorial-paper);
+}
+
+.blog-post-editorial-header {
+    color: var(--editorial-ink);
+}
+
+.blog-post-masthead,
+.blog-post-meta,
+.blog-post-editorial-content figcaption {
+    color: var(--editorial-muted);
+}
+
+.blog-post-masthead,
+.blog-post-meta,
+.blog-post-endmark {
+    border-color: var(--editorial-rule);
+}
+
+.blog-post-back-link,
+.blog-post-kicker,
+.blog-post-meta-divider,
+.blog-post-author,
+.blog-post-section-label,
+.blog-post-endmark > span,
+.blog-post-endmark a {
+    color: var(--editorial-accent);
+}
+
+.blog-post-title-block h1,
+.blog-post-editorial-content h1,
+.blog-post-editorial-content h2,
+.blog-post-editorial-content h3,
+.blog-post-editorial-content h4 {
+    color: var(--editorial-ink);
+}
+
+.blog-post-deck {
+    border-top-color: var(--editorial-accent);
+    color: #c4ccce;
+}
+
+.blog-post-back-link:focus-visible,
+.blog-post-endmark a:focus-visible {
+    outline-color: var(--editorial-accent);
+}
+
+.blog-post-editorial-content {
+    color: #c4ccce;
+}
+
+.blog-post-editorial-content p,
+.blog-post-editorial-content blockquote {
+    color: #c4ccce;
+}
+
+.blog-post-editorial-content a {
+    color: var(--editorial-accent);
+}
+
+.blog-post-editorial-content a:hover {
+    color: #d3e6ee;
+}
+
+.blog-post-editorial-content a:focus-visible {
+    outline-color: var(--editorial-accent);
+}
+
+.blog-post-editorial-content blockquote {
+    border-left-color: var(--editorial-accent);
+}
+
+.blog-post-editorial-content li::marker {
+    color: var(--editorial-accent);
+}
+
+.blog-post-editorial-content pre {
+    border-color: var(--editorial-rule);
+    background: rgba(255, 255, 255, 0.045);
+    color: #e0e3de;
+}
+
+.blog-post-endmark {
+    border-top-color: var(--editorial-rule);
+}
+
+@media (max-width: 900px) {
+    .nav-links {
+        background: var(--editorial-paper);
+    }
+}

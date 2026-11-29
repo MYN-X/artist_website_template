@@ -1,0 +1,43 @@
+<section class="testimonials">
+    <h2>
+        {{ sections.get('testimonials', {}).get('title') or 'What Artists Say' }}
+    </h2>
+
+  <div class="carousel">
+    <button class="carousel-btn" id="prevBtn">← Prev</button>
+
+    <div style="flex:1">
+      {% for t in testimonials %}
+        <div class="carousel-slide{% if loop.first %} active{% endif %}">
+          <div class="slide-quote">
+            "{{ t.testimonial }}"
+          </div>
+
+          <div class="slide-author">
+            — 
+            {% if t.artist_social %}
+              <a href="{{ t.artist_social }}" target="_blank" rel="noopener">
+                {{ t.artist_name }}
+              </a>
+            {% else %}
+              {{ t.artist_name }}
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+
+      {% if testimonials|length == 0 %}
+        <div class="carousel-slide active">
+          <div class="slide-quote">
+            "No testimonials yet."
+          </div>
+          <div class="slide-author">
+            — System
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+    <button class="carousel-btn" id="nextBtn">Next →</button>
+  </div>
+</section>

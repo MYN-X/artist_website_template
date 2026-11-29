@@ -1,0 +1,357 @@
+/* =========================
+   BLOG ARCHIVE — IVORY CROWN (LIGHT)
+   Light counterpart to blog.css.
+   Same tokens as the other light files.
+   Gold = fills/glows; --gold-text = gold used as text.
+========================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  color-scheme: light;
+
+  --gold:        #C9A84C;
+  --gold-bright: #E0B53A;
+  --gold-text:   #8A6A12;
+  --gold-soft:   rgba(201, 168, 76, 0.20);
+  --gold-glow:   rgba(201, 168, 76, 0.34);
+  --on-gold:     #1C1710;
+
+  --ivory:    #FAF7F0;
+  --surface:  #FFFFFF;
+  --surface2: #F3EEE1;
+  --paper:    #FFFDF8;
+
+  --text:     #1C1710;
+  --muted:    rgba(28, 23, 16, 0.64);
+
+  --line:    rgba(138, 106, 18, 0.20);
+  --shadow:  rgba(70, 52, 10, 0.12);
+  --shadow2: rgba(70, 52, 10, 0.20);
+
+  --glass-strong: rgba(250, 247, 240, 0.96);
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================
+   ARCHIVE HERO
+========================= */
+.archive-hero {
+  padding: 5rem 5% 2.2rem;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+
+  background:
+    radial-gradient(circle at 50% 30%, rgba(201, 168, 76, 0.20), transparent 52%),
+    linear-gradient(180deg, rgba(255, 253, 248, 0.92), rgba(250, 247, 240, 0.70));
+  border-bottom: 1px solid var(--line);
+  border-radius: 26px;
+  margin-top: 2rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 14px 44px var(--shadow);
+}
+
+/* gold crown-glow orb behind title */
+.archive-hero::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  transform: translate(-50%, -50%);
+  width: min(520px, 86vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 999px;
+  z-index: -1;
+
+  background:
+    radial-gradient(circle at 50% 50%, rgba(201, 168, 76, 0.22), transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(201, 168, 76, 0.12), transparent 68%);
+  filter: blur(1px);
+  opacity: 0.9;
+}
+
+/* =========================
+   HANDWRITTEN TITLE
+========================= */
+.handwrite {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  color: var(--text);
+  letter-spacing: 0.02em;
+
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  animation: write 2.6s steps(38) forwards, penGlow 1.2s infinite alternate;
+}
+
+.handwrite::after {
+  content: "";
+  display: block;
+  width: 92px;
+  height: 2px;
+  margin: 1rem auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 1;
+}
+
+@keyframes write {
+  from { width: 0;    }
+  to   { width: 100%; }
+}
+
+/* softer glow on light: a big bright halo would just look like a smudge */
+@keyframes penGlow {
+  from { text-shadow: 0 1px 6px  rgba(201, 168, 76, 0.28); }
+  to   { text-shadow: 0 2px 18px rgba(201, 168, 76, 0.55), 0 0 30px rgba(201, 168, 76, 0.22); }
+}
+
+.archive-intro {
+  color: var(--muted);
+  max-width: 900px;
+  margin: 0.85rem auto 0;
+  line-height: 1.8;
+  font-size: 1.02rem;
+}
+
+/* =========================
+   SEARCH BAR
+========================= */
+.search-bar {
+  width: min(760px, 100%);
+  margin: 1.6rem auto 0;
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.6rem;
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 50px var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 0.85rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(160, 124, 28, 0.28);
+  background: var(--paper);
+  color: var(--text);
+  outline: none;
+}
+
+.search-bar input::placeholder {
+  color: rgba(28, 23, 16, 0.45);
+}
+
+.search-bar input:focus {
+  border-color: rgba(138, 106, 18, 0.70);
+  box-shadow: 0 0 0 4px rgba(201, 168, 76, 0.22);
+}
+
+.search-bar button {
+  padding: 0.85rem 1.2rem;
+  border-radius: 999px;
+  border: none;
+  background: var(--gold);
+  color: var(--on-gold);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(160, 124, 28, 0.30);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.search-bar button:hover {
+  background: var(--gold-bright);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px rgba(160, 124, 28, 0.40);
+}
+
+/* =========================
+   ARCHIVE GRID
+========================= */
+.archive-grid {
+  width: 100%;
+  margin: 2rem auto 3.5rem;
+  padding: 0;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.2rem;
+}
+
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 10px 32px var(--shadow);
+  backdrop-filter: blur(12px);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  position: relative;
+}
+
+.post-card::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background: radial-gradient(circle at 20% 20%, rgba(201, 168, 76, 0.14), transparent 55%);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.post-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(160, 124, 28, 0.50);
+  box-shadow:
+    0 22px 56px var(--shadow2),
+    0 0 20px rgba(201, 168, 76, 0.14);
+}
+
+.small-meta {
+  color: var(--gold-text);
+  opacity: 1;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* =========================
+   PAGINATION
+========================= */
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 12px 0 8px;
+  flex-wrap: wrap;
+}
+
+.page-btn,
+.page-number,
+.page-ellipsis {
+  padding: 10px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+
+  background: rgba(255, 255, 255, 0.70);
+  border: 1px solid rgba(160, 124, 28, 0.32);
+  color: var(--muted);
+
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.page-btn:hover,
+.page-number:hover {
+  transform: translateY(-2px);
+  background: rgba(201, 168, 76, 0.26);
+  border-color: rgba(138, 106, 18, 0.65);
+  color: var(--text);
+  box-shadow: 0 10px 26px var(--shadow);
+}
+
+.page-btn.disabled {
+  opacity: 0.40;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.page-number.active {
+  font-weight: 900;
+  color: var(--on-gold);
+  background: var(--gold);
+  border-color: rgba(138, 106, 18, 0.65);
+  box-shadow: 0 10px 26px rgba(160, 124, 28, 0.30);
+}
+
+/* =========================
+   MOBILE NAV
+========================= */
+.h-menu {
+  display: none;
+  cursor: pointer;
+  font-size: 1.4rem;
+  color: var(--text);
+}
+
+@media (max-width: 768px) {
+  .h-menu { display: block; }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    gap: 1.2rem;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 100%;
+    text-align: center;
+    padding: 1.8rem 1.2rem;
+    background: var(--glass-strong);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 18px 32px var(--shadow);
+  }
+
+  .nav-links.active { display: flex; }
+
+  .search-bar {
+    flex-direction: column;
+    border-radius: 22px;
+  }
+
+  .search-bar input,
+  .search-bar button {
+    width: 100%;
+  }
+
+  .archive-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .handwrite {
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: unset;
+  }
+
+  .handwrite::-webkit-scrollbar        { height: 8px; }
+  .handwrite::-webkit-scrollbar-track  { background: var(--surface2); }
+  .handwrite::-webkit-scrollbar-thumb  { background: var(--gold); border-radius: 4px; }
+
+  .handwrite {
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) var(--surface2);
+  }
+}
+
+@media (max-width: 360px) {
+  body { font-size: 14px; }
+  .archive-hero { padding: 3.2rem 1rem 2rem; }
+}

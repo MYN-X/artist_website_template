@@ -1,0 +1,96 @@
+<section>
+    <h2 class="section-header"><span>
+        <img src="{{ url_for('media.static', filename='img/icons8-in-inventory-50.png') }}" alt="catelog icon" class="s-icon">
+    </span> Complete Catalogue</h2>
+    
+    <div class="filters">
+        <button class="filter-btn active" data-filter="all">All Releases</button>
+        <button class="filter-btn" data-filter="latest">Latest</button>
+        <button class="filter-btn" data-filter="singles">Singles</button>
+        <button class="filter-btn" data-filter="eps">EPs</button>
+        <button class="filter-btn" data-filter="albums">Albums</button>
+    </div>
+
+    <div class="music-grid" id="musicGrid">
+
+        <!-- Albums -->
+        {% for album in albums%}
+            <div class="music-card" data-type="albums">
+                <div class="album-cover">
+                    <img src="{{url_for('media.static', filename='img/icons8-disc-60.png')}}"alt="disc icon">
+                </div>
+                <div class="card-content">
+                    <div class="music-title">Album: {{album.title}}</div>
+                    <div class="music-artist">Artist: {{album.artist_name}}</div>
+                    <div class="music-type">Released date: {{album.released_date}}</div>
+                    <div class="card-actions">
+                        <a href="{{album.link}}" class="action-link" target="_blank">Stream</a>
+                        {% if album.buy_link %}
+                            <a href="{{album.buy_link}}" class="action-link secondary" target="_blank">Buy</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+
+        <!-- latest singles -->
+        {% if latest %}
+        
+        <div class="music-card" data-type="latest">
+            <div class="album-cover">
+                <img src="{{url_for('media.static', filename='img/icons8-disc-50.png')}}"alt="disc icon"></div>
+            <div class="card-content">
+                <div class="music-title">Latest Release</div>
+                <div class="music-artist">Artist: {{name.title()}}</div>
+                <div class="card-actions">
+                    <a href="{{latest[0]}}" class="action-link" target="_blank">Stream</a>
+                    <a href="{{latest[1]}}" class="action-link secondary" target="_blank">Buy</a>
+                </div>
+            </div>
+        </div>
+        
+        {% endif %} 
+
+        <!-- singles -->
+        {% if singles %}
+        {% for single in singles %}
+        <div class="music-card" data-type="singles">
+            <div class="album-cover">
+                <img src="{{ url_for('media.static', filename='img/icons8-disc-50.png') }}" alt="disc icon" class="icon">
+            </div>
+            <div class="card-content">
+                <div class="music-title">Single: {{ single.title }}</div>
+                <div class="music-artist">Artist: {{ single.artist_name }}</div>
+                <div class="card-actions">
+                    <a href="{{ single.link }}" class="action-link" target="_blank">Stream</a>
+                    {% if single.buy_link %}
+                        <a href="{{ single.buy_link }}" class="action-link secondary" target="_blank">Buy</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+
+        <!-- EPs (dynamic) -->
+        {% for ep in eps %}
+        <div class="music-card" data-type="eps {% if ep.latest %}latest{% endif %}">
+            <div class="album-cover">
+                <img src="{{url_for('media.static', filename='img/icons8-disc-60 (1).png')}}"alt="disc icon">
+            </div>
+            <div class="card-content">
+                <div class="music-title">EP: {{ ep.title }}</div>
+                <div class="music-artist">Artist: {{ name.title() }}</div>
+                <div class="music-type">EP {% if ep.year %}• {{ ep.year }}{% endif %}</div>
+                <div class="card-actions">
+                    {% if ep.stream_url %}<a href="{{ ep.stream_url }}" class="action-link" target="_blank">Stream</a>{% endif %}
+                    {% if ep.buy_url %}
+                    <a href="{{ ep.buy_url }}" class="action-link secondary" target="_blank">Buy</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+</section>

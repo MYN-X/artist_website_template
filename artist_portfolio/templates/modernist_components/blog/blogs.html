@@ -1,0 +1,49 @@
+<section class="blog-archive-editorial" aria-labelledby="blog-archive-heading">
+    <div class="blog-archive-heading">
+        <div>
+            <p class="blog-archive-kicker">THE JOURNAL / INDEX</p>
+            <h2 id="blog-archive-heading">From the<br><em>notebook</em></h2>
+        </div>
+        {% if pagination %}
+            <p class="blog-archive-count">
+                <span>{{ pagination.total }}</span>
+                {% if pagination.total == 1 %}entry{% else %}entries{% endif %} in the archive
+            </p>
+        {% endif %}
+    </div>
+
+    <div class="blog-archive-list" id="postsGrid">
+        {% for blog in blogs %}
+            <article
+                class="blog-archive-entry post-card{% if loop.first %} blog-archive-entry-featured{% endif %}"
+                data-title="{{ blog.title }}"
+                data-excerpt="{{ blog.excerpt }}">
+                <div class="blog-archive-entry-index" aria-hidden="true">
+                    <span>{{ "%02d"|format(((pagination.page - 1) * per_page) + loop.index) if pagination else "%02d"|format(loop.index) }}</span>
+                    <span class="blog-archive-entry-mark">✳</span>
+                </div>
+
+                <div class="blog-archive-entry-content">
+                    <p class="blog-archive-meta">
+                        <time datetime="{{ blog.date.isoformat() if blog.date else '' }}">
+                            {{ blog.date.strftime('%B %d, %Y') if blog.date else 'Recent' }}
+                        </time>
+                        <span aria-hidden="true">/</span>
+                        <span>{{ blog.reading_time or 5 }} min read</span>
+                    </p>
+                    <h3>{{ blog.title }}</h3>
+                    <p class="blog-archive-excerpt">{{ blog.excerpt }}</p>
+                    <a class="blog-archive-read-link" href="{{ url_for('blog_post.blog_post', blog_id=blog.id) }}">
+                        Read the story <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+            </article>
+        {% else %}
+            <div class="blog-archive-empty">
+                <span class="blog-archive-empty-index" aria-hidden="true">—</span>
+                <p>No transmissions found for this artist yet.</p>
+            </div>
+        {% endfor %}
+    </div>
+
+</section>

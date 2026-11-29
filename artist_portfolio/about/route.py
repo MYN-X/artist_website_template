@@ -1,7 +1,7 @@
 from flask import render_template, Blueprint, redirect
 from ..models import User
 import logging
-from ..models import AboutSection, Expertise, Testimonials, HeroAbout, FoundationAbout, Journey,Client
+from ..models import AboutSection, Expertise, Testimonials, HeroAbout, FoundationAbout, Journey,Client, get_ui_appearance
 import json
 
 logging.basicConfig(level=logging.DEBUG)
@@ -42,4 +42,20 @@ def about_route():
     testimonials = Testimonials.query.all()
     journey_items = Journey.query.order_by(Journey.year.asc()).all()
 
-    return render_template('about.html', sections=section_data, name=name, expertise=expertise, testimonials=testimonials, hero=hero, foundation=foundation, journey_items=journey_items, ga_id=ga_id)
+    appearance = get_ui_appearance()
+    modernist_ui = appearance["modernist_ui"]
+    default_ui = appearance["default_ui"]
+    theme = appearance["theme"]
+
+    return render_template('about.html', 
+                        sections=section_data, 
+                        name=name, 
+                        expertise=expertise, 
+                        testimonials=testimonials, 
+                        hero=hero, 
+                        foundation=foundation, 
+                        journey_items=journey_items, 
+                        ga_id=ga_id,
+                        modernist_ui=modernist_ui,
+                        default_ui=default_ui,
+                        theme=theme)

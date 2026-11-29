@@ -365,5 +365,267 @@ textarea {
     }
 }
 
+.admin-container {
+    width: min(100% - 2rem, 1280px);
+    margin: 2rem auto 4rem;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border: 1px solid rgba(196, 181, 253, 0.15);
+    border-radius: 24px;
+    background:
+        radial-gradient(ellipse at 10% 0%, rgba(168, 85, 247, 0.12), transparent 34rem),
+        linear-gradient(145deg, rgba(30, 41, 59, 0.78), rgba(15, 23, 42, 0.82));
+    box-shadow: 0 24px 70px rgba(4, 8, 20, 0.38);
+}
 
+.admin-title {
+    margin: 0 0 1.75rem;
+    padding: 0.4rem 0 1.2rem;
+    border-bottom: 1px solid rgba(196, 181, 253, 0.14);
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.045em;
+    text-align: left;
+}
+
+.notification {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 1.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(196, 181, 253, 0.22);
+    border-radius: 12px;
+    background: rgba(91, 33, 182, 0.2);
+}
+
+.blog-list,
+.form-section {
+    padding: clamp(1.15rem, 3vw, 1.8rem);
+    border: 1px solid rgba(196, 181, 253, 0.15);
+    border-radius: 18px;
+    background:
+        radial-gradient(ellipse at top right, rgba(168, 85, 247, 0.08), transparent 45%),
+        rgba(255, 255, 255, 0.035);
+    box-shadow: 0 12px 32px rgba(4, 8, 20, 0.2);
+}
+
+.blog-list {
+    margin-bottom: 1.25rem;
+}
+
+.blog-list > h3,
+.form-section > h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0 0 1.2rem;
+    color: #f0e9fb;
+    font-size: 1.18rem;
+    font-weight: 650;
+}
+
+.blog-list > h3::before,
+.form-section > h3::before {
+    width: 0.58rem;
+    height: 0.58rem;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d8b4fe, #8b5cf6);
+    box-shadow: 0 0 16px rgba(168, 85, 247, 0.55);
+    content: "";
+}
+
+.blog-item {
+    gap: 1.25rem;
+    margin-bottom: 0.8rem;
+    padding: 1.2rem;
+    border: 1px solid rgba(196, 181, 253, 0.13);
+    border-radius: 14px;
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.62), rgba(8, 13, 27, 0.44));
+    transition: border-color 160ms ease, transform 160ms ease, background 160ms ease;
+}
+
+.blog-item:hover {
+    transform: translateY(-2px);
+    border-color: rgba(192, 132, 252, 0.35);
+    background: linear-gradient(145deg, rgba(49, 35, 72, 0.62), rgba(8, 13, 27, 0.5));
+}
+
+.blog-item > div:first-child {
+    min-width: 0;
+}
+
+.blog-item h3 {
+    margin: 0 0 0.35rem;
+    color: #eee7fb;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.blog-item p {
+    margin: 0 0 0.55rem;
+    color: #bcb5cc;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.blog-item small {
+    color: #928aa3;
+    font-size: 0.82rem;
+}
+
+.blog-actions {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 0.55rem;
+}
+
+.blog-actions button,
+.page-btn,
+.page-number {
+    min-height: 40px;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid rgba(196, 181, 253, 0.18);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.055);
+    color: #eee7fb;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.blog-actions button:hover,
+.page-btn:not(.disabled):hover,
+.page-number:not(.active):hover {
+    transform: translateY(-1px);
+    border-color: rgba(216, 180, 254, 0.42);
+    background: rgba(168, 85, 247, 0.18);
+}
+
+.blog-actions .edit-btn {
+    border-color: rgba(192, 132, 252, 0.28);
+    background: rgba(147, 51, 234, 0.28);
+}
+
+.blog-actions .delete-btn {
+    border-color: rgba(248, 113, 113, 0.25);
+    background: rgba(185, 28, 28, 0.22);
+}
+
+.pagination {
+    gap: 0.5rem;
+    margin: 1.25rem 0 0;
+}
+
+.page-numbers {
+    gap: 0.4rem;
+}
+
+.page-number,
+.page-ellipsis {
+    min-width: 40px;
+    padding: 0.55rem 0.75rem;
+    border-color: rgba(196, 181, 253, 0.14);
+    color: #d7cde6;
+    text-align: center;
+}
+
+.page-number.active {
+    border-color: rgba(216, 180, 254, 0.45);
+    background: linear-gradient(135deg, #9333ea, #6d28d9);
+    color: white;
+}
+
+.page-btn.disabled {
+    color: #928aa3;
+}
+
+.form-section {
+    display: grid;
+    gap: 0.85rem;
+}
+
+.form-section > h3 {
+    margin-bottom: 0.2rem;
+}
+
+.form-section input[type="text"],
+.form-section textarea {
+    width: 100%;
+    margin: 0;
+    border: 1px solid rgba(196, 181, 253, 0.18);
+    border-radius: 11px;
+    background: rgba(8, 13, 27, 0.56);
+    color: #f3effa;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.form-section input[type="text"]:focus,
+.form-section textarea:focus {
+    border-color: rgba(192, 132, 252, 0.76);
+    background: rgba(8, 13, 27, 0.78);
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.14);
+}
+
+.form-section textarea {
+    min-height: 220px;
+    line-height: 1.65;
+}
+
+.form-section .save-btn {
+    justify-self: start;
+    min-height: 44px;
+    padding: 0.7rem 1.2rem;
+    border: 1px solid rgba(216, 180, 254, 0.2);
+    border-radius: 10px;
+    background: linear-gradient(135deg, #9333ea, #6d28d9);
+    box-shadow: 0 7px 18px rgba(109, 40, 217, 0.18);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.form-section .save-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(109, 40, 217, 0.32);
+}
+
+.save-btn:focus-visible,
+.blog-actions button:focus-visible,
+.page-btn:focus-visible,
+.page-number:focus-visible {
+    outline: 3px solid rgba(216, 180, 254, 0.55);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .admin-container {
+        width: calc(100% - 1rem);
+        margin: 1rem auto 2rem;
+        padding: 1rem;
+        border-radius: 17px;
+    }
+
+    .blog-list,
+    .form-section {
+        padding: 1rem;
+        border-radius: 14px;
+    }
+
+    .blog-item {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0.9rem;
+    }
+
+    .blog-actions button {
+        flex: 1;
+    }
+
+    .form-section .save-btn {
+        width: 100%;
+    }
+
+    .pagination {
+        gap: 0.4rem;
+    }
+}
 

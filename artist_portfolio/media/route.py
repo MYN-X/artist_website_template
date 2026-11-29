@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template
 import logging
 import os, json
-from ..models import MediaConfig, Singles, Albums, User, Client
+from ..models import MediaConfig, Singles, Albums, User, Client, get_ui_appearance
 
 media = Blueprint(
     'media',
@@ -55,6 +55,11 @@ def media_route():
     user = User.query.first()
     name = user.name.upper() if user else "ARTIST"
 
+    appearance = get_ui_appearance()
+    modernist_theme = appearance["modernist_ui"]
+    default_theme = appearance["default_ui"]
+    theme = appearance["theme"]
+
     return render_template(
         'media.html', 
         streaming=streaming, 
@@ -65,5 +70,9 @@ def media_route():
         albums=albums, 
         user=user, 
         name=name,
-        ga_id=ga_id
+        ga_id=ga_id,
+        modernist_theme=modernist_theme,
+        modernist_ui=modernist_theme,
+        default_theme=default_theme,
+        theme=theme,
     )

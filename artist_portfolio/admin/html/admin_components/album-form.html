@@ -1,0 +1,101 @@
+<div class="album-item album-form">
+
+  
+    <h4>New Album</h4>
+    <p>Fill in the details, then add the tracklist and streaming links.</p>
+    
+
+    <!-- Basic details -->
+    <div class="album-form__grid">
+        <label class="field">
+            <span>Album title</span>
+            <input class="album-name" type="text" placeholder="e.g. M">
+        </label>
+
+        <label class="field">
+            <span>Artist</span>
+            <input class="artist-name" type="text" placeholder="Artist name">
+        </label>
+
+        <label class="field">
+            <span>Release date</span>
+            <input class="release-date" type="date">
+        </label>
+
+        <label class="field">
+            <span>Cover image</span>
+            <input class="cover-image" type="file" accept="image/*">
+        </label>
+
+        <label class="field field--full">
+            <span>Description</span>
+            <textarea class="description" rows="3" placeholder="What is this album about?"></textarea>
+        </label>
+    </div>
+
+    <!-- Tracklist -->
+    <section class="album-form__section">
+        <div class="section-head">
+            <div>
+                <h5>Tracklist</h5>
+                <p>Enter the details of each track on the album.</p>
+            </div>
+            <button type="button" class="add-track btn btn--ghost">+ Add track</button>
+        </div>
+
+        <!-- keep this empty (no whitespace) so the CSS empty-state shows -->
+        <div class="tractlist-container"></div>
+    </section>
+
+    <!-- Streaming links -->
+    <section class="album-form__section">
+        <div class="section-head">
+            <div>
+                <h5>Streaming links</h5>
+                <p>Enter the platform and its link.</p>
+            </div>
+            <button type="button" class="btn btn--ghost add-steaming-link">+ Add link</button>
+        </div>
+
+        <div class="link-container">
+
+        </div>
+    </section>
+
+    <!-- Actions -->
+    
+    <button type="button" class="btn btn--ghost " data-media-action="cancel-new-album">Cancel</button>
+    <button type="button" class="btn btn--primary save-new-album" data-media-action="save-new-album">Save album</button>
+    
+
+    <!-- Row templates (scoped to this album form; clone with JS) -->
+    <template class="template" id="track-template">
+        <details class="accordion template"  open>
+            <summary><span class="accordion__title">Track</span></summary>
+
+            <div class="tracklist-container">
+                <div class="accordion__body track-row">
+                    <input class="track-number" type="number" min="1" step="1" inputmode="numeric" placeholder="#">
+                    <input class="track-name" type="text" placeholder="Track name">
+                    <input class="track-duration" type="text" placeholder="Duration (3:45)">
+                    <button class="save-btn remove-row" type="button" class="btn btn--danger btn--sm remove-row">Remove</button>
+                </div>
+            </div>
+        </details>
+    </template>
+
+    <template class="template" id="streaming-template">
+        <details class="accordion template" open>
+            <summary><span class="accordion__title">Streaming link</span></summary>
+
+            <div class="link-container">
+                <div class="accordion__body link-row">
+                    <input class="platform-name" type="text" placeholder="Platform (e.g. Spotify)">
+                    <input class="platform-url" type="text" placeholder="https://...">
+                    <button class="save-btn remove-row" type="button" class="btn btn--danger btn--sm remove-row">Remove</button>
+                </div>
+            </div>
+        </details>
+    </template>
+
+</div>

@@ -1,0 +1,60 @@
+<section class="events-section">
+    <h2>UPCOMING EVENTS</h2>
+
+    <div class="event-cards">
+        <div class="card">
+            <div class="event-icon">
+                <img src="{{ url_for('home.static', filename='img/img.icons8-location.png') }}" alt="">
+                <div class="event-title">
+                    <h3>POSITIONS TOUR</h3>
+                </div>
+            </div>
+            <div class="event-description">
+                {{ lipsum(n=5, html=True, min=2, max=10) }}
+            </div>
+
+            <div class="ticket-link">
+                <a href="">TICKETS AVAILABLE</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="event-icon">
+                <img src="{{ url_for('home.static', filename='img/img.icons8-location.png') }}" alt="">
+                <div class="event-title">
+                    <h3>PRIDEDAY PERFORMANCE</h3>
+                </div>
+            </div>
+            <div class="event-description">
+                {{ lipsum(n=5, html=True, min=2, max=10) }}
+            </div>
+
+            <div class="ticket-link">
+                <a href="">TICKETS AVAILABLE</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="event-icon">
+                <img src="{{ url_for('home.static', filename='img/img.icons8-location.png') }}" alt="">
+                <div class="event-title">
+                    <h3>POSITIONS TOUR</h3>
+                </div>
+            </div>
+            <div class="event-description">
+                {{ lipsum(n=5, html=True, min=2, max=10) }}
+            </div>
+
+            <div class="ticket-link">
+                <a href="">TICKETS AVAILABLE</a>
+            </div>
+        </div>
+
+
+    </div>
+
+    <div class="event-page-link">
+        <a href="">VIEW ALL DATES</a>
+    </div>
+
+</section>

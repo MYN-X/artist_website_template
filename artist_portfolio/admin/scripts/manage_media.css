@@ -1,7 +1,121 @@
- .admin-container{max-width:1000px;margin:3rem auto;padding:2rem;background:rgba(30,41,59,0.6);border-radius:12px}
+ .admin-container{max-width:1000px;
+    margin:3rem auto;
+    padding:2rem;
+    background:rgba(30,41,59,0.6);
+    border-radius:12px;
+    
+}
+
         .section{background:rgba(255,255,255,0.03);padding:1rem;border-radius:8px;margin-bottom:1rem}
         input[type=text], textarea{width:100%;padding:.7rem;border-radius:8px;background:rgba(0,0,0,0.35);border:1px solid rgba(168,85,247,0.2);color:#e6e6e6}
-        .save-btn{padding:.6rem 1rem;background:linear-gradient(135deg,#a855f7,#8b5cf6);border:none;border-radius:8px;color:#fff;cursor:pointer}
+        .save-btn{padding:.6rem 1rem;background:linear-gradient(135deg,#a855f7,#8b5cf6);border:none;border-radius:8px;color:#fff;cursor:pointer;transition:all .2s ease}
+        .save-btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(168,85,247,0.25)}
+        .save-btn.danger,
+        .remove-album-btn,
+        .remove-single-btn,
+        .remove-eps-btn {
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+            border: 1px solid rgba(248, 113, 113, 0.5);
+            box-shadow: 0 10px 22px rgba(239, 68, 68, 0.2);
+        }
+        .save-btn.danger:hover,
+        .remove-album-btn:hover,
+        .remove-single-btn:hover,
+        .remove-eps-btn:hover {
+            filter: brightness(1.08);
+            box-shadow: 0 10px 24px rgba(239, 68, 68, 0.32);
+        }
+        .album-item.is-confirming-delete {
+            border: 1px solid rgba(248, 113, 113, 0.8);
+            background: rgba(127, 29, 29, 0.18);
+            box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.14);
+        }
+        .album-pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .75rem;
+            margin: 1rem 0;
+        }
+        .album-page-link,
+        .album-page-status {
+            padding: .5rem .85rem;
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            border-radius: 8px;
+            color: #e6e6e6;
+            text-decoration: none;
+        }
+        .album-page-link:hover:not(.disabled) {
+            background: rgba(168, 85, 247, 0.2);
+        }
+        .album-page-link.disabled {
+            opacity: .45;
+        }
+        .album-delete-confirm-modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        .album-delete-confirm-modal.show {
+            display: flex;
+        }
+        .album-delete-confirm-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.72);
+            backdrop-filter: blur(4px);
+        }
+        .album-delete-confirm-dialog {
+            position: relative;
+            width: min(420px, calc(100% - 2rem));
+            background: rgba(15, 23, 42, 0.97);
+            border: 1px solid rgba(248, 113, 113, 0.35);
+            border-radius: 16px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+            padding: 1.25rem;
+            color: #f8fafc;
+        }
+        .album-delete-confirm-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: .75rem;
+        }
+        .album-delete-confirm-header h3 {
+            margin: 0;
+            font-size: 1.3rem;
+            color: #fca5a5;
+        }
+        .album-delete-close {
+            border: none;
+            background: transparent;
+            color: #e5e7eb;
+            font-size: 1.7rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .album-delete-confirm-text {
+            margin: 0 0 1.25rem;
+            color: #dbeafe;
+            line-height: 1.6;
+        }
+        .album-delete-confirm-actions {
+            display: flex;
+            gap: .75rem;
+            justify-content: flex-end;
+        }
+        .album-delete-cancel {
+            background: rgba(148, 163, 184, 0.2);
+            color: #f8fafc;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+        }
+        .album-delete-submit {
+            min-width: 140px;
+        }
         .s-list, .eps-list{margin-top:.5rem}
         .latest-item,.eps-item{display:flex;gap:.5rem;align-items:flex-start;margin-bottom:.5rem}
         .s-item, .eps-item input{flex:1}
@@ -10,6 +124,11 @@
   display: none;
   cursor: pointer;
   font-size: 1.4rem;
+}
+
+.album-list{
+    overflow-y: scroll;
+    height: max-content;
 }
 
 @media (max-width: 360px) {
@@ -173,3 +292,766 @@
     }
 }
 
+
+
+
+/* =========================================================
+   Album form (append to manage_media.css)
+   Everything is scoped under .album-form so nothing leaks
+   into the rest of the admin page.
+   ========================================================= */
+
+.album-form {
+    --af-accent: #a855f7;
+    --af-accent-2: #8b5cf6;
+    --af-soft: #c4b5fd;
+    --af-border: rgba(168, 85, 247, 0.25);
+    --af-field: rgba(0, 0, 0, 0.35);
+    --af-text: #e6e6e6;
+    --af-muted: #9ca3af;
+    --af-danger: #f87171;
+
+    display: block;
+    margin: 1rem 0 1.5rem;
+    padding: 1.5rem;
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid var(--af-border);
+    border-radius: 14px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    color: var(--af-text);
+    color-scheme: dark; /* light calendar icon on the date input */
+    animation: af-in 0.25s ease-out;
+}
+
+@keyframes af-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Header ---------- */
+.album-form__head {
+    margin-bottom: 1.25rem;
+}
+
+.album-form__head h4 {
+    font-size: 1.4rem;
+    color: var(--af-accent);
+}
+
+.album-form__head p,
+.album-form .section-head p {
+    color: var(--af-muted);
+    font-size: 0.9rem;
+}
+
+/* ---------- Fields ---------- */
+.album-form__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.album-form .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+}
+
+.album-form .field--full {
+    grid-column: 1 / -1;
+}
+
+.album-form .field > span {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--af-soft);
+}
+
+.album-form input[type="text"],
+.album-form input[type="number"],
+.album-form input[type="date"],
+.album-form input[type="file"],
+.album-form textarea {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    background: var(--af-field);
+    border: 1px solid var(--af-border);
+    border-radius: 8px;
+    color: var(--af-text);
+    font: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.album-form textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.album-form input::placeholder,
+.album-form textarea::placeholder {
+    color: rgba(230, 230, 230, 0.4);
+}
+
+.album-form input:focus,
+.album-form textarea:focus {
+    outline: none;
+    border-color: var(--af-accent);
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25);
+}
+
+.album-form input[type="file"] {
+    padding: 0.45rem;
+    cursor: pointer;
+}
+
+.album-form input[type="file"]::file-selector-button {
+    margin-right: 0.75rem;
+    padding: 0.4rem 0.8rem;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(135deg, var(--af-accent), var(--af-accent-2));
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* hide number spinners, they eat space in the narrow # column */
+.album-form input[type="number"] {
+    -moz-appearance: textfield;
+}
+.album-form input[type="number"]::-webkit-outer-spin-button,
+.album-form input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* ---------- Sections ---------- */
+.album-form__section {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(168, 85, 247, 0.15);
+    border-radius: 10px;
+}
+
+.album-form .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.album-form .section-head h5 {
+    font-size: 1.05rem;
+    color: var(--af-soft);
+}
+
+/* Empty states: work because the containers are truly empty */
+.tractlist-container,
+.link-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.album-form .tractlist-container:empty::before,
+.album-form .link-container:empty::before {
+    display: block;
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--af-muted);
+    border: 1px dashed var(--af-border);
+    border-radius: 8px;
+}
+
+.album-form .tractlist-container:empty::before { content: "No tracks added yet."; }
+.album-form .link-container:empty::before      { content: "No streaming links added yet."; }
+
+/* ---------- Accordion rows ---------- */
+.album-form .accordion {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--af-border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.album-form .accordion[open] {
+    border-color: rgba(168, 85, 247, 0.5);
+    box-shadow: 0 4px 16px rgba(168, 85, 247, 0.15);
+}
+
+.album-form .accordion summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    color: var(--af-soft);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition: background 0.2s;
+}
+
+.album-form .accordion summary::-webkit-details-marker { display: none; }
+.album-form .accordion summary::marker { content: ""; }
+
+.album-form .accordion summary:hover {
+    background: rgba(168, 85, 247, 0.12);
+}
+
+/* chevron */
+.album-form .accordion summary::after {
+    content: "";
+    width: 0.55rem;
+    height: 0.55rem;
+    border-right: 2px solid var(--af-soft);
+    border-bottom: 2px solid var(--af-soft);
+    transform: rotate(45deg);
+    transition: transform 0.2s;
+}
+
+.album-form .accordion[open] summary::after {
+    transform: rotate(-135deg);
+}
+
+.album-form .accordion__body {
+    padding: 1rem;
+    border-top: 1px solid var(--af-border);
+}
+
+.album-form .track-row {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) 150px auto;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.album-form .link-row {
+    display: grid;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr) auto;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+/* ---------- Buttons ---------- */
+.album-form .btn {
+    padding: 0.6rem 1.1rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.15s, box-shadow 0.2s, background 0.2s, border-color 0.2s;
+}
+
+.album-form .btn:hover  { transform: translateY(-1px); }
+.album-form .btn:active { transform: none; }
+
+.album-form .btn--primary {
+    background: linear-gradient(135deg, var(--af-accent), var(--af-accent-2));
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.35);
+}
+
+.album-form .btn--primary:hover {
+    box-shadow: 0 6px 20px rgba(168, 85, 247, 0.55);
+}
+
+.album-form .btn--ghost {
+    background: transparent;
+    border-color: var(--af-border);
+    color: var(--af-soft);
+}
+
+.album-form .btn--ghost:hover {
+    background: rgba(168, 85, 247, 0.12);
+    border-color: var(--af-accent);
+}
+
+.album-form .btn--danger {
+    background: transparent;
+    border-color: rgba(248, 113, 113, 0.4);
+    color: var(--af-danger);
+}
+
+.album-form .btn--danger:hover {
+    background: rgba(248, 113, 113, 0.12);
+    border-color: var(--af-danger);
+}
+
+.album-form .btn--sm {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.8rem;
+}
+
+.album-form__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--af-border);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+    .album-form {
+        padding: 1rem;
+    }
+
+    .album-form__grid,
+    .album-form .track-row,
+    .album-form .link-row {
+        grid-template-columns: 1fr;
+    }
+
+    .album-form .section-head {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .album-form__actions {
+        flex-direction: column-reverse;
+    }
+
+    .album-form .btn {
+        width: 100%;
+    }
+}
+
+.admin-container {
+    width: min(100% - 2rem, 1280px);
+    max-width: 1280px;
+    margin: 2rem auto 4rem;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border: 1px solid rgba(196, 181, 253, 0.15);
+    border-radius: 24px;
+    background:
+        radial-gradient(ellipse at 10% 0%, rgba(168, 85, 247, 0.12), transparent 34rem),
+        linear-gradient(145deg, rgba(30, 41, 59, 0.78), rgba(15, 23, 42, 0.82));
+    box-shadow: 0 24px 70px rgba(4, 8, 20, 0.38);
+}
+
+.admin-container > h1 {
+    margin: 0 0 1.75rem;
+    padding: 0.4rem 0 1.2rem;
+    border-bottom: 1px solid rgba(196, 181, 253, 0.14);
+    color: #eee7fb;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.045em;
+}
+
+.section {
+    margin: 0 0 1.25rem;
+    padding: clamp(1.15rem, 3vw, 1.8rem);
+    border: 1px solid rgba(196, 181, 253, 0.15);
+    border-radius: 18px;
+    background:
+        radial-gradient(ellipse at top right, rgba(168, 85, 247, 0.08), transparent 45%),
+        rgba(255, 255, 255, 0.035);
+    box-shadow: 0 12px 32px rgba(4, 8, 20, 0.2);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.section:hover {
+    border-color: rgba(192, 132, 252, 0.3);
+    box-shadow: 0 16px 38px rgba(4, 8, 20, 0.28);
+}
+
+.section > h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0 0 0.55rem;
+    color: #f0e9fb;
+    font-size: 1.18rem;
+    font-weight: 650;
+}
+
+.section > h3::before {
+    width: 0.58rem;
+    height: 0.58rem;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d8b4fe, #8b5cf6);
+    box-shadow: 0 0 16px rgba(168, 85, 247, 0.55);
+    content: "";
+}
+
+.section > p {
+    margin: 0 0 1.15rem;
+    color: #bcb5cc;
+    line-height: 1.6;
+}
+
+.section label,
+.media-field > span {
+    color: #c9c1d5;
+    font-size: 0.86rem;
+    font-weight: 650;
+}
+
+.streaming-links-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem 1rem;
+}
+
+.media-field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.section input[type="text"],
+.section input[type="number"],
+.section input[type="date"],
+.section input[type="file"],
+.section textarea {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0.78rem 0.9rem;
+    border: 1px solid rgba(196, 181, 253, 0.18);
+    border-radius: 10px;
+    background: rgba(8, 13, 27, 0.56);
+    color: #f3effa;
+    font: inherit;
+    font-size: 0.92rem;
+    color-scheme: dark;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.section input:focus,
+.section textarea:focus {
+    border-color: rgba(192, 132, 252, 0.76);
+    background: rgba(8, 13, 27, 0.78);
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.14);
+    outline: none;
+}
+
+.section input::placeholder,
+.section textarea::placeholder {
+    color: #887f98;
+}
+
+.section input[type="file"] {
+    padding: 0.5rem;
+}
+
+.section input[type="file"]::file-selector-button {
+    margin-right: 0.7rem;
+    padding: 0.45rem 0.75rem;
+    border: 0;
+    border-radius: 7px;
+    background: rgba(168, 85, 247, 0.22);
+    color: #e9d5ff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.save-btn,
+.add-album {
+    min-height: 42px;
+    padding: 0.65rem 1rem;
+    border: 1px solid rgba(216, 180, 254, 0.2);
+    border-radius: 10px;
+    background: linear-gradient(135deg, #9333ea, #6d28d9);
+    box-shadow: 0 7px 18px rgba(109, 40, 217, 0.18);
+    color: white;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+.save-btn:hover,
+.add-album:hover {
+    transform: translateY(-1px);
+    border-color: rgba(233, 213, 255, 0.42);
+    box-shadow: 0 10px 24px rgba(109, 40, 217, 0.32);
+}
+
+.save-btn.danger,
+.remove-album-btn,
+.remove-single-btn,
+.remove-eps-btn {
+    border-color: rgba(248, 113, 113, 0.28);
+    background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+    box-shadow: none;
+}
+
+.save-btn:focus-visible,
+.add-album:focus-visible,
+.album-pagination a:focus-visible,
+.accordion summary:focus-visible {
+    outline: 3px solid rgba(216, 180, 254, 0.55);
+    outline-offset: 3px;
+}
+
+.streaming-section > div:last-child,
+.section > div[style*="margin-top"] {
+    margin-top: 1rem !important;
+}
+
+#handleDisplay {
+    color: #e9d5ff;
+}
+
+.eps-list,
+.s-list {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.9rem;
+}
+
+.eps-item,
+.s-item,
+.latest-item {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 0.85rem;
+    border: 1px solid rgba(196, 181, 253, 0.13);
+    border-radius: 12px;
+    background: rgba(8, 13, 27, 0.32);
+}
+
+.eps-item input,
+.s-item input {
+    flex: initial;
+}
+
+.eps-item .small,
+.small {
+    width: 100%;
+}
+
+.album-list {
+    height: auto;
+    overflow: visible;
+}
+
+.albums-container {
+    display: grid;
+    gap: 0.8rem;
+}
+
+.album-item.accordion {
+    overflow: hidden;
+    border: 1px solid rgba(196, 181, 253, 0.15);
+    border-radius: 13px;
+    background: rgba(8, 13, 27, 0.34);
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.album-item.accordion[open] {
+    border-color: rgba(168, 85, 247, 0.38);
+    box-shadow: 0 8px 24px rgba(4, 8, 20, 0.2);
+}
+
+.album-item.accordion > summary,
+.track-row > summary,
+.links-container details > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.1rem;
+    color: #eee7fb;
+    font-weight: 650;
+    cursor: pointer;
+    list-style: none;
+}
+
+.album-item.accordion > summary::-webkit-details-marker,
+.track-row > summary::-webkit-details-marker,
+.links-container details > summary::-webkit-details-marker {
+    display: none;
+}
+
+.album-item.accordion > summary::after,
+.track-row > summary::after,
+.links-container details > summary::after {
+    width: 0.5rem;
+    height: 0.5rem;
+    flex: 0 0 auto;
+    border-right: 2px solid #c4b5fd;
+    border-bottom: 2px solid #c4b5fd;
+    content: "";
+    transform: rotate(45deg);
+    transition: transform 160ms ease;
+}
+
+.album-item.accordion[open] > summary::after,
+.track-row[open] > summary::after,
+.links-container details[open] > summary::after {
+    transform: rotate(225deg);
+}
+
+.album-item.accordion > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+    padding: 1rem;
+    border-top: 1px solid rgba(196, 181, 253, 0.12);
+}
+
+.album-item.accordion > div > p,
+.album-item.accordion > div > h3,
+.album-item.accordion > div > .album-form__section,
+.album-item.accordion > div > button {
+    grid-column: 1 / -1;
+}
+
+.album-item .field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.album-item .field > span {
+    color: #c9c1d5;
+    font-size: 0.82rem;
+    font-weight: 650;
+}
+
+.album-item h3 {
+    margin: 0.5rem 0 0;
+    color: #e9d5ff;
+    font-size: 1rem;
+}
+
+.album-form__section {
+    min-width: 0;
+    margin: 0.2rem 0 0;
+    padding: 0.85rem;
+    border: 1px solid rgba(196, 181, 253, 0.13);
+    border-radius: 11px;
+    background: rgba(8, 13, 27, 0.28);
+}
+
+.album-form__section ul {
+    margin: 0;
+    padding: 0;
+}
+
+.album-form__section li {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    gap: 0.65rem;
+    padding: 0.65rem;
+    color: #bcb5cc;
+}
+
+.track-row,
+.links-container details {
+    overflow: hidden;
+    border: 1px solid rgba(196, 181, 253, 0.12);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.track-row > summary,
+.links-container details > summary {
+    padding: 0.65rem 0.8rem;
+    font-size: 0.87rem;
+}
+
+.track-row li {
+    grid-template-columns: 90px repeat(2, minmax(0, 1fr));
+}
+
+.album-pagination {
+    padding: 0.8rem 0;
+}
+
+.album-page-link,
+.album-page-status {
+    border-color: rgba(196, 181, 253, 0.2);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.045);
+    color: #e6ddf3;
+}
+
+.album-page-link:hover:not(.disabled) {
+    background: rgba(168, 85, 247, 0.18);
+}
+
+.no-albums {
+    margin: 0;
+    padding: 1.5rem;
+    border: 1px dashed rgba(196, 181, 253, 0.2);
+    border-radius: 12px;
+    color: #bcb5cc;
+    text-align: center;
+}
+
+#latestList > .eps-item.latest-url {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+#latestList a {
+    color: #d8b4fe;
+}
+
+@media (max-width: 640px) {
+    .admin-container {
+        width: calc(100% - 1rem);
+        margin: 1rem auto 2rem;
+        padding: 1rem;
+        border-radius: 17px;
+    }
+
+    .section {
+        padding: 1rem;
+        border-radius: 14px;
+    }
+
+    .streaming-links-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .eps-item,
+    .s-item,
+    .latest-item {
+        grid-template-columns: 1fr;
+    }
+
+    .album-item.accordion > div {
+        grid-template-columns: 1fr;
+        padding: 0.8rem;
+    }
+
+    .track-row li {
+        grid-template-columns: 1fr;
+    }
+
+    .section > div[style*="margin-top"] {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+    }
+
+    .save-btn,
+    .add-album {
+        width: auto;
+        max-width: 100%;
+    }
+}

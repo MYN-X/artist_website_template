@@ -1,0 +1,122 @@
+{% set catalog = namespace(count=0) %}
+
+<section class="catalog-editorial" aria-labelledby="catalog-title">
+    <header class="catalog-heading">
+        <div>
+            <p class="catalog-kicker">THE DISCOGRAPHY / INDEX 01—</p>
+            <h2 id="catalog-title">Complete<br><em>Catalogue</em></h2>
+        </div>
+        <p class="catalog-deck">
+            Releases, collected in one place. Choose a format to explore the archive.
+        </p>
+    </header>
+
+    <nav class="catalog-filters" aria-label="Filter music catalogue">
+        <button class="filter-btn active" type="button" data-filter="all">All releases</button>
+        <button class="filter-btn" type="button" data-filter="latest">Latest</button>
+        <button class="filter-btn" type="button" data-filter="singles">Singles</button>
+        <button class="filter-btn" type="button" data-filter="eps">EPs</button>
+        <button class="filter-btn" type="button" data-filter="albums">Albums</button>
+    </nav>
+
+    <div class="catalog-grid" id="musicGrid">
+        {% for album in albums %}
+            {% set catalog.count = catalog.count + 1 %}
+            <article class="catalog-entry music-card" data-type="albums">
+                <div class="catalog-entry-head">
+                    <span class="catalog-entry-number">{{ "%02d"|format(catalog.count) }}</span>
+                    <span class="catalog-entry-kind">Album</span>
+                </div>
+                <div class="catalog-entry-copy">
+                    <h3>{{ album.title }}</h3>
+                    <p class="catalog-entry-artist">{{ album.artist_name }}</p>
+                    {% if album.released_date %}
+                        <p class="catalog-entry-detail">Released / {{ album.released_date }}</p>
+                    {% endif %}
+                </div>
+                <div class="catalog-entry-actions">
+                    {% if album.link %}
+                        <a href="{{ album.link }}" target="_blank" rel="noopener noreferrer">Stream <span aria-hidden="true">&rarr;</span></a>
+                    {% endif %}
+                    {% if album.buy_link %}
+                        <a href="{{ album.buy_link }}" target="_blank" rel="noopener noreferrer">Buy <span aria-hidden="true">&rarr;</span></a>
+                    {% endif %}
+                </div>
+            </article>
+        {% endfor %}
+
+        {% if latest %}
+            {% set catalog.count = catalog.count + 1 %}
+            <article class="catalog-entry music-card catalog-entry-latest" data-type="latest">
+                <div class="catalog-entry-head">
+                    <span class="catalog-entry-number">{{ "%02d"|format(catalog.count) }}</span>
+                    <span class="catalog-entry-kind">New / Latest</span>
+                </div>
+                <div class="catalog-entry-copy">
+                    <h3>Latest Release</h3>
+                    <p class="catalog-entry-artist">{{ name.title() }}</p>
+                    <p class="catalog-entry-detail">The most recent addition to the catalogue</p>
+                </div>
+                <div class="catalog-entry-actions">
+                    {% if latest[0] %}
+                        <a href="{{ latest[0] }}" target="_blank" rel="noopener noreferrer">Stream <span aria-hidden="true">&rarr;</span></a>
+                    {% endif %}
+                    {% if latest[1] %}
+                        <a href="{{ latest[1] }}" target="_blank" rel="noopener noreferrer">Buy <span aria-hidden="true">&rarr;</span></a>
+                    {% endif %}
+                </div>
+            </article>
+        {% endif %}
+
+        {% for single in singles %}
+            {% set catalog.count = catalog.count + 1 %}
+            <article class="catalog-entry music-card" data-type="singles">
+                <div class="catalog-entry-head">
+                    <span class="catalog-entry-number">{{ "%02d"|format(catalog.count) }}</span>
+                    <span class="catalog-entry-kind">Single</span>
+                </div>
+                <div class="catalog-entry-copy">
+                    <h3>{{ single.title }}</h3>
+                    <p class="catalog-entry-artist">{{ single.artist_name }}</p>
+                </div>
+                <div class="catalog-entry-actions">
+                    {% if single.link %}
+                        <a href="{{ single.link }}" target="_blank" rel="noopener noreferrer">Stream <span aria-hidden="true">&rarr;</span></a>
+                    {% endif %}
+                    {% if single.buy_link %}
+                        <a href="{{ single.buy_link }}" target="_blank" rel="noopener noreferrer">Buy <span aria-hidden="true">&rarr;</span></a>
+                    {% endif %}
+                </div>
+            </article>
+        {% endfor %}
+
+        {% for ep in eps %}
+            {% set catalog.count = catalog.count + 1 %}
+            <article class="catalog-entry music-card" data-type="eps{% if ep.latest %} latest{% endif %}">
+                <div class="catalog-entry-head">
+                    <span class="catalog-entry-number">{{ "%02d"|format(catalog.count) }}</span>
+                    <span class="catalog-entry-kind">EP{% if ep.latest %} / Latest{% endif %}</span>
+                </div>
+                <div class="catalog-entry-copy">
+                    <h3>{{ ep.title }}</h3>
+                    <p class="catalog-entry-artist">{{ name.title() }}</p>
+                    {% if ep.year %}
+                        <p class="catalog-entry-detail">EP / {{ ep.year }}</p>
+                    {% endif %}
+                </div>
+                <div class="catalog-entry-actions">
+                    {% if ep.stream_url %}
+                        <a href="{{ ep.stream_url }}" target="_blank" rel="noopener noreferrer">Stream <span aria-hidden="true">&rarr;</span></a>
+                    {% endif %}
+                    {% if ep.buy_url %}
+                        <a href="{{ ep.buy_url }}" target="_blank" rel="noopener noreferrer">Buy <span aria-hidden="true">&rarr;</span></a>
+                    {% endif %}
+                </div>
+            </article>
+        {% endfor %}
+
+        {% if catalog.count == 0 %}
+            <p class="catalog-empty">The catalogue is being assembled. Check back soon.</p>
+        {% endif %}
+    </div>
+</section>

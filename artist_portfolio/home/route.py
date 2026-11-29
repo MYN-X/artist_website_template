@@ -1,7 +1,7 @@
 import json
 from flask import render_template, request, redirect, url_for, flash, Blueprint
 from ..models import Albums, ProfileImg, Singles, User, Skills, MediaConfig
-from ..models import Blog, AboutSection, Client
+from ..models import Blog, AboutSection, Client, get_ui_appearance
 import logging
 
 logging.basicConfig(level=logging.DEBUG)
@@ -66,6 +66,11 @@ def index():
     albums = Albums.query.all() 
     print(f"profile pic: {profile_picture_url}")
 
+    appearance = get_ui_appearance()
+    modernist_ui = appearance["modernist_ui"]
+    default_ui = appearance["default_ui"]
+    theme = appearance["theme"]
+
     return render_template(
         'index.html', 
         profile_picture_url=profile_picture_url, 
@@ -79,5 +84,8 @@ def index():
         albums=albums, 
         singles=singles, 
         sections=section_data,
-        ga_id=ga_id
+        ga_id=ga_id,
+        modernist_ui=modernist_ui,
+        default_ui=default_ui,
+        theme=theme,
     )

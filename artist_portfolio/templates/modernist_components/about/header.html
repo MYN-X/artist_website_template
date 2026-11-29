@@ -1,0 +1,32 @@
+<header class="about-editorial-hero" aria-labelledby="about-editorial-title">
+    <div class="about-editorial-masthead">
+        <span>ARTIST PROFILE</span>
+        <span>AN INTRODUCTION / NO. 01</span>
+    </div>
+
+    <div class="about-editorial-grid">
+        <div class="about-editorial-heading">
+            <p class="about-editorial-kicker">A closer look at the artist</p>
+            <h1 id="about-editorial-title">
+                {{ hero.hero_title if hero and hero.hero_title else "About " ~ name }}
+            </h1>
+        </div>
+
+        <div class="about-editorial-aside">
+            <span class="about-editorial-index" aria-hidden="true">01</span>
+            {% if hero and hero.hero_brief %}
+                <p class="about-editorial-brief">{{ hero.hero_brief }}</p>
+            {% else %}
+                <p class="about-editorial-brief">
+                    An introduction to {{ name }}: the perspective, ideas, and work behind the music.
+                </p>
+            {% endif %}
+            <span class="about-editorial-byline">{{ name }}</span>
+        </div>
+    </div>
+
+    <div class="about-editorial-footer">
+        <span>THE PERSON / THE PRACTICE / THE STORY</span>
+        <span aria-hidden="true">SCROLL TO EXPLORE &darr;</span>
+    </div>
+</header>

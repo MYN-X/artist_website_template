@@ -16,6 +16,7 @@ def seed_all(db):
     if not _table_exists(db, "admin"):
         return
 
+    seed_ui_appearance(db)
     seed_media_config(db)
     seed_user_profile(db)
     seed_foundation_about(db)
@@ -85,6 +86,25 @@ def seed_journey_defaults(db):
             db.session.add(Journey(**row))
 
 
+def seed_ui_appearance(db):
+    from .models import Ui, Theme
+
+    if not _table_exists(db, "ui") or not _table_exists(db, "themes"):
+        return
+
+    ui = Ui.query.first()
+    if not ui:
+        ui = Ui(default_ui=True, modernist_ui=False)
+        db.session.add(ui)
+        db.session.flush()
+
+    if not Theme.query.filter_by(ui_id=ui.id).first():
+        db.session.add(Theme(
+            dark_mode=False,
+            light_mode=False,
+            neutral_mode=True,
+            ui_id=ui.id,
+        ))
 
 
 def seed_media_config(db):

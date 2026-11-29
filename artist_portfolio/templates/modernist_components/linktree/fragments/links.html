@@ -1,0 +1,164 @@
+{% set platforms = [
+    {
+        "key": "spotify",
+        "name": "Spotify",
+        "desc": "Listen on the world's largest music platform.",
+        "icon": "img/icons8-spotify-48.png",
+        "btn": "Open Spotify"
+    },
+    {
+        "key": "soundcloud",
+        "name": "SoundCloud",
+        "desc": "Discover behind-the-scenes tracks and demos.",
+        "icon": "img/icons8-soundcloud-48.png",
+        "btn": "Visit SoundCloud"
+    },
+    {
+        "key": "youtubemusic",
+        "name": "YouTube Music",
+        "desc": "Watch music videos and listen to the catalogue.",
+        "icon": "img/icons8-youtube-music-48.png",
+        "btn": "Open YouTube Music"
+    },
+    {
+        "key": "applemusic",
+        "name": "Apple Music",
+        "desc": "Stream with lossless audio quality.",
+        "icon": "img/icons8-apple-music-48.png",
+        "btn": "Open Apple Music"
+    },
+    {
+        "key": "audiomack",
+        "name": "Audiomack",
+        "desc": "Access exclusive independent artist content.",
+        "icon": "img/icons8-audiomack-48.png",
+        "btn": "Visit Audiomack"
+    },
+    {
+        "key": "bandcamp",
+        "name": "Bandcamp",
+        "desc": "Direct support: stream and purchase.",
+        "icon": "img/icons8-bandcamp-30.png",
+        "btn": "Visit Bandcamp"
+    },
+    {
+        "key": "amazonmusic",
+        "name": "Amazon Music",
+        "desc": "Stream on Amazon Music.",
+        "icon": "img/icons8-amazon-music-48.png",
+        "btn": "Open Amazon Music"
+    },
+    {
+        "key": "itunes",
+        "name": "iTunes",
+        "desc": "Buy and download music on iTunes.",
+        "icon": "img/icons8-itunes-64.png",
+        "btn": "Open iTunes"
+    },
+    {
+        "key": "youtube",
+        "name": "YouTube",
+        "desc": "Available on YouTube.",
+        "icon": "img/icons8-youtube-48.png",
+        "btn": "Open YouTube"
+    },
+    {
+        "key": "instagram",
+        "name": "Instagram",
+        "desc": "Available on Instagram.",
+        "icon": "img/icons8-instagram-48.png",
+        "btn": "Open Instagram"
+    },
+    {
+        "key": "tiktok",
+        "name": "TikTok",
+        "desc": "Available on TikTok.",
+        "icon": "img/icons8-tiktok-94.png",
+        "btn": "Open TikTok"
+    },
+    {
+        "key": "facebook",
+        "name": "Facebook",
+        "desc": "Available on Facebook.",
+        "icon": "img/icons8-facebook-48.png",
+        "btn": "Open Facebook"
+    },
+    {
+        "key": "threads",
+        "name": "Threads",
+        "desc": "Available on Threads.",
+        "icon": "img/icons8-threads-50 - Copy.png",
+        "btn": "Open Threads"
+    },
+    {
+        "key": "x",
+        "name": "X",
+        "desc": "Available on X.",
+        "icon": "img/icons8-x-24.png",
+        "btn": "Open X"
+    }
+] %}
+{% set link_state = namespace(count=0) %}
+
+<section class="linktree-editorial-links" aria-labelledby="linktree-links-title">
+    <header class="linktree-links-heading">
+        <div>
+            <p class="linktree-links-kicker">FOLLOW / LISTEN / CONNECT</p>
+            <h2 id="linktree-links-title">Find your<br><em>way in.</em></h2>
+        </div>
+        <p class="linktree-links-intro">A directory of places to hear, follow, and find {{ name.title() }}.</p>
+    </header>
+
+    <section class="linktree-carousel" data-carousel aria-label="Social and streaming links">
+        <div class="linktree-carousel-toolbar">
+            <span class="linktree-carousel-label">DIRECTORY / PLATFORMS</span>
+            <div class="linktree-carousel-controls">
+                <button class="linktree-carousel-arrow" type="button" data-carousel-prev aria-label="Previous platform">
+                    &larr;
+                </button>
+                <button class="linktree-carousel-arrow" type="button" data-carousel-next aria-label="Next platform">
+                    &rarr;
+                </button>
+            </div>
+        </div>
+
+        <div class="linktree-carousel-viewport" data-carousel-viewport>
+            <div class="linktree-carousel-track" data-carousel-track>
+                {% set s = streaming or {} %}
+                {% for platform in platforms %}
+                    {% set platform_url = s.get(platform.key, '')|trim %}
+                    {% if platform_url %}
+                        {% set link_state.count = link_state.count + 1 %}
+                        <article class="streaming-card linktree-platform-card">
+                            <div class="linktree-platform-topline">
+                                <span class="linktree-platform-number">{{ "%02d"|format(link_state.count) }}</span>
+                                <span class="linktree-platform-type">PLATFORM</span>
+                            </div>
+                            <div class="linktree-platform-icon">
+                                <img src="{{ url_for('media.static', filename=platform.icon) }}" alt="" aria-hidden="true">
+                            </div>
+                            <div class="linktree-platform-copy">
+                                <h3 class="streaming-title">{{ platform.name }}</h3>
+                                <p class="streaming-desc">{{ platform.desc }}</p>
+                            </div>
+                            <a class="streaming-btn linktree-platform-link" href="{{ platform_url }}" target="_blank" rel="noopener noreferrer">
+                                {{ platform.btn }} <span aria-hidden="true">&rarr;</span>
+                            </a>
+                        </article>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="linktree-carousel-bottom">
+            <div class="carousel-dots linktree-carousel-dots" data-carousel-dots aria-label="Carousel pagination"></div>
+            {% if link_state.count %}
+                <span class="linktree-platform-count">{{ "%02d"|format(link_state.count) }} DESTINATIONS</span>
+            {% endif %}
+        </div>
+
+        {% if link_state.count == 0 %}
+            <p class="linktree-links-empty">Links are being gathered. Please check back soon.</p>
+        {% endif %}
+    </section>
+</section>

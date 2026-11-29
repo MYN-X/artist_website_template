@@ -152,7 +152,11 @@ def _register_blueprints(app: Flask) -> None:
 # App Factory
 # ------------------------------------------------------------
 def create_app() -> Flask:
-    app = Flask(__name__)
+    app = Flask(
+        __name__,
+        static_folder="img",
+        static_url_path="/img",
+    )
 
 
     if os.getenv("APP_ENV"):

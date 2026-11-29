@@ -1,0 +1,59 @@
+<section class="latest music">
+            <div class="section-head">
+                <h2 class="section-title">Latest Releases</h2>
+                <div class="section-divider" aria-hidden="true"></div>
+            </div>
+
+            <div class="music-grid">
+                {# Latest EP #}
+                {% if eps and eps|length > 0 %}
+                {% set last_ep = eps[-1] %}
+                <div class="music-card">
+                    <div class="album-cover">
+                        <img src="{{ url_for('media.static', filename='img/icons8-disc-60.png') }}" alt="disc icon">
+                    </div>
+                    <div class="card-content">
+                        <div class="music-title">EP: {{ last_ep.title }}</div>
+                        <div class="music-artist">By: {{ name.title() }}</div>
+                        <div class="card-actions">
+                            {% if last_ep.stream_url %}<a href="{{ last_ep.stream_url }}" class="action-link" target="_blank">Stream</a>{% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                {# Latest Single #}
+                {% if singles and singles|length > 0 %}
+                {% set last_single = singles[-1] %}
+                <div class="music-card">
+                    <div class="album-cover">
+                        <img src="{{ url_for('media.static', filename='img/icons8-disc-50.png') }}" alt="disc icon">
+                    </div>
+                    <div class="card-content">
+                        <div class="music-title">Single: {{ last_single.title }}</div>
+                        <div class="music-artist">By: {{ last_single.artist_name }}</div>
+                        <div class="card-actions">
+                            <a href="{{ last_single.link }}" class="action-link" target="_blank">Stream</a>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                {# Latest Album #}
+                {% if albums and albums|length > 0 %}
+                {% set last_album = albums[-1] %}
+                <div class="music-card">
+                    <div class="album-cover">
+                        <img src="{{ url_for('media.static', filename='img/icons8-disc-60 (1).png') }}" alt="disc icon">
+                    </div>
+                    <div class="card-content">
+                        <div class="music-title">Album: {{ last_album.title }}</div>
+                        <div class="music-artist">By: {{ last_album.artist_name }}</div>
+                        <div class="card-actions">
+                            <a href="{{ last_album.link }}" class="action-link" target="_blank">Stream</a>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </section>

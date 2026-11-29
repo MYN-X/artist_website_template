@@ -1,5 +1,5 @@
 from flask import render_template, Blueprint
-from ..models import Gallery, User, Client
+from ..models import Gallery, User, Client, get_ui_appearance
 from urllib.parse import urlparse, parse_qs
 from urllib.parse import urlparse, parse_qs
 
@@ -75,12 +75,20 @@ def gallery_route():
             item.video_id = extract_youtube_id(item.url)
             videos.append(item)
     
-    print(videos)
+    # print(videos)
+
+    appearance = get_ui_appearance()
+    modernist_ui = appearance["modernist_ui"]
+    default_ui = appearance["default_ui"]
+    theme = appearance["theme"]
 
     return render_template(
         'gallery.html',
         images=images,
         videos=videos,
         name=name,
-        ga_id=ga_id
+        ga_id=ga_id,
+        default_ui=default_ui,
+        modernist_ui=modernist_ui,
+        theme=theme,
     )

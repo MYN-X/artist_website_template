@@ -13,11 +13,11 @@
 {% endblock %}
 
 {% block content %}
-    <h1 style="text-align:center;color:#a855f7;margin-bottom:2rem">Manage Events</h1>
+    <h1 class="admin-title">Manage Events</h1>
 
     <div class="notification" id="notification"></div>
 
-    <div class="section">
+    <div class="section event-form-section">
         <h3>Create New Event</h3>
         <input type="text" id="newTitle" placeholder="Event Title" style="margin-bottom:.8rem">
         <textarea id="newDescription" placeholder="Event Description (optional)"></textarea>
@@ -28,7 +28,7 @@
         <button class="save-btn create-event" >Create Event</button>
     </div>
 
-    <div class="section">
+    <div class="section event-list-section">
         <h3>Upcoming & Past Events</h3>
         <div class="events-grid" id="eventsList">
             {% for event in events %}
