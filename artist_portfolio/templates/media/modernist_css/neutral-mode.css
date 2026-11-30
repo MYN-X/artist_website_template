@@ -1,0 +1,155 @@
+:root {
+    color-scheme: light;
+    --editorial-paper: #dde1e6;
+    --editorial-ink: #252a30;
+    --editorial-muted: rgba(37, 42, 48, 0.66);
+    --editorial-rule: rgba(82, 101, 121, 0.18);
+    --editorial-accent: #80652a;
+    --editorial-surface: #e4e7eb;
+    --editorial-surface-raised: #f0f2f4;
+}
+
+body {
+    background: var(--editorial-paper);
+    color: var(--editorial-ink);
+}
+
+.nav-links,
+.site-footer {
+    background: var(--editorial-paper);
+}
+
+.site-nav {
+    background: rgba(221, 225, 230, 0.96);
+}
+
+.media-editorial-hero {
+    color: var(--editorial-ink);
+}
+
+.media-editorial-hero::before {
+    color: rgba(37, 42, 48, 0.045);
+}
+
+.media-editorial-masthead,
+.media-editorial-footer,
+.media-editorial-caption,
+.media-services-deck,
+.media-service-copy p,
+.media-services-empty,
+.featured-playlist-description,
+.featured-playlist-byline,
+.featured-playlist-panel-head,
+.catalog-deck,
+.catalog-entry-kind,
+.catalog-entry-detail,
+.catalog-empty {
+    color: var(--editorial-muted);
+}
+
+.media-editorial-masthead,
+.media-editorial-footer,
+.media-services-editorial,
+.media-services-list,
+.media-service,
+.media-service-icon,
+.featured-playlist-editorial,
+.featured-playlist-panel,
+.catalog-editorial,
+.catalog-filters,
+.catalog-entry,
+.catalog-entry-head {
+    border-color: var(--editorial-rule);
+}
+
+.media-editorial-kicker,
+.media-editorial-heading h1 em,
+.media-editorial-index,
+.media-services-kicker,
+.media-service-number,
+.featured-playlist-kicker,
+.featured-playlist-copy h2 em,
+.featured-playlist-rule,
+.catalog-kicker,
+.catalog-heading h2 em,
+.catalog-entry-number,
+.catalog-entry-latest .catalog-entry-kind {
+    color: var(--editorial-accent);
+}
+
+.media-editorial-heading h1,
+.media-services-heading h2,
+.media-service-copy h3,
+.featured-playlist-copy h2,
+.featured-playlist-name,
+.catalog-heading h2,
+.catalog-entry-copy h3 {
+    color: var(--editorial-ink);
+}
+
+.media-editorial-intro {
+    color: var(--editorial-ink);
+}
+
+.media-editorial-aside {
+    border-top-color: var(--editorial-accent);
+}
+
+.media-service:hover {
+    background: rgba(185, 155, 86, 0.1);
+}
+
+.media-service-icon {
+    background: var(--editorial-surface-raised);
+}
+
+.media-service-link,
+.catalog-entry-actions a {
+    border-bottom-color: var(--editorial-accent);
+    color: var(--editorial-accent);
+}
+
+.media-service-link:focus-visible,
+.catalog-filters .filter-btn:focus-visible,
+.catalog-entry-actions a:focus-visible {
+    outline-color: var(--editorial-accent);
+}
+
+.featured-playlist-panel {
+    background: rgba(240, 242, 244, 0.72);
+    box-shadow: 0 18px 48px rgba(37, 42, 48, 0.1);
+}
+
+.featured-playlist-panel iframe,
+.featured-playlist-empty {
+    background: var(--editorial-surface);
+}
+
+.featured-playlist-rule {
+    background: var(--editorial-accent);
+}
+
+.featured-playlist-empty {
+    color: var(--editorial-muted);
+}
+
+.catalog-filters .filter-btn {
+    color: var(--editorial-muted);
+}
+
+.catalog-filters .filter-btn:hover,
+.catalog-filters .filter-btn.active {
+    border-color: var(--editorial-accent);
+    background: var(--editorial-accent);
+    color: var(--editorial-paper);
+}
+
+.catalog-entry-artist {
+    color: var(--editorial-muted);
+}
+
+@media (max-width: 900px) {
+    .nav-links {
+        background: var(--editorial-paper);
+    }
+}

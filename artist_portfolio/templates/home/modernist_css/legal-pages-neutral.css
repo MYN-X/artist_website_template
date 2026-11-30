@@ -1,0 +1,99 @@
+:root {
+    color-scheme: light;
+    --editorial-paper: #dde1e6;
+    --editorial-ink: #252a30;
+    --editorial-muted: rgba(37, 42, 48, 0.66);
+    --editorial-rule: rgba(82, 101, 121, 0.18);
+    --editorial-accent: #755a22;
+    --editorial-surface: #e4e7eb;
+    --editorial-surface-raised: #f0f2f4;
+}
+
+body {
+    background: var(--editorial-paper);
+    color: var(--editorial-ink);
+}
+
+.site-nav {
+    background: rgba(221, 225, 230, 0.96);
+}
+
+.site-nav .logo,
+.h-menu {
+    color: var(--editorial-ink);
+}
+
+.nav-links,
+.site-footer {
+    background: var(--editorial-paper);
+}
+
+.legal-editorial-hero {
+    color: var(--editorial-ink);
+}
+
+.legal-editorial-hero::before {
+    color: rgba(37, 42, 48, 0.045);
+}
+
+.legal-editorial-masthead,
+.legal-editorial-footer {
+    color: var(--editorial-muted);
+}
+
+.legal-editorial-masthead,
+.legal-editorial-footer,
+.legal-editorial-content > .terms-section,
+.legal-editorial-content > .policy-section {
+    border-color: var(--editorial-rule);
+}
+
+.legal-editorial-kicker,
+.legal-editorial-main h1 em,
+.legal-editorial-content li::marker {
+    color: var(--editorial-accent);
+}
+
+.legal-editorial-main h1,
+.legal-editorial-content > .terms-section h2,
+.legal-editorial-content > .policy-section h2 {
+    color: var(--editorial-ink);
+}
+
+.legal-editorial-deck {
+    border-top-color: var(--editorial-accent);
+    color: var(--editorial-ink);
+}
+
+.legal-editorial-content {
+    color: var(--editorial-ink);
+}
+
+.legal-editorial-content > .terms-section p,
+.legal-editorial-content > .policy-section p,
+.legal-editorial-content > .terms-section ul,
+.legal-editorial-content > .policy-section ul {
+    color: var(--editorial-muted);
+}
+
+.legal-editorial-content strong {
+    color: var(--editorial-ink);
+}
+
+.legal-editorial-content a {
+    color: var(--editorial-accent);
+}
+
+.legal-editorial-content a:hover {
+    color: var(--editorial-ink);
+}
+
+.legal-editorial-content a:focus-visible {
+    outline-color: var(--editorial-accent);
+}
+
+@media (max-width: 900px) {
+    .nav-links {
+        background: var(--editorial-paper);
+    }
+}

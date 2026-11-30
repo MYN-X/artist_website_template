@@ -18,7 +18,15 @@
 
   <!-- <link rel="stylesheet" href="{{url_for('privacy.static', filename='privacy.css')}}"> -->
     {% if modernist_ui %}
+        {% if theme == "neutral-mode" %}
+            <link rel="stylesheet" href="{{ url_for('home.static', filename='modernist_css/index.css') }}">
+        {% endif %}
         <link rel="stylesheet" href="{{ url_for('home.static', filename='modernist_css/legal-pages.css') }}">
+        {% if theme == "dark-mode" %}
+            <link rel="stylesheet" href="{{ url_for('home.static', filename='modernist_css/legal-pages-dark.css') }}">
+        {% elif theme == "neutral-mode" %}
+            <link rel="stylesheet" href="{{ url_for('home.static', filename='modernist_css/legal-pages-neutral.css') }}">
+        {% endif %}
     {% endif %}
 {% endblock %}
 

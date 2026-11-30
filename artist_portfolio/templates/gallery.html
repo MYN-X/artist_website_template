@@ -18,7 +18,15 @@
   {% endif %}
 
   {% if modernist_ui %}
-        <link rel="stylesheet" href="{{ url_for('gallery.static', filename='modernist_css/gallery.css' ) }}">
+    {% if theme == "neutral-mode" %}
+      <link rel="stylesheet" href="{{ url_for('home.static', filename='modernist_css/index.css') }}">
+    {% endif %}
+    <link rel="stylesheet" href="{{ url_for('gallery.static', filename='modernist_css/gallery.css' ) }}">
+    {% if theme == "dark-mode" %}
+      <link rel="stylesheet" href="{{ url_for('gallery.static', filename='modernist_css/dark-mode.css' ) }}">
+    {% elif theme == "neutral-mode" %}
+      <link rel="stylesheet" href="{{ url_for('gallery.static', filename='modernist_css/neutral-mode.css' ) }}">
+    {% endif %}
   {% endif %}
 
   <!-- <link rel="stylesheet" href="{{url_for('gallery.static', filename='default_css/light_mode.css')}}"> -->

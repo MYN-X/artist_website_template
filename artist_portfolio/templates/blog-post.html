@@ -18,9 +18,14 @@
 
  <!-- <link rel="stylesheet" href="{{ url_for('blog_post.static', filename='default_css/light_mode.css') }}"> -->
     {% if modernist_ui %}
+        {% if theme == "neutral-mode" %}
+            <link rel="stylesheet" href="{{ url_for('home.static', filename='modernist_css/index.css') }}">
+        {% endif %}
         <link rel="stylesheet" href="{{ url_for('blog_post.static', filename='modernist_css/blog-post.css') }}">
         {% if theme == "dark-mode" %}
             <link rel="stylesheet" href="{{ url_for('blog_post.static', filename='modernist_css/dark-mode.css') }}">
+        {% elif theme == "neutral-mode" %}
+            <link rel="stylesheet" href="{{ url_for('blog_post.static', filename='modernist_css/neutral-mode.css') }}">
         {% endif %}
     {% endif %}
 {% endblock %}

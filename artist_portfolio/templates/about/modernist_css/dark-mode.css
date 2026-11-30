@@ -9,6 +9,15 @@
     --editorial-surface-raised: #282f33;
 }
 
+.site-nav {
+    background: rgba(23, 27, 30, 0.96);
+}
+
+.nav-links,
+.site-footer {
+    background: var(--editorial-paper);
+}
+
 .about-editorial-hero {
     color: var(--editorial-ink);
 }
@@ -27,6 +36,12 @@
 .about-testimonials-count,
 .about-testimonials-empty {
     color: var(--editorial-muted);
+}
+
+@media (max-width: 900px) {
+    .nav-links {
+        background: var(--editorial-paper);
+    }
 }
 
 .about-editorial-masthead,

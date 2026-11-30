@@ -1,0 +1,101 @@
+:root {
+    color-scheme: light;
+    --editorial-paper: #dde1e6;
+    --editorial-ink: #252a30;
+    --editorial-muted: rgba(37, 42, 48, 0.66);
+    --editorial-rule: rgba(82, 101, 121, 0.18);
+    --editorial-accent: #80652a;
+    --editorial-surface: #e4e7eb;
+    --editorial-surface-raised: #f0f2f4;
+}
+
+body {
+    background: var(--editorial-paper);
+    color: var(--editorial-ink);
+}
+
+.site-nav {
+    background: rgba(221, 225, 230, 0.96);
+}
+
+.short-about {
+    background: var(--editorial-surface);
+}
+
+.short-about p {
+    color: var(--editorial-ink);
+}
+
+.img-card {
+    border-color: var(--editorial-rule);
+    background: var(--editorial-surface-raised);
+    box-shadow: 0 8px 24px rgba(37, 42, 48, 0.12);
+}
+
+.main-img {
+    border-color: rgba(82, 101, 121, 0.28);
+    box-shadow: 0 18px 48px rgba(37, 42, 48, 0.14);
+}
+
+.latest-release-card,
+.event-cards > .card {
+    background: rgba(240, 242, 244, 0.72);
+}
+
+.latest-release-card:hover,
+.event-cards > .card:hover {
+    background: rgba(247, 248, 249, 0.96);
+}
+
+.release-artwork {
+    background: #d3d8de;
+}
+
+.release-artwork-single {
+    background: #d8dedb;
+}
+
+.release-artwork-album {
+    background: #ddd9d5;
+}
+
+.album-detail {
+    background: rgba(240, 242, 244, 0.72);
+}
+
+.album-detail .img-card.album {
+    background: var(--editorial-surface-raised);
+    box-shadow: 0 12px 30px rgba(37, 42, 48, 0.14);
+}
+
+.album-tracklist {
+    background: rgba(228, 231, 235, 0.78);
+}
+
+.track-row.is-playing {
+    background: rgba(185, 155, 86, 0.12);
+}
+
+.latest-media-image {
+    background: var(--editorial-surface);
+}
+
+.latest-media-type {
+    background: var(--editorial-surface-raised);
+    color: var(--editorial-ink);
+}
+
+.streaming-icon {
+    background: var(--editorial-surface-raised);
+}
+
+.site-footer,
+.nav-links {
+    background: var(--editorial-paper);
+}
+
+@media (max-width: 900px) {
+    .nav-links {
+        background: var(--editorial-paper);
+    }
+}

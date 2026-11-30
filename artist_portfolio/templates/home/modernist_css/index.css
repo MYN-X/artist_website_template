@@ -194,6 +194,21 @@ header {
     letter-spacing: -0.055em;
     text-align: center;
     text-transform: uppercase;
+    animation: hero-title-reveal 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hero-title-reveal {
+    from {
+        clip-path: inset(0 100% 0 0);
+        opacity: 0;
+        transform: translateY(0.12em);
+    }
+
+    to {
+        clip-path: inset(0);
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .short-about {
@@ -284,6 +299,17 @@ header {
     object-position: center;
     filter: saturate(0.9) contrast(1.04);
     box-shadow: 0 18px 48px rgba(20, 27, 33, 0.2);
+    animation: portrait-drift 18s ease-in-out 1s infinite alternate;
+}
+
+@keyframes portrait-drift {
+    from {
+        object-position: 48% 50%;
+    }
+
+    to {
+        object-position: 52% 50%;
+    }
 }
 
 .latest-album {
@@ -1122,7 +1148,9 @@ header {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .side-img {
+    .name,
+    .side-img,
+    .main-img {
         animation: none;
     }
 
