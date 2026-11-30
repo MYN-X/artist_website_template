@@ -30,11 +30,14 @@
       <link rel="stylesheet" href="{{ url_for('home.static', filename='modernist_css/index.css') }}">
     {% elif theme == "dark-mode" %}
       <link rel="stylesheet" href="{{ url_for('home.static', filename='modernist_css/index.css') }}">
-    {% else %}
-      
     {% endif %}
   {% endif %}
-  
+
+
+  {% if fullscreen_ui %}
+    <link rel="stylesheet" href="{{ url_for('home.static', filename='fullscreen_css/index.css') }}">
+  {% endif %}
+
   {% endblock %}
 
   {# Page CSS (optional per page) #}
@@ -53,6 +56,7 @@
   {% endblock %}
 
   {# Primary navigation #}
+{% if not fullscreen_ui %}
   {% block nav %}
     <nav class="site-nav">
       <div class="logo">
@@ -75,6 +79,7 @@
       </button>
     </nav>
   {% endblock %}
+  {% endif %}
 
   {# Optional motif strip #}
   {% block motif_strip %}{% endblock %}
@@ -88,21 +93,24 @@
   </main>
 
   {# Footer #}
-  {% block footer %}
-    <footer class="site-footer">
-      <div class="social-links">
-        <a href="{{ url_for('terms.terms_route') }}">Terms</a>
-        <a href="{{ url_for('conditions.conditions_route') }}">Conditions</a>
-        <a href="{{ url_for('privacy.privacy_route') }}">Privacy</a>
-      </div>
+  {% if not fullscreen_ui %}
+    {% block footer %}
+      <footer class="site-footer">
+        <div class="social-links">
+          <a href="{{ url_for('terms.terms_route') }}">Terms</a>
+          <a href="{{ url_for('conditions.conditions_route') }}">Conditions</a>
+          <a href="{{ url_for('privacy.privacy_route') }}">Privacy</a>
+        </div>
 
-      <p>
-        &copy; <span id="date"></span>
-        {{ name.title() }}.
-        All rights reserved.
-      </p>
-    </footer>
-  {% endblock %}
+        <p>
+          &copy; <span id="date"></span>
+          {{ name.title() }}.
+          All rights reserved.
+        </p>
+      </footer>
+    {% endblock %}
+  {% endif %}
+  
 
   {# Global JS (site-wide) #}
   {% block global_js %}

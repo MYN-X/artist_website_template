@@ -185,8 +185,12 @@ def create_app() -> Flask:
     migrate.init_app(app, db)
 
     from .seed import create_admin, seed_all
-    with app.app_context():
-        seed_all(db)
+
+    # with app.app_context():
+    #     seed_all(db)
+    if os.getenv("SKIP_DB_SEED") != "1":
+        with app.app_context():
+            seed_all(db)
 
     @app.cli.command("create-admin")
     def create_admin_command():

@@ -27,6 +27,9 @@
         {% endif %}
     {% endif %}
 
+    {% if fullscreen_ui %}
+        <link rel="stylesheet" href="{{ url_for('home.static', filename='fullscreen_css/index.css' ) }}">
+    {% endif %}
 {% endblock %}
 
  {% block motif_strip %}
@@ -72,10 +75,22 @@
         {% include "modernist_components/home/events.html" %}  
         {% include "modernist_components/home/latest_gallery.html" %}  
       <!-- {% include "default_components/home/short_about.html" %}   -->
+    {% elif fullscreen_ui %}
+        {% include "fullscreen_components/home/home.html" %}  
+
+    {% else %}
    {% endif %}
+
+
      
 {% endblock %}
 
 {% block page_js %}
- <script src="{{ url_for('home.static', filename='script.js') }}"></script>
+
+    {% if fullscreen_ui %}
+        <script src="{{ url_for('home.static', filename='fullscreen_script.js') }}"></script>
+    {% else %}  
+        <script src="{{ url_for('home.static', filename='script.js') }}"></script>
+    {% endif %}
+
 {% endblock %}

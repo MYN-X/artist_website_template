@@ -28,6 +28,7 @@
 
         <fieldset class="ui-options">
             <legend>Choose UI</legend>
+
             <label class="ui-choice" for="default-ui">
                 <input id="default-ui" name="ui-choice" type="radio" value="default"
                     {% if appearance.default_ui %}checked{% endif %}>
@@ -51,6 +52,20 @@
                     <small>Bold, editorial-style layout</small>
                 </span>
             </label>
+
+            <label class="ui-choice" for="fullscreen-ui">
+                <input id="fullscreen-ui" name="ui-choice" type="radio" value="fullscreen"
+                    {% if appearance.fullscreen_ui %}checked{% endif %}>
+                <span class="choice-preview fullscreen-preview" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </span>
+                <span>
+                    <strong>Fullscreen UI</strong>
+                    <small>Bold, editorial-style layout</small>
+                </span>
+            </label>
+
+
         </fieldset>
 
         <div class="theme-control">

@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artist Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="portfolio">
+
+        <!-- Header -->
+        <header class="header">
+            <a href="#" class="logo">ARTIST<span>.</span></a>
+
+            <nav class="top-nav">
+                <span class="slide-counter">01 / 06</span>
+                <button class="menu-button" aria-label="Open menu">
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </header>
+
+
+        <!-- Slides -->
+        <div class="slides">
+
+            <!-- HOME -->
+            <section class="slide active" id="home">
+                <div class="slide-content hero">
+                    <div class="hero-text">
+                        <p class="eyebrow">WELCOME TO MY WORLD</p>
+                        <h1>BEYOND<br>THE MUSIC<span>.</span></h1>
+
+                        <p class="description">
+                            Music, art and expression.
+                            Explore the world behind the sound.
+                        </p>
+
+                        <a href="#" class="cta">EXPLORE MY WORK ↗</a>
+                    </div>
+
+                    <div class="hero-image">
+                        <img src="images/artist.jpg" alt="Artist portrait">
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- DISCOGRAPHY -->
+            <section class="slide" id="discography">
+                <div class="slide-content">
+                    <p class="eyebrow">THE MUSIC</p>
+                    <h2>DISCOGRAPHY<span>.</span></h2>
+
+                    <div class="album-grid">
+
+                        <article class="album">
+                            <img src="images/album-1.jpg" alt="Album artwork">
+                            <h3>Album One</h3>
+                            <p>2026 · Album</p>
+                        </article>
+
+                        <article class="album">
+                            <img src="images/album-2.jpg" alt="Album artwork">
+                            <h3>Midnight</h3>
+                            <p>2025 · EP</p>
+                        </article>
+
+                        <article class="album">
+                            <img src="images/album-3.jpg" alt="Album artwork">
+                            <h3>Lost Signals</h3>
+                            <p>2024 · Single</p>
+                        </article>
+
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- BIOGRAPHY -->
+            <section class="slide" id="biography">
+                <div class="slide-content split">
+                    <div>
+                        <p class="eyebrow">THE PERSON BEHIND THE MUSIC</p>
+                        <h2>MY<br>STORY<span>.</span></h2>
+                    </div>
+
+                    <div class="bio-text">
+                        <p>
+                            Every artist has a story. Mine is one of
+                            experimentation, expression and discovery.
+                        </p>
+
+                        <p>
+                            Through music, I explore ideas, emotions
+                            and experiences that shape my world.
+                        </p>
+
+                        <a href="#" class="cta">READ MORE ↗</a>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- GALLERY -->
+            <section class="slide" id="gallery">
+                <div class="slide-content">
+                    <p class="eyebrow">BEHIND THE SCENES</p>
+                    <h2>GALLERY<span>.</span></h2>
+
+                    <div class="gallery-grid">
+                        <img src="images/gallery-1.jpg" alt="Artist photography">
+                        <img src="images/gallery-2.jpg" alt="Artist photography">
+                        <img src="images/gallery-3.jpg" alt="Artist photography">
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- EVENTS -->
+            <section class="slide" id="events">
+                <div class="slide-content">
+                    <p class="eyebrow">UPCOMING APPEARANCES</p>
+                    <h2>EVENTS<span>.</span></h2>
+
+                    <div class="event">
+                        <span>15.12.2026</span>
+                        <h3>Live Performance</h3>
+                        <span>Durban, SA</span>
+                    </div>
+
+                    <div class="event">
+                        <span>20.01.2027</span>
+                        <h3>Music Festival</h3>
+                        <span>Cape Town, SA</span>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- CONTACT -->
+            <section class="slide" id="contact">
+                <div class="slide-content contact-content">
+                    <p class="eyebrow">LET'S CONNECT</p>
+                    <h2>GET IN<br>TOUCH<span>.</span></h2>
+
+                    <a href="mailto:artist@example.com" class="cta">
+                        SEND AN EMAIL ↗
+                    </a>
+
+                    <div class="social-links">
+                        <a href="#">Instagram</a>
+                        <a href="#">YouTube</a>
+                        <a href="#">Spotify</a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+
+        <!-- Navigation -->
+        <footer class="footer">
+
+            <button class="nav-arrow prev" aria-label="Previous section">
+                ←
+            </button>
+
+            <div class="pagination" aria-label="Slide navigation">
+                <button class="dot active" data-slide="0" aria-label="Home"></button>
+                <button class="dot" data-slide="1" aria-label="Discography"></button>
+                <button class="dot" data-slide="2" aria-label="Biography"></button>
+                <button class="dot" data-slide="3" aria-label="Gallery"></button>
+                <button class="dot" data-slide="4" aria-label="Events"></button>
+                <button class="dot" data-slide="5" aria-label="Contact"></button>
+            </div>
+
+            <button class="nav-arrow next" aria-label="Next section">
+                →
+            </button>
+
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,6 +1,7 @@
 import json
+from datetime import date
 from flask import render_template, request, redirect, url_for, flash, Blueprint
-from ..models import Albums, ProfileImg, Singles, User, Skills, MediaConfig
+from ..models import Albums, Event, ProfileImg, Singles, User, Skills, MediaConfig
 from ..models import Blog, AboutSection, Client, get_ui_appearance
 import logging
 
@@ -64,11 +65,18 @@ def index():
     featured_playlist = media_data.get('featured_playlist', '')
     singles = Singles.query.all()
     albums = Albums.query.all() 
+    upcoming_events = (
+        Event.query.filter(Event.date >= date.today())
+        .order_by(Event.date.asc(), Event.time.asc())
+        .limit(3)
+        .all()
+    )
     print(f"profile pic: {profile_picture_url}")
 
     appearance = get_ui_appearance()
     modernist_ui = appearance["modernist_ui"]
     default_ui = appearance["default_ui"]
+    fullscreen_ui = appearance["fullscreen_ui"]
     theme = appearance["theme"]
 
     return render_template(
@@ -83,9 +91,11 @@ def index():
         featured_playlist=featured_playlist, 
         albums=albums, 
         singles=singles, 
+        upcoming_events=upcoming_events,
         sections=section_data,
         ga_id=ga_id,
         modernist_ui=modernist_ui,
         default_ui=default_ui,
+        fullscreen_ui=fullscreen_ui,
         theme=theme,
     )

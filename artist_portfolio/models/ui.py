@@ -6,6 +6,7 @@ class Ui(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     default_ui = db.Column(db.Boolean, nullable=True)
     modernist_ui = db.Column(db.Boolean, nullable=True)
+    fullscreen_ui = db.Column(db.Boolean, nullable=True)
 
     # relationship 
     themes = db.relationship(
@@ -18,6 +19,7 @@ class Ui(db.Model):
 
 
 def get_ui_appearance():
+
     from .themes import Theme
 
     ui = Ui.query.first()
@@ -28,7 +30,9 @@ def get_ui_appearance():
 
     modernist = bool(ui and ui.modernist_ui)
     default = bool(ui and ui.default_ui)
-    if not modernist and not default:
+    fullscreen = bool(ui and ui.fullscreen_ui)
+
+    if not modernist and not fullscreen and not default:
         default = True
 
     if theme and theme.dark_mode:
@@ -41,5 +45,6 @@ def get_ui_appearance():
     return {
         "modernist_ui": modernist,
         "default_ui": default,
+        "fullscreen_ui":fullscreen,
         "theme": theme_name,
     }

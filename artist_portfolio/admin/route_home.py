@@ -48,7 +48,7 @@ def update_appearance():
     ui_choice = data.get("ui")
     theme_choice = data.get("theme")
 
-    if ui_choice not in ("default", "modernist"):
+    if ui_choice not in ("default", "modernist", "fullscreen"):
         return jsonify({"success": False, "message": "Choose a valid UI."}), 400
     if theme_choice not in ("dark", "neutral", "light"):
         return jsonify({"success": False, "message": "Choose a valid theme."}), 400
@@ -62,6 +62,7 @@ def update_appearance():
 
         ui.default_ui = ui_choice == "default"
         ui.modernist_ui = ui_choice == "modernist"
+        ui.fullscreen_ui = ui_choice == "fullscreen"
 
         theme = Theme.query.filter_by(ui_id=ui.id).first()
         if not theme:

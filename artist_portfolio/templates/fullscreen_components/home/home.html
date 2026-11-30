@@ -1,0 +1,324 @@
+<!-- Header -->
+<header class="header">
+    <a href="#" class="logo">{{name}}<span>.</span></a>
+
+    <nav class="top-nav site-nav">
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="{{ url_for('home.index') }}">Home</a></li>
+            <li><a href="{{ url_for('about.about_route') }}">About</a></li>
+            <li><a href="{{ url_for('media.media_route') }}">Media</a></li>
+            <li><a href="{{ url_for('all_blogs.index') }}">Blog</a></li>
+            <li><a href="{{ url_for('contact.contact_route') }}">Contact</a></li>
+            <li><a href="{{ url_for('events.events_route') }}">Events</a></li>
+            <li><a href="{{ url_for('gallery.gallery_route') }}">Gallery</a></li>
+            <li><a href="{{ url_for('linktree.linktree_route') }}">Linktree</a></li>
+        </ul>
+
+      <button class="h-menu" id="hamburger" aria-label="Open menu" aria-controls="navLinks"
+        aria-expanded="false" type="button">
+        <span class="fa fa-bars" aria-hidden="true"></span>
+      </button>
+
+
+        <span class="slide-counter">01 / 04</span>
+        <button class="menu-button" aria-label="Open menu">
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+</header>
+
+
+<!-- Slides -->
+<div class="slides">
+
+    <!-- HOME -->
+    <section class="slide active" id="home">
+        <div class="slide-content hero">
+            <div class="hero-text">
+                <p class="eyebrow hero-eyebrow">Artist · Portfolio</p>
+                <h1 class="name">{{ name }}</h1>
+                <p class="description short-description">{{ short_about }}</p>
+                <a href="{{ url_for('media.media_route') }}" class="cta hero-cta">Explore work</a>
+
+                {% if skills %}
+                    <ul class="profile-title" aria-label="Artist skills">
+                        {% for skill in skills %}
+                            <li>{{ skill.title() }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <figure class="hero-portrait">
+                {% if profile_picture_url %}
+                    <img src="{{ profile_picture_url }}" alt="Portrait of {{ name }}">
+                {% else %}
+                    <img src="{{ url_for('static', filename='images.jpeg') }}" alt="Artist portrait">
+                {% endif %}
+                <figcaption class="hero-caption">
+                    <span>01</span>
+                    <span>Artist profile</span>
+                </figcaption>
+            </figure>
+        </div>
+    </section>
+
+
+    <!-- DISCOGRAPHY -->
+    <section class="slide" id="discography" aria-labelledby="discography-title">
+        <div class="slide-content discography-content">
+            <div class="discography-heading">
+                <div>
+                    <p class="eyebrow">THE MUSIC / SELECTED RELEASES</p>
+                    <h2 id="discography-title">DISCOGRAPHY<span>.</span></h2>
+                </div>
+                <span class="discography-note">CATALOGUE / 01</span>
+            </div>
+
+            {% if (eps and eps|length > 0) or (singles and singles|length > 0) or (albums and albums|length > 0) %}
+                <div class="discography-grid">
+                    {% if eps and eps|length > 0 %}
+                        {% set latest_ep = eps[-1] %}
+                        <article class="release-card">
+                            <div class="release-artwork release-artwork-ep" aria-hidden="true">
+                                <span class="release-edition">EP / 01</span>
+                                <img src="{{ url_for('media.static', filename='img/icons8-disc-60.png') }}" alt="">
+                                <span class="release-artwork-title">{{ latest_ep.title }}</span>
+                            </div>
+                            <div class="release-copy">
+                                <p class="release-kind">Extended play{% if latest_ep.year %} · {{ latest_ep.year }}{% endif %}</p>
+                                <h3 class="release-title">{{ latest_ep.title }}</h3>
+                                <p class="release-artist">By {{ name.title() }}</p>
+                                {% if latest_ep.stream_url %}
+                                    <a class="release-link" href="{{ latest_ep.stream_url }}" target="_blank" rel="noopener noreferrer">
+                                        Listen now <span aria-hidden="true">↗</span>
+                                    </a>
+                                {% elif latest_ep.buy_url %}
+                                    <a class="release-link" href="{{ latest_ep.buy_url }}" target="_blank" rel="noopener noreferrer">
+                                        Get the release <span aria-hidden="true">↗</span>
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </article>
+                    {% endif %}
+
+                    {% if singles and singles|length > 0 %}
+                        {% set latest_single = singles[-1] %}
+                        <article class="release-card">
+                            <div class="release-artwork release-artwork-single" aria-hidden="true">
+                                <span class="release-edition">SINGLE / 02</span>
+                                <img src="{{ url_for('media.static', filename='img/icons8-disc-50.png') }}" alt="">
+                                <span class="release-artwork-title">{{ latest_single.title }}</span>
+                            </div>
+                            <div class="release-copy">
+                                <p class="release-kind">Latest single</p>
+                                <h3 class="release-title">{{ latest_single.title }}</h3>
+                                <p class="release-artist">By {{ latest_single.artist_name }}</p>
+                                {% if latest_single.links %}
+                                    <a class="release-link" href="{{ latest_single.links }}" target="_blank" rel="noopener noreferrer">
+                                        Listen now <span aria-hidden="true">↗</span>
+                                    </a>
+                                {% elif latest_single.buy_link %}
+                                    <a class="release-link" href="{{ latest_single.buy_link }}" target="_blank" rel="noopener noreferrer">
+                                        Get the release <span aria-hidden="true">↗</span>
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </article>
+                    {% endif %}
+
+                    {% if albums and albums|length > 0 %}
+                        {% set latest_album = albums[-1] %}
+                        <article class="release-card">
+                            <div class="release-artwork release-artwork-album" aria-hidden="true">
+                                <span class="release-edition">ALBUM / 03</span>
+                                <img src="{{ url_for('media.static', filename='img/icons8-disc-60 (1).png') }}" alt="">
+                                <span class="release-artwork-title">{{ latest_album.title }}</span>
+                            </div>
+                            <div class="release-copy">
+                                <p class="release-kind">Studio album · {{ latest_album.released_date.strftime('%Y') }}</p>
+                                <h3 class="release-title">{{ latest_album.title }}</h3>
+                                <p class="release-artist">By {{ latest_album.artist_name }}</p>
+                                {% if latest_album.link %}
+                                    <a class="release-link" href="{{ latest_album.link }}" target="_blank" rel="noopener noreferrer">
+                                        Listen now <span aria-hidden="true">↗</span>
+                                    </a>
+                                {% elif latest_album.buy_link %}
+                                    <a class="release-link" href="{{ latest_album.buy_link }}" target="_blank" rel="noopener noreferrer">
+                                        Get the release <span aria-hidden="true">↗</span>
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </article>
+                    {% endif %}
+                </div>
+            {% else %}
+                <p class="discography-empty">New releases will be featured here soon.</p>
+            {% endif %}
+        </div>
+    </section>
+
+
+    <!-- BIOGRAPHY -->
+    <!-- <section class="slide" id="biography">
+        <div class="slide-content split">
+            <div>
+                <p class="eyebrow">THE PERSON BEHIND THE MUSIC</p>
+                <h2>MY<br>STORY<span>.</span></h2>
+            </div>
+
+            <div class="bio-text">
+                <p>
+                    Every artist has a story. Mine is one of
+                    experimentation, expression and discovery.
+                </p>
+
+                <p>
+                    Through music, I explore ideas, emotions
+                    and experiences that shape my world.
+                </p>
+
+                <a href="#" class="cta">READ MORE ↗</a>
+            </div>
+        </div>
+    </section> -->
+
+
+    {% set fullscreen_gallery_items = [
+        {
+            "src": url_for("gallery.static", filename="img/550b01960d5a4063bf42cc4afb88dbfa_pexels-fotios-photos-2568005.jpg"),
+            "title": "Quiet Bloom"
+        },
+        {
+            "src": url_for("gallery.static", filename="img/0d303883f8834ded953f37d6b1158f45_Night_drive_no_destination.png"),
+            "title": "Night Drive"
+        },
+        {
+            "src": url_for("gallery.static", filename="img/4a4f4675730f4973b9cf489223d07ca1_pexels-efe-ersoy-393937500-20170912.jpg"),
+            "title": "In the Moment"
+        },
+        {
+            "src": url_for("gallery.static", filename="img/47da3493580c4a55950176c20259c2a7_pexels-wendywei-2350325.jpg"),
+            "title": "On Stage"
+        }
+    ] %}
+
+    <!-- GALLERY -->
+    <section class="slide" id="gallery" aria-labelledby="gallery-title">
+        <div class="slide-content gallery-content">
+            <div class="gallery-heading">
+                <div>
+                    <p class="eyebrow">BEHIND THE SCENES / SELECTED MOMENTS</p>
+                    <h2 id="gallery-title">GALLERY<span>.</span></h2>
+                </div>
+                <a class="gallery-archive" href="{{ url_for('gallery.gallery_route') }}">
+                    View full gallery <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+            <div class="gallery-grid">
+                {% for item in fullscreen_gallery_items %}
+                    <figure class="gallery-card">
+                        <div class="gallery-image">
+                            <img src="{{ item.src }}" alt="{{ item.title }}" loading="lazy">
+                            <span class="gallery-type" aria-hidden="true">PHOTO</span>
+                        </div>
+                        <figcaption>
+                            <span class="gallery-title">{{ item.title }}</span>
+                            <span class="gallery-index">{{ "%02d"|format(loop.index) }}</span>
+                        </figcaption>
+                    </figure>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+
+    <!-- EVENTS -->
+    <section class="slide" id="events" aria-labelledby="events-title">
+        <div class="slide-content events-content">
+            <div class="events-heading">
+                <div>
+                    <p class="eyebrow">LIVE / UPCOMING DATES</p>
+                    <h2 id="events-title">ON THE ROAD<span>.</span></h2>
+                </div>
+                <a class="events-all-link" href="{{ url_for('events.events_route') }}">
+                    View all dates <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+            {% if upcoming_events %}
+                <div class="events-list">
+                    {% for event in upcoming_events %}
+                        <article class="event-card">
+                            <time class="event-date" datetime="{{ event.date.isoformat() }}">
+                                <span class="event-month">{{ event.date.strftime('%b')|upper }}</span>
+                                <strong>{{ event.date.strftime('%d') }}</strong>
+                                <span class="event-year">{{ event.date.strftime('%Y') }}</span>
+                            </time>
+
+                            <div class="event-details">
+                                <p class="event-meta">
+                                    {% if event.time %}{{ event.time.strftime('%I:%M %p') }}{% else %}Live event{% endif %}
+                                </p>
+                                <h3>{{ event.title }}</h3>
+                                {% if event.description %}
+                                    <p class="event-description">{{ event.description }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div class="event-location">
+                                <span>LOCATION</span>
+                                <strong>{{ event.location or 'To be announced' }}</strong>
+                            </div>
+                            <span class="event-index" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="events-empty">No upcoming dates have been announced.</p>
+            {% endif %}
+        </div>
+    </section>
+
+
+    <!-- CONTACT
+    <section class="slide" id="contact">
+        <div class="slide-content contact-content">
+            <p class="eyebrow">LET'S CONNECT</p>
+            <h2>GET IN<br>TOUCH<span>.</span></h2>
+
+            <a href="mailto:artist@example.com" class="cta">
+                SEND AN EMAIL ↗
+            </a>
+
+            <div class="social-links">
+                <a href="#">Instagram</a>
+                <a href="#">YouTube</a>
+                <a href="#">Spotify</a>
+            </div>
+        </div>
+    </section> -->
+
+</div>
+
+
+<!-- Navigation -->
+ {% block footer %}
+    <footer class="footer">
+    
+        <button class="nav-arrow prev" aria-label="Previous section">
+            ←
+        </button>
+    
+        <div class="pagination" aria-label="Slide navigation">
+        </div>
+    
+        <button class="nav-arrow next" aria-label="Next section">
+            →
+        </button>
+    
+    </footer>
+ {% endblock %}
