@@ -1,0 +1,135 @@
+<header class="header">
+    <a href="{{ url_for('home.index') }}" class="logo">{{ name }}<span>.</span></a>
+
+    <nav class="top-nav site-nav" aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+            <li><a href="{{ url_for('home.index') }}">Home</a></li>
+            <li><a href="{{ url_for('about.about_route') }}">About</a></li>
+            <li><a href="{{ url_for('media.media_route') }}">Media</a></li>
+            <li><a href="{{ url_for('all_blogs.index') }}">Blog</a></li>
+            <li><a href="{{ url_for('contact.contact_route') }}">Contact</a></li>
+            <li><a href="{{ url_for('events.events_route') }}" aria-current="page">Events</a></li>
+            <li><a href="{{ url_for('gallery.gallery_route') }}">Gallery</a></li>
+            <li><a href="{{ url_for('linktree.linktree_route') }}">Linktree</a></li>
+        </ul>
+
+        <button class="h-menu" id="hamburger" aria-label="Open menu" aria-controls="navLinks"
+            aria-expanded="false" type="button">
+            <span class="fa fa-bars" aria-hidden="true"></span>
+        </button>
+        <span class="slide-counter">01 / 02</span>
+    </nav>
+</header>
+
+<div class="slides events-slides">
+    <section class="slide active events-slide events-intro" id="events-intro" aria-labelledby="events-title">
+        <div class="slide-content events-intro-content">
+            <div class="events-masthead">
+                <span>{{ name.title() }} / THE CALENDAR</span>
+                <span>PUBLIC APPEARANCES / 01</span>
+            </div>
+
+            <div class="events-intro-main">
+                <div>
+                    <p class="eyebrow">GATHERINGS / PERFORMANCES / EXCHANGE</p>
+                    <h1 id="events-title">EVENTS<br><span>&amp; APPEARANCES</span><i>.</i></h1>
+                </div>
+                <div class="events-intro-aside">
+                    <span aria-hidden="true">01</span>
+                    <p>Workshops, performances, and collaborative sessions. Find where {{ name.title() }} is appearing next.</p>
+                </div>
+            </div>
+
+            <div class="events-intro-footer">
+                <span>ON THE ROAD / IN THE ROOM / IN CONVERSATION</span>
+                <span>EXPLORE THE CALENDAR <span aria-hidden="true">↓</span></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide events-slide" id="events-calendar" aria-labelledby="events-calendar-title">
+        <div class="slide-content events-calendar-content">
+            <div class="events-calendar-heading">
+                <div>
+                    <p class="eyebrow">THE CALENDAR / PUBLIC PROGRAMME</p>
+                    <h2 id="events-calendar-title">UPCOMING <span>&amp;</span><br>PAST EVENTS<span>.</span></h2>
+                </div>
+                <p>A record of workshops, performances, and shared sessions. Select an upcoming event to begin a conversation.</p>
+            </div>
+
+            <section class="events-group" aria-labelledby="upcoming-title">
+                <div class="events-group-heading">
+                    <h3 id="upcoming-title">Coming up</h3>
+                    <span>{{ "%02d"|format(upcoming_events|length) }} / DATES</span>
+                </div>
+                {% if upcoming_events %}
+                    <div class="events-list">
+                        {% for event in upcoming_events %}
+                            <article class="event-entry{% if event.image_url %} event-entry-with-image{% endif %}">
+                                {% if event.image_url %}
+                                    <div class="event-image">
+                                        <img src="{{ event.image_url }}" alt="" loading="lazy">
+                                    </div>
+                                {% endif %}
+                                <time class="event-date" datetime="{{ event.date.isoformat() }}">
+                                    <span>{{ event.date.strftime('%b')|upper }}</span>
+                                    <strong>{{ event.date.strftime('%d') }}</strong>
+                                    <span>{{ event.date.strftime('%Y') }}</span>
+                                </time>
+                                <div class="event-details">
+                                    <p class="event-index">UPCOMING / {{ "%02d"|format(loop.index) }}</p>
+                                    <h4>{{ event.title }}</h4>
+                                    <div class="event-meta">
+                                        {% if event.time %}<span>{{ event.time.strftime('%I:%M %p') }}</span>{% endif %}
+                                        {% if event.location %}<span>{{ event.location }}</span>{% endif %}
+                                    </div>
+                                    {% if event.description %}<p class="event-description">{{ event.description }}</p>{% endif %}
+                                </div>
+                                <a class="event-inquire" href="{{ url_for('contact.contact_route') }}" aria-label="Inquire about {{ event.title }}">
+                                    Inquire <span aria-hidden="true">↗</span>
+                                </a>
+                            </article>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="events-empty">No upcoming events are scheduled. Check back soon for new dates.</p>
+                {% endif %}
+            </section>
+
+            {% if past_events %}
+                <section class="events-group events-past-group" aria-labelledby="past-title">
+                    <div class="events-group-heading">
+                        <h3 id="past-title">Past appearances</h3>
+                        <span>{{ "%02d"|format(past_events|length) }} / ARCHIVE</span>
+                    </div>
+                    <div class="events-list">
+                        {% for event in past_events %}
+                            <article class="event-entry event-entry-past">
+                                <time class="event-date" datetime="{{ event.date.isoformat() }}">
+                                    <span>{{ event.date.strftime('%b')|upper }}</span>
+                                    <strong>{{ event.date.strftime('%d') }}</strong>
+                                    <span>{{ event.date.strftime('%Y') }}</span>
+                                </time>
+                                <div class="event-details">
+                                    <p class="event-index">PAST APPEARANCE / {{ "%02d"|format(loop.index) }}</p>
+                                    <h4>{{ event.title }}</h4>
+                                    <div class="event-meta">
+                                        {% if event.time %}<span>{{ event.time.strftime('%I:%M %p') }}</span>{% endif %}
+                                        {% if event.location %}<span>{{ event.location }}</span>{% endif %}
+                                    </div>
+                                    {% if event.description %}<p class="event-description">{{ event.description }}</p>{% endif %}
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endif %}
+        </div>
+    </section>
+</div>
+
+<footer class="footer events-footer">
+    <button class="nav-arrow prev" type="button" aria-label="Previous section">←</button>
+    <div class="pagination" aria-label="Events page sections"></div>
+    <button class="nav-arrow next" type="button" aria-label="Next section">→</button>
+</footer>

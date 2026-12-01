@@ -4,6 +4,10 @@
   Media - {{ name }}
 {% endblock %}
 
+{% block main_class %}
+  {% if fullscreen_ui %}fullscreen-media-page{% else %}page{% endif %}
+{% endblock %}
+
 {% block page_css %}
 
   {% if default_theme %}
@@ -29,6 +33,9 @@
       <link rel="stylesheet" href="{{ url_for('media.static', filename='modernist_css/neutral-mode.css' ) }}">
     {% endif %}
   {% endif %}
+  {% if fullscreen_ui %}
+    <link rel="stylesheet" href="{{ url_for('media.static', filename='fullscreen_css/media.css' ) }}">
+  {% endif %}
 {% endblock %}
   
 {% block header %}
@@ -52,10 +59,17 @@
         {% include "modernist_components/media/streaming_services.html" %}
         {% include "modernist_components/media/featured_playlist.html" %}
         {% include "modernist_components/media/catalog.html" %}
+    {% elif fullscreen_ui %}
+        {% include "fullscreen_components/media/media.html" %}
     {% endif %}
 
 {% endblock %}
 
 {% block page_js %}
-  <script src="{{ url_for('media.static', filename='media.js') }}"></script>
+  {% if fullscreen_ui %}
+    <script src="{{ url_for('home.static', filename='fullscreen_script.js') }}"></script>
+    <script src="{{ url_for('media.static', filename='fullscreen_script.js') }}"></script>
+  {% else %}
+    <script src="{{ url_for('media.static', filename='media.js') }}"></script>
+  {% endif %}
 {% endblock %}

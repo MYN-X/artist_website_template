@@ -4,6 +4,10 @@
   About {{ name }}
 {% endblock %}
 
+{% block main_class %}
+  {% if fullscreen_ui %}fullscreen-about-page{% else %}page{% endif %}
+{% endblock %}
+
 {% block page_css %}
 
   {% if default_ui %}
@@ -28,7 +32,9 @@
     {% endif %}
   {% endif %}
   
-
+  {% if fullscreen_ui %}
+        <link rel="stylesheet" href="{{ url_for('about.static', filename='fullscreen_css/about.css' ) }}">
+    {% endif %}
 {% endblock %}
 
 {% block header %}
@@ -51,10 +57,16 @@
     {% include "modernist_components/about/bio.html" %}
     {% include "modernist_components/about/timeline.html"%}
     {% include "modernist_components/about/testimonials.html"%}
+  {% elif fullscreen_ui %}
+    {% include "fullscreen_components/about/about.html" %}
   {% endif %}
   
 {% endblock %}
 
 {% block page_js %}
-  <script src="{{ url_for('about.static', filename='about.js') }}"></script>
+  {% if fullscreen_ui %}
+    <script src="{{ url_for('home.static', filename='fullscreen_script.js') }}"></script>
+  {% else %}
+    <script src="{{ url_for('about.static', filename='about.js') }}"></script>
+  {% endif %}
 {% endblock %}

@@ -4,6 +4,10 @@
   Linktree - {{ name }}
 {% endblock %}
 
+{% block main_class %}
+  {% if fullscreen_ui %}fullscreen-linktree-page{% else %}page{% endif %}
+{% endblock %}
+
 {% block page_css %}
 
   {% if default_ui %}
@@ -28,6 +32,10 @@
           <link rel="stylesheet" href="{{ url_for('linktree.static', filename='modernist_css/neutral-mode.css' ) }}">
         {% endif %}
    {% endif %}
+
+   {% if fullscreen_ui %}
+     <link rel="stylesheet" href="{{ url_for('linktree.static', filename='fullscreen_css/linktree.css') }}">
+   {% endif %}
 {% endblock %}
 
 {% block content %}
@@ -36,10 +44,16 @@
     {% include 'default_components/linktree/content.html'   %}
   {% elif modernist_ui %}
     {% include 'modernist_components/linktree/content.html'   %}
+  {% elif fullscreen_ui %}
+    {% include 'fullscreen_components/linktree/linktree.html' %}
   {% endif %}
 
 {% endblock %}
 
 {% block page_js %}
-  <script src="{{url_for('linktree.static', filename='linktree.js')}}"></script>
+  {% if fullscreen_ui %}
+    <script src="{{ url_for('home.static', filename='fullscreen_script.js') }}"></script>
+  {% else %}
+    <script src="{{url_for('linktree.static', filename='linktree.js')}}"></script>
+  {% endif %}
 {% endblock %}

@@ -1,0 +1,116 @@
+<header class="header">
+    <a href="{{ url_for('home.index') }}" class="logo">{{ name }}<span>.</span></a>
+
+    <nav class="top-nav site-nav" aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+            <li><a href="{{ url_for('home.index') }}">Home</a></li>
+            <li><a href="{{ url_for('about.about_route') }}">About</a></li>
+            <li><a href="{{ url_for('media.media_route') }}">Media</a></li>
+            <li><a href="{{ url_for('all_blogs.index') }}">Blog</a></li>
+            <li><a href="{{ url_for('contact.contact_route') }}" aria-current="page">Contact</a></li>
+            <li><a href="{{ url_for('events.events_route') }}">Events</a></li>
+            <li><a href="{{ url_for('gallery.gallery_route') }}">Gallery</a></li>
+            <li><a href="{{ url_for('linktree.linktree_route') }}">Linktree</a></li>
+        </ul>
+
+        <button class="h-menu" id="hamburger" aria-label="Open menu" aria-controls="navLinks"
+            aria-expanded="false" type="button">
+            <span class="fa fa-bars" aria-hidden="true"></span>
+        </button>
+        <span class="slide-counter">01 / 02</span>
+    </nav>
+</header>
+
+<div class="slides contact-slides">
+    <section class="slide active contact-slide contact-intro" id="contact-intro" aria-labelledby="contact-title">
+        <div class="slide-content contact-intro-content">
+            <div class="contact-masthead">
+                <span>CONTACT / CORRESPONDENCE</span>
+                <span>{{ name.title() if name else 'The artist' }}</span>
+            </div>
+
+            <div class="contact-intro-main">
+                <div>
+                    <p class="eyebrow">PROJECTS / IDEAS / COLLABORATIONS</p>
+                    <h1 id="contact-title">START A<br><span>CONVERSATION</span><i>.</i></h1>
+                </div>
+                <aside class="contact-intro-note">
+                    <span aria-hidden="true">01</span>
+                    <p>Tell me about your project and preferred timeline. I’ll respond with availability and next steps.</p>
+                    <span class="contact-signoff">A NOTE TO {{ name if name else 'THE ARTIST' }}</span>
+                </aside>
+            </div>
+
+            <div class="contact-intro-footer">
+                <span>ARTIST / {{ name.title() if name else 'CONTACT' }}</span>
+                <span>BEGIN A CORRESPONDENCE <span aria-hidden="true">↓</span></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide contact-slide" id="contact-form" aria-labelledby="contact-form-title">
+        <div class="slide-content contact-form-content">
+            <div class="contact-form-heading">
+                <div>
+                    <p class="eyebrow">THE FIRST STEP / YOUR BRIEF</p>
+                    <h2 id="contact-form-title">PUT THE IDEA<br><span>INTO WORDS</span><i>.</i></h2>
+                </div>
+                <p>Share a little about what you have in mind. A clear brief helps shape the next conversation.</p>
+            </div>
+
+            <div class="contact-form-layout">
+                <form id="hireForm" class="contact-form" method="POST" action="{{ url_for('contact.contact_route') }}">
+                    <div class="contact-fields-row">
+                        <div class="contact-field">
+                            <label for="name">Your name</label>
+                            <input id="name" name="name" type="text" placeholder="Full name" autocomplete="name" required>
+                        </div>
+                        <div class="contact-field">
+                            <label for="email">Email</label>
+                            <input id="email" name="email" type="email" placeholder="you@domain.com" autocomplete="email" required>
+                        </div>
+                    </div>
+
+                    <div class="contact-field contact-message-field">
+                        <label for="message">Project brief</label>
+                        <textarea id="message" name="message" placeholder="Tell me your goals, references, and any constraints..." required></textarea>
+                    </div>
+
+                    <div class="contact-submit-row">
+                        <div class="contact-form-options">
+                            <label for="nda">
+                                <input id="nda" name="nda" type="checkbox">
+                                <span>Request an NDA</span>
+                            </label>
+                            <p>Replies within 48 hours on business days.</p>
+                        </div>
+                        <button class="contact-submit-button" type="submit">
+                            Send message <span aria-hidden="true">↗</span>
+                        </button>
+                    </div>
+                    <p class="contact-form-status" id="contactFormStatus" role="status" aria-live="polite"></p>
+                </form>
+
+                <aside class="contact-sidebar" aria-labelledby="contact-sidebar-title">
+                    <p class="contact-sidebar-kicker">BEFORE YOU WRITE / 02</p>
+                    <h3 id="contact-sidebar-title">A useful starting point</h3>
+                    <p>If you’re reaching out about a feature or production, include a short brief with your vision and timeline.</p>
+                    <div class="contact-sidebar-rule" aria-hidden="true"></div>
+                    <h4>Other correspondence</h4>
+                    {% if email %}
+                        <a href="mailto:{{ email }}">{{ email }} <span aria-hidden="true">↗</span></a>
+                        <p>Email to check availability for meetings.</p>
+                    {% else %}
+                        <p>Email contact details are not currently listed.</p>
+                    {% endif %}
+                </aside>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer class="footer contact-footer">
+    <button class="nav-arrow prev" type="button" aria-label="Previous section">←</button>
+    <div class="pagination" aria-label="Contact page sections"></div>
+    <button class="nav-arrow next" type="button" aria-label="Next section">→</button>
+</footer>

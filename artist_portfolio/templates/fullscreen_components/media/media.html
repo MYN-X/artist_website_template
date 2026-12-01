@@ -1,0 +1,232 @@
+<header class="header">
+    <a href="{{ url_for('home.index') }}" class="logo">{{ name }}<span>.</span></a>
+
+    <nav class="top-nav site-nav" aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+            <li><a href="{{ url_for('home.index') }}">Home</a></li>
+            <li><a href="{{ url_for('about.about_route') }}">About</a></li>
+            <li><a href="{{ url_for('media.media_route') }}" aria-current="page">Media</a></li>
+            <li><a href="{{ url_for('all_blogs.index') }}">Blog</a></li>
+            <li><a href="{{ url_for('contact.contact_route') }}">Contact</a></li>
+            <li><a href="{{ url_for('events.events_route') }}">Events</a></li>
+            <li><a href="{{ url_for('gallery.gallery_route') }}">Gallery</a></li>
+            <li><a href="{{ url_for('linktree.linktree_route') }}">Linktree</a></li>
+        </ul>
+
+        <button class="h-menu" id="hamburger" aria-label="Open menu" aria-controls="navLinks"
+            aria-expanded="false" type="button">
+            <span class="fa fa-bars" aria-hidden="true"></span>
+        </button>
+        <span class="slide-counter">01 / 04</span>
+    </nav>
+</header>
+
+<div class="slides media-slides">
+    <section class="slide active media-slide media-intro" id="media-overview" aria-labelledby="media-title">
+        <div class="slide-content media-intro-content">
+            <div class="media-masthead">
+                <span>{{ name.title() }} / THE ARCHIVE</span>
+                <span>LISTENING EDITION / 01</span>
+            </div>
+
+            <div class="media-intro-grid">
+                <div>
+                    <p class="eyebrow">SOUND IN MANY FORMS</p>
+                    <h1 id="media-title">MUSIC<br><span>&amp;</span> MEDIA<span class="media-title-period">.</span></h1>
+                </div>
+                <div class="media-intro-aside">
+                    <span class="media-intro-index" aria-hidden="true">01</span>
+                    <p>Stream, purchase, and discover {{ name.title() }}'s releases across platforms.</p>
+                    <span>A collection of recordings &amp; discoveries</span>
+                </div>
+            </div>
+
+            <div class="media-intro-footer">
+                <span>RELEASES / PLAYLISTS / COLLECTIONS</span>
+                <span>EXPLORE THE SOUND <span aria-hidden="true">↓</span></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide media-slide" id="streaming" aria-labelledby="streaming-title">
+        <div class="slide-content media-content">
+            <div class="media-section-heading">
+                <div>
+                    <p class="eyebrow">LISTEN / FIND / SUPPORT</p>
+                    <h2 id="streaming-title">STREAMING<br>SERVICES<span>.</span></h2>
+                </div>
+                <p class="media-section-deck">Choose a platform and explore the catalogue in the way you like to listen.</p>
+            </div>
+
+            {% set platforms = [
+                {"key": "spotify", "name": "Spotify", "icon": "img/icons8-spotify-48.png", "note": "The full catalogue"},
+                {"key": "soundcloud", "name": "SoundCloud", "icon": "img/icons8-soundcloud-48.png", "note": "Tracks, demos & more"},
+                {"key": "youtubemusic", "name": "YouTube Music", "icon": "img/icons8-youtube-music-48.png", "note": "Listen & watch"},
+                {"key": "applemusic", "name": "Apple Music", "icon": "img/icons8-apple-music-48.png", "note": "Stream the releases"},
+                {"key": "audiomack", "name": "Audiomack", "icon": "img/icons8-audiomack-48.png", "note": "Independent sounds"},
+                {"key": "bandcamp", "name": "Bandcamp", "icon": "img/icons8-bandcamp-30.png", "note": "Listen & support"},
+                {"key": "amazonmusic", "name": "Amazon Music", "icon": "img/icons8-amazon-music-48.png", "note": "Find the catalogue"},
+                {"key": "itunes", "name": "iTunes", "icon": "img/icons8-itunes-64.png", "note": "Buy & download"}
+            ] %}
+            {% set service_state = namespace(count=0) %}
+            <div class="media-platform-list">
+                {% for platform in platforms %}
+                    {% set stream_url = (streaming or {}).get(platform.key, '')|trim %}
+                    {% if stream_url %}
+                        {% set service_state.count = service_state.count + 1 %}
+                        <article class="media-platform">
+                            <span class="media-platform-number" aria-hidden="true">{{ "%02d"|format(service_state.count) }}</span>
+                            <span class="media-platform-icon">
+                                <img src="{{ url_for('media.static', filename=platform.icon) }}" alt="" aria-hidden="true">
+                            </span>
+                            <div>
+                                <h3>{{ platform.name }}</h3>
+                                <p>{{ platform.note }}</p>
+                            </div>
+                            <a href="{{ stream_url }}" target="_blank" rel="noopener noreferrer">
+                                Open platform <span aria-hidden="true">↗</span>
+                            </a>
+                        </article>
+                    {% endif %}
+                {% endfor %}
+
+                {% if service_state.count == 0 %}
+                    <p class="media-empty">Streaming links will be added here soon.</p>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <section class="slide media-slide" id="featured-playlist" aria-labelledby="playlist-title">
+        <div class="slide-content featured-playlist-content">
+            <div class="playlist-copy">
+                <p class="eyebrow">CURATED LISTENING / 01</p>
+                <h2 id="playlist-title">FEATURED<br><span>PLAYLIST</span><i>.</i></h2>
+                <p class="playlist-description">A hand-picked place to begin listening to {{ name.title() }}.</p>
+                <span class="playlist-byline">A SELECTION FOR {{ name }}</span>
+            </div>
+
+            <div class="playlist-frame">
+                <div class="playlist-frame-heading">
+                    <span>ON REPEAT</span>
+                    <span>PLAYLIST / 01</span>
+                </div>
+                {% if featured_playlist %}
+                    <iframe
+                        src="{{ featured_playlist }}"
+                        title="Featured playlist for {{ name.title() }}"
+                        loading="lazy"
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                        allowfullscreen
+                        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                {% else %}
+                    <p class="media-empty">No featured playlist is available yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <section class="slide media-slide" id="catalogue" aria-labelledby="catalogue-title">
+        <div class="slide-content catalogue-content">
+            <div class="media-section-heading">
+                <div>
+                    <p class="eyebrow">THE DISCOGRAPHY / ARCHIVE</p>
+                    <h2 id="catalogue-title">COMPLETE<br>CATALOGUE<span>.</span></h2>
+                </div>
+                <p class="media-section-deck">Releases gathered in one place. Filter by format and explore the archive.</p>
+            </div>
+
+            <nav class="catalogue-filters" aria-label="Filter music catalogue">
+                <button class="catalogue-filter active" type="button" data-filter="all" aria-pressed="true">All releases</button>
+                <button class="catalogue-filter" type="button" data-filter="latest" aria-pressed="false">Latest</button>
+                <button class="catalogue-filter" type="button" data-filter="singles" aria-pressed="false">Singles</button>
+                <button class="catalogue-filter" type="button" data-filter="eps" aria-pressed="false">EPs</button>
+                <button class="catalogue-filter" type="button" data-filter="albums" aria-pressed="false">Albums</button>
+            </nav>
+
+            {% set catalog = namespace(count=0) %}
+            <div class="catalogue-list" id="mediaCatalogue">
+                {% for album in albums %}
+                    {% set catalog.count = catalog.count + 1 %}
+                    <article class="catalogue-entry" data-type="albums">
+                        <div class="catalogue-entry-head">
+                            <span>{{ "%02d"|format(catalog.count) }}</span><span>ALBUM</span>
+                        </div>
+                        <div class="catalogue-entry-copy">
+                            <h3>{{ album.title }}</h3>
+                            <p>{{ album.artist_name }}</p>
+                            {% if album.released_date %}<small>Released / {{ album.released_date }}</small>{% endif %}
+                        </div>
+                        <div class="catalogue-entry-links">
+                            {% if album.link %}<a href="{{ album.link }}" target="_blank" rel="noopener noreferrer">Stream ↗</a>{% endif %}
+                            {% if album.buy_link %}<a href="{{ album.buy_link }}" target="_blank" rel="noopener noreferrer">Buy ↗</a>{% endif %}
+                        </div>
+                    </article>
+                {% endfor %}
+
+                {% if latest %}
+                    {% set catalog.count = catalog.count + 1 %}
+                    <article class="catalogue-entry" data-type="latest">
+                        <div class="catalogue-entry-head">
+                            <span>{{ "%02d"|format(catalog.count) }}</span><span>NEW / LATEST</span>
+                        </div>
+                        <div class="catalogue-entry-copy">
+                            <h3>Latest release</h3>
+                            <p>{{ name.title() }}</p>
+                            <small>The most recent addition to the catalogue</small>
+                        </div>
+                        <div class="catalogue-entry-links">
+                            {% if latest[0] %}<a href="{{ latest[0] }}" target="_blank" rel="noopener noreferrer">Stream ↗</a>{% endif %}
+                            {% if latest|length > 1 and latest[1] %}<a href="{{ latest[1] }}" target="_blank" rel="noopener noreferrer">Buy ↗</a>{% endif %}
+                        </div>
+                    </article>
+                {% endif %}
+
+                {% for single in singles %}
+                    {% set catalog.count = catalog.count + 1 %}
+                    <article class="catalogue-entry" data-type="singles">
+                        <div class="catalogue-entry-head">
+                            <span>{{ "%02d"|format(catalog.count) }}</span><span>SINGLE</span>
+                        </div>
+                        <div class="catalogue-entry-copy">
+                            <h3>{{ single.title }}</h3>
+                            <p>{{ single.artist_name }}</p>
+                        </div>
+                        <div class="catalogue-entry-links">
+                            {% if single.links %}<a href="{{ single.links }}" target="_blank" rel="noopener noreferrer">Stream ↗</a>{% endif %}
+                            {% if single.buy_link %}<a href="{{ single.buy_link }}" target="_blank" rel="noopener noreferrer">Buy ↗</a>{% endif %}
+                        </div>
+                    </article>
+                {% endfor %}
+
+                {% for ep in eps %}
+                    {% set catalog.count = catalog.count + 1 %}
+                    <article class="catalogue-entry" data-type="eps{% if ep.latest %} latest{% endif %}">
+                        <div class="catalogue-entry-head">
+                            <span>{{ "%02d"|format(catalog.count) }}</span><span>EP{% if ep.latest %} / LATEST{% endif %}</span>
+                        </div>
+                        <div class="catalogue-entry-copy">
+                            <h3>{{ ep.title }}</h3>
+                            <p>{{ name.title() }}</p>
+                            {% if ep.year %}<small>EP / {{ ep.year }}</small>{% endif %}
+                        </div>
+                        <div class="catalogue-entry-links">
+                            {% if ep.stream_url %}<a href="{{ ep.stream_url }}" target="_blank" rel="noopener noreferrer">Stream ↗</a>{% endif %}
+                            {% if ep.buy_url %}<a href="{{ ep.buy_url }}" target="_blank" rel="noopener noreferrer">Buy ↗</a>{% endif %}
+                        </div>
+                    </article>
+                {% endfor %}
+
+                {% if catalog.count == 0 %}
+                    <p class="media-empty">The catalogue is being assembled. Check back soon.</p>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer class="footer media-footer">
+    <button class="nav-arrow prev" type="button" aria-label="Previous section">←</button>
+    <div class="pagination" aria-label="Media page sections"></div>
+    <button class="nav-arrow next" type="button" aria-label="Next section">→</button>
+</footer>

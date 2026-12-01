@@ -85,7 +85,7 @@ body {
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     box-shadow: 0 8px 30px rgba(22, 78, 99, 0.06);
-    z-index: 20;
+    z-index: 40;
 }
 
 .logo {

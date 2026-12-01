@@ -1,0 +1,146 @@
+<header class="header">
+    <a href="{{ url_for('home.index') }}" class="logo">{{ name }}<span>.</span></a>
+
+    <nav class="top-nav site-nav" aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+            <li><a href="{{ url_for('home.index') }}">Home</a></li>
+            <li><a href="{{ url_for('about.about_route') }}">About</a></li>
+            <li><a href="{{ url_for('media.media_route') }}">Media</a></li>
+            <li><a href="{{ url_for('all_blogs.index') }}" aria-current="page">Blog</a></li>
+            <li><a href="{{ url_for('contact.contact_route') }}">Contact</a></li>
+            <li><a href="{{ url_for('events.events_route') }}">Events</a></li>
+            <li><a href="{{ url_for('gallery.gallery_route') }}">Gallery</a></li>
+            <li><a href="{{ url_for('linktree.linktree_route') }}">Linktree</a></li>
+        </ul>
+
+        <button class="h-menu" id="hamburger" aria-label="Open menu" aria-controls="navLinks"
+            aria-expanded="false" type="button">
+            <span class="fa fa-bars" aria-hidden="true"></span>
+        </button>
+        <span class="slide-counter">01 / 02</span>
+    </nav>
+</header>
+
+<div class="slides blog-slides">
+    <section class="slide active blog-slide blog-intro" id="journal" aria-labelledby="journal-title">
+        <div class="slide-content blog-intro-content">
+            <div class="blog-masthead">
+                <span>{{ name.title() }} / JOURNAL</span>
+                <span>NOTES &amp; OBSERVATIONS / VOL. 01</span>
+            </div>
+
+            <div class="blog-intro-main">
+                <div>
+                    <p class="eyebrow">WRITING / IDEAS / PROCESS</p>
+                    <h1 id="journal-title">LATEST<br><span>TRANSMISSIONS</span><i>.</i></h1>
+                </div>
+                <div class="blog-intro-aside">
+                    <span aria-hidden="true">01</span>
+                    <p>Essays, experiments, and annotations from {{ name.title() }}. Browse the archive by title or topic.</p>
+                </div>
+            </div>
+
+            <div class="blog-search-block">
+                <label for="postSearch">SEARCH THE ARCHIVE</label>
+                <div class="blog-search-control">
+                    <input id="postSearch" type="search" placeholder="Search titles and excerpts..." autocomplete="off">
+                    <button id="clearSearch" type="button">Clear <span aria-hidden="true">×</span></button>
+                </div>
+                <p class="blog-search-hint">Search the entries on this page.</p>
+            </div>
+
+            <div class="blog-intro-footer">
+                <span>FIELD NOTES / IDEAS / STORIES</span>
+                <span>THE BLOG ARCHIVE <span aria-hidden="true">↓</span></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide blog-slide" id="archive" aria-labelledby="archive-title">
+        <div class="slide-content blog-archive-content">
+            <div class="blog-archive-heading">
+                <div>
+                    <p class="eyebrow">THE JOURNAL / INDEX</p>
+                    <h2 id="archive-title">FROM THE<br><span>NOTEBOOK</span><i>.</i></h2>
+                </div>
+                {% if pagination %}
+                    <p class="blog-archive-count">
+                        <strong>{{ pagination.total }}</strong>
+                        {% if pagination.total == 1 %}entry{% else %}entries{% endif %} in the archive
+                    </p>
+                {% endif %}
+            </div>
+
+            <div class="blog-archive-list" id="postsGrid">
+                {% for blog in blogs %}
+                    <article class="blog-entry post-card" data-title="{{ blog.title }}" data-excerpt="{{ blog.excerpt }}">
+                        <div class="blog-entry-index" aria-hidden="true">
+                            <span>{{ "%02d"|format(((pagination.page - 1) * per_page) + loop.index) if pagination else "%02d"|format(loop.index) }}</span>
+                            <span>✳</span>
+                        </div>
+                        <div class="blog-entry-copy">
+                            <p class="blog-entry-meta">
+                                <time datetime="{{ blog.date.isoformat() if blog.date else '' }}">
+                                    {{ blog.date.strftime('%B %d, %Y') if blog.date else 'Recent' }}
+                                </time>
+                                <span aria-hidden="true">/</span>
+                                <span>{{ blog.reading_time or 5 }} MIN READ</span>
+                            </p>
+                            <h3>{{ blog.title }}</h3>
+                            <p class="blog-entry-excerpt">{{ blog.excerpt }}</p>
+                            <a href="{{ url_for('blog_post.blog_post', blog_id=blog.id) }}">
+                                Read the story <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </article>
+                {% else %}
+                    <div class="blog-archive-empty">
+                        <span aria-hidden="true">—</span>
+                        <p>No transmissions found for this artist yet.</p>
+                    </div>
+                {% endfor %}
+            </div>
+            <p class="blog-search-empty" id="searchEmpty" hidden>No entries on this page match your search.</p>
+
+            {% if pagination and pagination.pages > 1 %}
+                <nav class="blog-pagination" aria-label="Blog pagination">
+                    {% if pagination.has_prev %}
+                        <a class="blog-page-direction" href="{{ url_for('all_blogs.index', page=pagination.prev_num, per_page=per_page) }}" rel="prev">
+                            <span aria-hidden="true">←</span> Previous
+                        </a>
+                    {% else %}
+                        <span class="blog-page-direction is-disabled"><span aria-hidden="true">←</span> Previous</span>
+                    {% endif %}
+
+                    <div class="blog-page-numbers">
+                        {% for page_number in pagination.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+                            {% if page_number %}
+                                {% if page_number == pagination.page %}
+                                    <span class="blog-page-number is-current" aria-current="page">{{ page_number }}</span>
+                                {% else %}
+                                    <a class="blog-page-number" href="{{ url_for('all_blogs.index', page=page_number, per_page=per_page) }}">{{ page_number }}</a>
+                                {% endif %}
+                            {% else %}
+                                <span class="blog-page-ellipsis" aria-hidden="true">…</span>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+
+                    {% if pagination.has_next %}
+                        <a class="blog-page-direction" href="{{ url_for('all_blogs.index', page=pagination.next_num, per_page=per_page) }}" rel="next">
+                            Next <span aria-hidden="true">→</span>
+                        </a>
+                    {% else %}
+                        <span class="blog-page-direction is-disabled">Next <span aria-hidden="true">→</span></span>
+                    {% endif %}
+                </nav>
+            {% endif %}
+        </div>
+    </section>
+</div>
+
+<footer class="footer blog-footer">
+    <button class="nav-arrow prev" type="button" aria-label="Previous section">←</button>
+    <div class="pagination" aria-label="Blog page sections"></div>
+    <button class="nav-arrow next" type="button" aria-label="Next section">→</button>
+</footer>

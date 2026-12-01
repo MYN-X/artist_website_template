@@ -4,6 +4,10 @@
     Blog Archive — {{name.title() }}
 {% endblock %}
 
+{% block main_class %}
+    {% if fullscreen_ui %}fullscreen-blog-page{% else %}page{% endif %}
+{% endblock %}
+
 {% block page_css %}
 
   {% if default_ui %}
@@ -30,6 +34,10 @@
         {% endif %}
     {% endif %}
 
+    {% if fullscreen_ui %}
+        <link rel="stylesheet" href="{{ url_for('all_blogs.static', filename='fullscreen_css/blog.css' ) }}">
+    {% endif %}
+
 {% endblock %}
 
 {% block header %}
@@ -50,11 +58,17 @@
     {% elif modernist_ui %}
         {% include "modernist_components/blog/blogs.html"%}
         {% include "modernist_components/blog/pagination.html"%}
-        
+    {% elif fullscreen_ui %}
+        {% include "fullscreen_components/blog/blog.html" %}
     {% endif %}
   
 {% endblock %}
 
 {% block page_js %}
-   <script src="{{ url_for('all_blogs.static', filename='blog.js') }}"></script>
+   {% if fullscreen_ui %}
+        <script src="{{ url_for('home.static', filename='fullscreen_script.js') }}"></script>
+        <script src="{{ url_for('all_blogs.static', filename='fullscreen_script.js') }}"></script>
+   {% else %}
+        <script src="{{ url_for('all_blogs.static', filename='blog.js') }}"></script>
+   {% endif %}
 {% endblock %}

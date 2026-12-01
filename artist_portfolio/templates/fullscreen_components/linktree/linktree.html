@@ -1,0 +1,173 @@
+<header class="header">
+    <a href="{{ url_for('home.index') }}" class="logo">{{ name }}<span>.</span></a>
+
+    <nav class="top-nav site-nav" aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+            <li><a href="{{ url_for('home.index') }}">Home</a></li>
+            <li><a href="{{ url_for('about.about_route') }}">About</a></li>
+            <li><a href="{{ url_for('media.media_route') }}">Media</a></li>
+            <li><a href="{{ url_for('all_blogs.index') }}">Blog</a></li>
+            <li><a href="{{ url_for('contact.contact_route') }}">Contact</a></li>
+            <li><a href="{{ url_for('events.events_route') }}">Events</a></li>
+            <li><a href="{{ url_for('gallery.gallery_route') }}">Gallery</a></li>
+            <li><a href="{{ url_for('linktree.linktree_route') }}" aria-current="page">Linktree</a></li>
+        </ul>
+
+        <button class="h-menu" id="hamburger" aria-label="Open menu" aria-controls="navLinks"
+            aria-expanded="false" type="button">
+            <span class="fa fa-bars" aria-hidden="true"></span>
+        </button>
+        <span class="slide-counter">01 / 02</span>
+    </nav>
+</header>
+
+<div class="slides linktree-slides">
+    <section class="slide active linktree-slide linktree-intro" id="linktree-intro" aria-labelledby="linktree-title">
+        <div class="slide-content linktree-intro-content">
+            <div class="linktree-masthead">
+                <span>{{ name.title() }} / THE LINK INDEX</span>
+                <span>DIRECTORY / 01</span>
+            </div>
+
+            <div class="linktree-intro-main">
+                <div class="linktree-profile-visual">
+                    {% if profile_picture_url %}
+                        <img src="{{ profile_picture_url }}" alt="Portrait of {{ name.title() }}">
+                    {% else %}
+                        <span class="linktree-avatar" aria-label="{{ name.title() }}">
+                            {{ config.avatar or (name[0] if name else '?') }}
+                        </span>
+                    {% endif %}
+                    <span>A PORTRAIT / {{ name.title() }}</span>
+                </div>
+
+                <div class="linktree-intro-copy">
+                    <p class="eyebrow">SOCIAL / STREAMING / ELSEWHERE</p>
+                    <h1 id="linktree-title">ACROSS<br><span>THE WEB</span><i>.</i></h1>
+                    <p class="linktree-display-name">{{ name.title() }}</p>
+                    {% if config.handle %}
+                        <p class="linktree-handle">{{ config.handle }}</p>
+                    {% endif %}
+                    {% if config.bio %}
+                        <p class="linktree-bio">{{ config.bio }}</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="linktree-intro-footer">
+                <span>ONE PLACE / MANY CONNECTIONS</span>
+                <span>FOLLOW THE THREAD <span aria-hidden="true">↓</span></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide linktree-slide" id="linktree-directory" aria-labelledby="linktree-directory-title">
+        <div class="slide-content linktree-directory-content">
+            <div class="linktree-directory-heading">
+                <div>
+                    <p class="eyebrow">FOLLOW / LISTEN / CONNECT</p>
+                    <h2 id="linktree-directory-title">FIND YOUR<br><span>WAY IN</span><i>.</i></h2>
+                </div>
+                <p>A directory of places to hear, follow, and find {{ name.title() }}.</p>
+            </div>
+
+            {% if links %}
+                <section class="linktree-link-group" aria-labelledby="direct-links-title">
+                    <div class="linktree-group-heading">
+                        <h3 id="direct-links-title">Direct links</h3>
+                        <span>{{ "%02d"|format(links|length) }} / DESTINATIONS</span>
+                    </div>
+                    <div class="linktree-direct-links">
+                        {% for link in links %}
+                            <a class="linktree-direct-link{% if link.is_secondary %} is-featured{% endif %}"
+                                href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
+                                <span class="linktree-link-number">{{ "%02d"|format(loop.index) }}</span>
+                                <span class="linktree-link-text">{{ link.text }}</span>
+                                <span class="linktree-link-mark" aria-hidden="true">↗</span>
+                            </a>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endif %}
+
+            {% set platforms = [
+                {"key": "spotify", "name": "Spotify", "icon": "img/icons8-spotify-48.png", "note": "The full catalogue", "action": "Open Spotify"},
+                {"key": "soundcloud", "name": "SoundCloud", "icon": "img/icons8-soundcloud-48.png", "note": "Tracks, demos & more", "action": "Visit SoundCloud"},
+                {"key": "youtubemusic", "name": "YouTube Music", "icon": "img/icons8-youtube-music-48.png", "note": "Listen & watch", "action": "Open YouTube Music"},
+                {"key": "applemusic", "name": "Apple Music", "icon": "img/icons8-apple-music-48.png", "note": "Stream the releases", "action": "Open Apple Music"},
+                {"key": "audiomack", "name": "Audiomack", "icon": "img/icons8-audiomack-48.png", "note": "Independent sounds", "action": "Visit Audiomack"},
+                {"key": "bandcamp", "name": "Bandcamp", "icon": "img/icons8-bandcamp-30.png", "note": "Listen & support", "action": "Visit Bandcamp"},
+                {"key": "amazonmusic", "name": "Amazon Music", "icon": "img/icons8-amazon-music-48.png", "note": "Find the catalogue", "action": "Open Amazon Music"},
+                {"key": "itunes", "name": "iTunes", "icon": "img/icons8-itunes-64.png", "note": "Buy & download", "action": "Open iTunes"},
+                {"key": "youtube", "name": "YouTube", "icon": "img/icons8-youtube-48.png", "note": "Music & video", "action": "Open YouTube"},
+                {"key": "instagram", "name": "Instagram", "icon": "img/icons8-instagram-48.png", "note": "Behind the scenes", "action": "Open Instagram"},
+                {"key": "tiktok", "name": "TikTok", "icon": "img/icons8-tiktok-94.png", "note": "Short-form moments", "action": "Open TikTok"},
+                {"key": "facebook", "name": "Facebook", "icon": "img/icons8-facebook-48.png", "note": "Follow updates", "action": "Open Facebook"},
+                {"key": "threads", "name": "Threads", "icon": "img/icons8-threads-50 - Copy.png", "note": "Join the conversation", "action": "Open Threads"},
+                {"key": "x", "name": "X", "icon": "img/icons8-x-24.png", "note": "Follow updates", "action": "Open X"}
+            ] %}
+            {% set link_state = namespace(count=0) %}
+            {% for platform in platforms %}
+                {% if (streaming or {}).get(platform.key, '')|trim %}
+                    {% set link_state.count = link_state.count + 1 %}
+                {% endif %}
+            {% endfor %}
+
+            {% if link_state.count %}
+                {% set platform_state = namespace(count=0) %}
+                <section class="linktree-link-group" aria-labelledby="platform-links-title">
+                    <div class="linktree-group-heading">
+                        <h3 id="platform-links-title">Streaming &amp; social</h3>
+                        <span>{{ "%02d"|format(link_state.count) }} / PLATFORMS</span>
+                    </div>
+                    <div class="linktree-platform-grid">
+                        {% for platform in platforms %}
+                            {% set platform_url = (streaming or {}).get(platform.key, '')|trim %}
+                            {% if platform_url %}
+                                {% set platform_state.count = platform_state.count + 1 %}
+                                <article class="linktree-platform">
+                                    <div class="linktree-platform-top">
+                                        <span>{{ "%02d"|format(platform_state.count) }}</span>
+                                        <span>PLATFORM</span>
+                                    </div>
+                                    <span class="linktree-platform-icon">
+                                        <img src="{{ url_for('media.static', filename=platform.icon) }}" alt="" aria-hidden="true">
+                                    </span>
+                                    <div>
+                                        <h4>{{ platform.name }}</h4>
+                                        <p>{{ platform.note }}</p>
+                                    </div>
+                                    <a href="{{ platform_url }}" target="_blank" rel="noopener noreferrer">
+                                        {{ platform.action }} <span aria-hidden="true">↗</span>
+                                    </a>
+                                </article>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endif %}
+
+            {% if not links and not link_state.count %}
+                <p class="linktree-empty">Links are being gathered. Please check back soon.</p>
+            {% endif %}
+
+            <footer class="linktree-legal">
+                <span>ONE PLACE / MANY CONNECTIONS</span>
+                <p>
+                    By using these links you agree to the site
+                    <a href="{{ url_for('terms.terms_route') }}">Terms</a> and
+                    <a href="{{ url_for('privacy.privacy_route') }}">Privacy</a>.
+                </p>
+                {% if config.email and config.email != 'example@gmail.com' %}
+                    <a class="linktree-email" href="mailto:{{ config.email }}">Email {{ name.title() }} <span aria-hidden="true">↗</span></a>
+                {% endif %}
+            </footer>
+        </div>
+    </section>
+</div>
+
+<footer class="footer linktree-footer">
+    <button class="nav-arrow prev" type="button" aria-label="Previous section">←</button>
+    <div class="pagination" aria-label="Linktree page sections"></div>
+    <button class="nav-arrow next" type="button" aria-label="Next section">→</button>
+</footer>

@@ -1,0 +1,150 @@
+<header class="header">
+    <a href="{{ url_for('home.index') }}" class="logo">{{ name }}<span>.</span></a>
+
+    <nav class="top-nav site-nav" aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+            <li><a href="{{ url_for('home.index') }}">Home</a></li>
+            <li><a href="{{ url_for('about.about_route') }}">About</a></li>
+            <li><a href="{{ url_for('media.media_route') }}">Media</a></li>
+            <li><a href="{{ url_for('all_blogs.index') }}">Blog</a></li>
+            <li><a href="{{ url_for('contact.contact_route') }}">Contact</a></li>
+            <li><a href="{{ url_for('events.events_route') }}">Events</a></li>
+            <li><a href="{{ url_for('gallery.gallery_route') }}" aria-current="page">Gallery</a></li>
+            <li><a href="{{ url_for('linktree.linktree_route') }}">Linktree</a></li>
+        </ul>
+
+        <button class="h-menu" id="hamburger" aria-label="Open menu" aria-controls="navLinks"
+            aria-expanded="false" type="button">
+            <span class="fa fa-bars" aria-hidden="true"></span>
+        </button>
+        <span class="slide-counter">01 / 02</span>
+    </nav>
+</header>
+
+<div class="slides gallery-slides">
+    <section class="slide active gallery-slide gallery-intro" id="gallery-intro" aria-labelledby="gallery-title">
+        <div class="slide-content gallery-intro-content">
+            <div class="gallery-masthead">
+                <span>{{ name.title() }} / VISUAL ARCHIVE</span>
+                <span>STILLS &amp; MOTION / 01</span>
+            </div>
+
+            <div class="gallery-intro-main">
+                <div>
+                    <p class="eyebrow">IMAGE / MOMENT / MEMORY</p>
+                    <h1 id="gallery-title">THE<br><span>GALLERY</span><i>.</i></h1>
+                </div>
+                <div class="gallery-intro-aside">
+                    <span aria-hidden="true">01</span>
+                    <p>Visual transmissions from the world of {{ name.title() }}.</p>
+                    <span>A collected view / {{ name.title() }}</span>
+                </div>
+            </div>
+
+            <div class="gallery-intro-footer">
+                <span>PHOTOGRAPHS / MOVING IMAGES</span>
+                <span>ENTER THE ARCHIVE <span aria-hidden="true">↓</span></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide gallery-slide" id="gallery-archive" aria-labelledby="gallery-archive-title">
+        <div class="slide-content gallery-archive-content">
+            <div class="gallery-archive-heading">
+                <div>
+                    <p class="eyebrow">THE VISUAL INDEX / {{ "%02d"|format((images|length) + (videos|length)) }} WORKS</p>
+                    <h2 id="gallery-archive-title">COLLECTED<br><span>MOMENTS</span><i>.</i></h2>
+                </div>
+                <p>Photographs and moving images from across the artist’s world. Select a work to view it in detail.</p>
+            </div>
+
+            <nav class="gallery-filters" aria-label="Filter gallery items">
+                <span>VIEW BY FORMAT</span>
+                <div>
+                    <button class="gallery-filter active" type="button" data-filter="all" aria-pressed="true">All works</button>
+                    <button class="gallery-filter" type="button" data-filter="images" aria-pressed="false">Images <span>{{ images|length }}</span></button>
+                    <button class="gallery-filter" type="button" data-filter="videos" aria-pressed="false">Video <span>{{ videos|length }}</span></button>
+                </div>
+            </nav>
+
+            <div class="gallery-grid" id="galleryGrid">
+                {% for image in images %}
+                    <button
+                        class="gallery-tile gallery-image-tile"
+                        type="button"
+                        data-gallery-type="images"
+                        data-title="{{ image.title or 'Gallery image' }}"
+                        data-src="{{ image.cloud_url }}"
+                        aria-label="View image: {{ image.title or 'Gallery image' }}">
+                        <span class="gallery-tile-image">
+                            <img src="{{ image.cloud_url }}" alt="{{ image.title or 'Gallery image' }}" loading="lazy">
+                        </span>
+                        <span class="gallery-tile-caption">
+                            <span>{{ image.title or 'Untitled image' }}</span>
+                            <span>IMAGE / {{ "%02d"|format(loop.index) }}</span>
+                        </span>
+                    </button>
+                {% endfor %}
+
+                {% for video in videos %}
+                    {% if video.video_id %}
+                        <button
+                            class="gallery-tile gallery-video-tile"
+                            type="button"
+                            data-gallery-type="videos"
+                            data-title="{{ video.title or 'Gallery video' }}"
+                            data-video="{{ video.video_id }}"
+                            aria-label="Play video: {{ video.title or 'Gallery video' }}">
+                            <span class="gallery-video-index">MOVING IMAGE / {{ "%02d"|format(loop.index) }}</span>
+                            <span class="gallery-video-play" aria-hidden="true">▶</span>
+                            <span class="gallery-tile-caption">
+                                <span>{{ video.title or 'Untitled video' }}</span>
+                                <span>VIDEO / PLAY</span>
+                            </span>
+                        </button>
+                    {% else %}
+                        <article class="gallery-tile gallery-video-tile gallery-video-unavailable" data-gallery-type="videos">
+                            <span class="gallery-video-index">MOVING IMAGE / {{ "%02d"|format(loop.index) }}</span>
+                            <span class="gallery-tile-caption">
+                                <span>{{ video.title or 'Untitled video' }}</span>
+                                <span>VIDEO / UNAVAILABLE</span>
+                            </span>
+                        </article>
+                    {% endif %}
+                {% endfor %}
+
+                {% if not images and not videos %}
+                    <p class="gallery-empty">The visual archive is being assembled. Please return soon.</p>
+                {% endif %}
+            </div>
+            <p class="gallery-empty gallery-no-results" id="galleryNoResults" hidden>No works match this format.</p>
+        </div>
+    </section>
+</div>
+
+<footer class="footer gallery-footer">
+    <button class="nav-arrow prev" type="button" aria-label="Previous section">←</button>
+    <div class="pagination" aria-label="Gallery page sections"></div>
+    <button class="nav-arrow next" type="button" aria-label="Next section">→</button>
+</footer>
+
+<div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true" hidden>
+    <section class="gallery-lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+        <header class="gallery-lightbox-toolbar">
+            <div>
+                <p class="eyebrow">VISUAL ARCHIVE</p>
+                <h2 id="lightboxTitle"></h2>
+            </div>
+            <div class="gallery-lightbox-controls">
+                <button type="button" id="lightboxPrevious" aria-label="Previous item">←</button>
+                <button type="button" id="lightboxNext" aria-label="Next item">→</button>
+                <button type="button" id="lightboxClose">Close <span aria-hidden="true">×</span></button>
+            </div>
+        </header>
+        <div class="gallery-lightbox-media" id="lightboxMedia"></div>
+        <footer class="gallery-lightbox-info">
+            <p id="lightboxMeta"></p>
+            <a id="lightboxExternal" href="#" target="_blank" rel="noopener noreferrer">Open source</a>
+        </footer>
+    </section>
+</div>

@@ -4,6 +4,10 @@
     Contact — {{ name.title() }}
 {% endblock %}
 
+{% block main_class %}
+    {% if fullscreen_ui %}fullscreen-contact-page{% else %}page{% endif %}
+{% endblock %}
+
 {% block page_css %}
 
     {% if default_ui %}
@@ -29,6 +33,10 @@
       <link rel="stylesheet" href="{{ url_for('contact.static', filename='modernist_css/neutral-mode.css' ) }}">
     {% endif %}
   {% endif %}
+
+  {% if fullscreen_ui %}
+    <link rel="stylesheet" href="{{ url_for('contact.static', filename='fullscreen_css/contact.css') }}">
+  {% endif %}
 {% endblock %}
 
 {% block header %}
@@ -46,10 +54,17 @@
             {% include 'default_components/contact/content.html'   %}
         {% elif modernist_ui %}
             {% include 'modernist_components/contact/content.html'   %}
+        {% elif fullscreen_ui %}
+            {% include 'fullscreen_components/contact/contact.html' %}
         {% endif %}
         
 {% endblock %}
 
 {% block page_js %}
-    <script src="{{ url_for('contact.static', filename='contact.js') }}"></script>
+    {% if fullscreen_ui %}
+        <script src="{{ url_for('home.static', filename='fullscreen_script.js') }}"></script>
+        <script src="{{ url_for('contact.static', filename='fullscreen_script.js') }}"></script>
+    {% else %}
+        <script src="{{ url_for('contact.static', filename='contact.js') }}"></script>
+    {% endif %}
 {% endblock %}

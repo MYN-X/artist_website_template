@@ -80,6 +80,7 @@ def gallery_route():
     appearance = get_ui_appearance()
     modernist_ui = appearance["modernist_ui"]
     default_ui = appearance["default_ui"]
+    fullscreen_ui = appearance["fullscreen_ui"]
     theme = appearance["theme"]
 
     return render_template(
@@ -90,5 +91,6 @@ def gallery_route():
         ga_id=ga_id,
         default_ui=default_ui,
         modernist_ui=modernist_ui,
+        fullscreen_ui=fullscreen_ui,
         theme=theme,
     )

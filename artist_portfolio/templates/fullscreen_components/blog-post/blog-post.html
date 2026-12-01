@@ -1,0 +1,79 @@
+<header class="header">
+    <a href="{{ url_for('home.index') }}" class="logo">{{ name }}<span>.</span></a>
+
+    <nav class="top-nav site-nav" aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+            <li><a href="{{ url_for('home.index') }}">Home</a></li>
+            <li><a href="{{ url_for('about.about_route') }}">About</a></li>
+            <li><a href="{{ url_for('media.media_route') }}">Media</a></li>
+            <li><a href="{{ url_for('all_blogs.index') }}" aria-current="page">Blog</a></li>
+            <li><a href="{{ url_for('contact.contact_route') }}">Contact</a></li>
+            <li><a href="{{ url_for('events.events_route') }}">Events</a></li>
+            <li><a href="{{ url_for('gallery.gallery_route') }}">Gallery</a></li>
+            <li><a href="{{ url_for('linktree.linktree_route') }}">Linktree</a></li>
+        </ul>
+
+        <button class="h-menu" id="hamburger" aria-label="Open menu" aria-controls="navLinks"
+            aria-expanded="false" type="button">
+            <span class="fa fa-bars" aria-hidden="true"></span>
+        </button>
+        <span class="slide-counter">01 / 02</span>
+    </nav>
+</header>
+
+<div class="slides blog-post-slides">
+    <section class="slide active blog-post-slide blog-post-cover" id="article-cover" aria-labelledby="article-title">
+        <div class="slide-content blog-post-cover-content">
+            <div class="article-masthead">
+                <a href="{{ url_for('all_blogs.index') }}"><span aria-hidden="true">←</span> Back to journal</a>
+                <span>{{ name.title() }} / JOURNAL</span>
+            </div>
+
+            <div class="article-cover-main">
+                <div>
+                    <p class="eyebrow">FIELD NOTES / {{ blog.date.strftime('%Y') if blog.date else 'ARCHIVE' }}</p>
+                    <h1 id="article-title">{{ blog.title }}<span>.</span></h1>
+                </div>
+                <p class="article-deck">{{ blog.excerpt }}</p>
+            </div>
+
+            <div class="article-meta">
+                <time datetime="{{ blog.date.isoformat() if blog.date else '' }}">
+                    {{ blog.date.strftime('%B %d, %Y') if blog.date else 'Recent transmission' }}
+                </time>
+                <span aria-hidden="true">/</span>
+                <span>{{ blog.reading_time or 5 }} min read</span>
+                <span class="article-author">BY {{ name.title() }}</span>
+            </div>
+
+            <div class="article-cover-footer">
+                <span>AN ENTRY FROM THE JOURNAL / {{ "%02d"|format(blog.id) }}</span>
+                <span>CONTINUE TO THE STORY <span aria-hidden="true">↓</span></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide blog-post-slide" id="article-story" aria-labelledby="article-story-title">
+        <div class="slide-content article-body-layout">
+            <div class="article-body-heading">
+                <p class="eyebrow">THE JOURNAL / {{ blog.date.strftime('%B %Y') if blog.date else 'ARCHIVE' }}</p>
+                <h2 id="article-story-title">THE<br>STORY<span>.</span></h2>
+                <a class="article-back-link" href="{{ url_for('all_blogs.index') }}">Return to journal <span aria-hidden="true">↗</span></a>
+            </div>
+
+            <article class="article-body" id="postContent">
+                {{ html_content | safe }}
+                <footer class="article-endmark">
+                    <span aria-hidden="true">✳</span>
+                    <a href="{{ url_for('all_blogs.index') }}">Return to the journal</a>
+                </footer>
+            </article>
+        </div>
+    </section>
+</div>
+
+<footer class="footer blog-post-footer">
+    <button class="nav-arrow prev" type="button" aria-label="Previous section">←</button>
+    <div class="pagination" aria-label="Article sections"></div>
+    <button class="nav-arrow next" type="button" aria-label="Next section">→</button>
+</footer>

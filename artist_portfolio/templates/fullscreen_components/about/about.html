@@ -1,0 +1,171 @@
+<header class="header">
+    <a href="{{ url_for('home.index') }}" class="logo">{{ name }}<span>.</span></a>
+
+    <nav class="top-nav site-nav" aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+            <li><a href="{{ url_for('home.index') }}">Home</a></li>
+            <li><a href="{{ url_for('about.about_route') }}" aria-current="page">About</a></li>
+            <li><a href="{{ url_for('media.media_route') }}">Media</a></li>
+            <li><a href="{{ url_for('all_blogs.index') }}">Blog</a></li>
+            <li><a href="{{ url_for('contact.contact_route') }}">Contact</a></li>
+            <li><a href="{{ url_for('events.events_route') }}">Events</a></li>
+            <li><a href="{{ url_for('gallery.gallery_route') }}">Gallery</a></li>
+            <li><a href="{{ url_for('linktree.linktree_route') }}">Linktree</a></li>
+        </ul>
+
+        <button class="h-menu" id="hamburger" aria-label="Open menu" aria-controls="navLinks"
+            aria-expanded="false" type="button">
+            <span class="fa fa-bars" aria-hidden="true"></span>
+        </button>
+        <span class="slide-counter">01 / 04</span>
+    </nav>
+</header>
+
+<div class="slides about-slides">
+    <section class="slide active about-slide about-intro" id="about-intro" aria-labelledby="about-title">
+        <div class="slide-content about-intro-content">
+            <div class="about-masthead">
+                <span>ARTIST PROFILE</span>
+                <span>AN INTRODUCTION / NO. 01</span>
+            </div>
+
+            <div class="about-intro-grid">
+                <div class="about-intro-heading">
+                    <p class="eyebrow">A CLOSER LOOK AT THE ARTIST</p>
+                    <h1 id="about-title">
+                        {{ hero.hero_title if hero and hero.hero_title else "About " ~ name }}
+                        <span>.</span>
+                    </h1>
+                </div>
+
+                <div class="about-intro-aside">
+                    <span class="about-intro-index" aria-hidden="true">01</span>
+                    <p>
+                        {% if hero and hero.hero_brief %}
+                            {{ hero.hero_brief }}
+                        {% else %}
+                            An introduction to {{ name }}: the perspective, ideas, and work behind the music.
+                        {% endif %}
+                    </p>
+                    <span class="about-byline">{{ name }}</span>
+                </div>
+            </div>
+
+            <div class="about-intro-footer">
+                <span>THE PERSON / THE PRACTICE / THE STORY</span>
+                <span>EXPLORE THE STORY <span aria-hidden="true">↓</span></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide about-slide" id="about-story" aria-labelledby="about-story-title">
+        <div class="slide-content about-story-content">
+            <div class="about-section-heading">
+                <div>
+                    <p class="eyebrow">A LIFE IN SOUND / THE ORIGIN STORY</p>
+                    <h2 id="about-story-title">THE STORY<br>BEHIND THE WORK<span>.</span></h2>
+                </div>
+                <p class="about-section-deck">The foundations, influences, and creative practice that shape the artist.</p>
+            </div>
+
+            {% if foundation %}
+                <div class="about-foundation-list">
+                    {% for item in foundation %}
+                        <article class="about-foundation-card">
+                            <span class="about-card-index" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>
+                            <div>
+                                <p class="about-card-kicker">
+                                    {% if loop.first %}THE BEGINNING{% elif loop.last %}THE PRACTICE{% else %}THE STORY{% endif %}
+                                </p>
+                                <h3>{{ item.title }}</h3>
+                                <p>{{ item.paragraphs }}</p>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="about-empty">The artist's story will be shared here soon.</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="slide about-slide" id="about-journey" aria-labelledby="about-journey-title">
+        <div class="slide-content about-journey-content">
+            <div class="about-section-heading">
+                <div>
+                    <p class="eyebrow">MILESTONES / A CREATIVE LIFE</p>
+                    <h2 id="about-journey-title">THE JOURNEY<br>SO FAR<span>.</span></h2>
+                </div>
+                <p class="about-section-deck">A selection of moments that mark the evolution of the work.</p>
+            </div>
+
+            {% if journey_items %}
+                <div class="about-timeline">
+                    {% for item in journey_items %}
+                        <article class="about-timeline-entry">
+                            <time datetime="{{ item.year }}">{{ item.year }}</time>
+                            <span class="about-timeline-marker" aria-hidden="true"></span>
+                            <p>{{ item.desc }}</p>
+                            <span class="about-card-index" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="about-empty">New milestones will be added here soon.</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="slide about-slide" id="about-practice" aria-labelledby="about-practice-title">
+        <div class="slide-content about-practice-content">
+            <div class="about-section-heading">
+                <div>
+                    <p class="eyebrow">IN THE STUDIO / CREATIVE PRACTICE</p>
+                    <h2 id="about-practice-title">THE PRACTICE<span>.</span></h2>
+                </div>
+                <p class="about-section-deck">The disciplines, collaborators, and perspectives that inform the work.</p>
+            </div>
+
+            {% if expertise %}
+                <div class="about-expertise-grid">
+                    {% for item in expertise %}
+                        <article class="about-expertise-card">
+                            <span class="about-card-index" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>
+                            <p class="about-card-kicker">AREA OF FOCUS</p>
+                            <h3>{{ item.expertise }}</h3>
+                            <p>{{ item.desc }}</p>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="about-empty">Creative details will be added here soon.</p>
+            {% endif %}
+
+            {% if testimonials %}
+                <div class="about-voices">
+                    <p class="about-card-kicker">IN GOOD COMPANY / WORDS FROM THE SCENE</p>
+                    <div class="about-voices-list">
+                        {% for item in testimonials[:2] %}
+                            <blockquote class="about-voice">
+                                <p>“{{ item.testimonial }}”</p>
+                                <footer>
+                                    {% if item.artist_social %}
+                                        <a href="{{ item.artist_social }}" target="_blank" rel="noopener noreferrer">{{ item.artist_name }} ↗</a>
+                                    {% else %}
+                                        <span>{{ item.artist_name }}</span>
+                                    {% endif %}
+                                </footer>
+                            </blockquote>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+</div>
+
+<footer class="footer about-footer">
+    <button class="nav-arrow prev" type="button" aria-label="Previous section">←</button>
+    <div class="pagination" aria-label="About page sections"></div>
+    <button class="nav-arrow next" type="button" aria-label="Next section">→</button>
+</footer>

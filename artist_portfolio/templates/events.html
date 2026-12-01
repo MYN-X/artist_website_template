@@ -4,6 +4,10 @@
   Events — {{ name.title() }}
 {% endblock %}
 
+{% block main_class %}
+  {% if fullscreen_ui %}fullscreen-events-page{% else %}page{% endif %}
+{% endblock %}
+
 {% block page_css %}
 
     {% if default_ui %}
@@ -28,6 +32,10 @@
       <link rel="stylesheet" href="{{ url_for('events.static', filename='modernist_css/neutral-mode.css' ) }}">
     {% endif %}
   {% endif %}
+
+  {% if fullscreen_ui %}
+    <link rel="stylesheet" href="{{ url_for('events.static', filename='fullscreen_css/events.css') }}">
+  {% endif %}
 {% endblock %}
 
 {% block header %}
@@ -47,12 +55,18 @@
             {% include 'default_components/events/cta.html'   %}
         {% elif modernist_ui %}
             {% include 'modernist_components/events/events.html' %}
+        {% elif fullscreen_ui %}
+            {% include 'fullscreen_components/events/events.html' %}
         {% endif %}
 
 
 {% endblock %}
 
 {% block page_js %}
-    <script src="{{ url_for('events.static', filename='events.js') }}"></script>
-    <script src="{{ url_for('home.static', filename='script.js') }}"></script>
+    {% if fullscreen_ui %}
+        <script src="{{ url_for('home.static', filename='fullscreen_script.js') }}"></script>
+    {% else %}
+        <script src="{{ url_for('events.static', filename='events.js') }}"></script>
+        <script src="{{ url_for('home.static', filename='script.js') }}"></script>
+    {% endif %}
 {% endblock %}

@@ -58,6 +58,7 @@ def media_route():
     appearance = get_ui_appearance()
     modernist_theme = appearance["modernist_ui"]
     default_theme = appearance["default_ui"]
+    fullscreen_ui = appearance["fullscreen_ui"]
     theme = appearance["theme"]
 
     return render_template(
@@ -74,5 +75,6 @@ def media_route():
         modernist_theme=modernist_theme,
         modernist_ui=modernist_theme,
         default_theme=default_theme,
+        fullscreen_ui=fullscreen_ui,
         theme=theme,
     )

@@ -4,6 +4,10 @@
   {{ blog.title }} — {{ name.title() }}
 {% endblock %}
 
+{% block main_class %}
+  {% if fullscreen_ui %}fullscreen-blog-post-page{% else %}page{% endif %}
+{% endblock %}
+
 {% block page_css %}
 
     {% if default_ui %}
@@ -28,6 +32,10 @@
             <link rel="stylesheet" href="{{ url_for('blog_post.static', filename='modernist_css/neutral-mode.css') }}">
         {% endif %}
     {% endif %}
+
+    {% if fullscreen_ui %}
+        <link rel="stylesheet" href="{{ url_for('blog_post.static', filename='fullscreen_css/blog-post.css') }}">
+    {% endif %}
 {% endblock %}
 
 {% block header %}
@@ -45,10 +53,16 @@
         {% include "default_components/blog_post/post.html" %}
     {% elif modernist_ui %}
         {% include "modernist_components/blog-post/post.html" %}
+    {% elif fullscreen_ui %}
+        {% include "fullscreen_components/blog-post/blog-post.html" %}
     {% endif %}
 {% endblock %}
 
 {% block page_js %}
-  <script src="{{ url_for('home.static', filename='script.js') }}"></script>
+  {% if fullscreen_ui %}
+    <script src="{{ url_for('home.static', filename='fullscreen_script.js') }}"></script>
+  {% else %}
+    <script src="{{ url_for('home.static', filename='script.js') }}"></script>
     <script src="{{ url_for('blog_post.static', filename='blog-post.js') }}"></script>
+  {% endif %}
 {% endblock %}

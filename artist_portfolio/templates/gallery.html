@@ -4,6 +4,10 @@
   Gallery — {{ name.title() }}
 {% endblock %}
 
+{% block main_class %}
+  {% if fullscreen_ui %}fullscreen-gallery-page{% else %}page{% endif %}
+{% endblock %}
+
 {% block page_css %}
 
 
@@ -29,6 +33,10 @@
     {% endif %}
   {% endif %}
 
+  {% if fullscreen_ui %}
+    <link rel="stylesheet" href="{{ url_for('gallery.static', filename='fullscreen_css/gallery.css') }}">
+  {% endif %}
+
   <!-- <link rel="stylesheet" href="{{url_for('gallery.static', filename='default_css/light_mode.css')}}"> -->
 {% endblock %}
 
@@ -47,11 +55,17 @@
     {% include 'default_components/gallery/content.html' %}
   {% elif modernist_ui %}
     {% include 'modernist_components/gallery/content.html' %}
+  {% elif fullscreen_ui %}
+    {% include 'fullscreen_components/gallery/gallery.html' %}
   {% endif %}
 {% endblock %}
 
 
 {% block page_js %}
-  <!-- <script src="{{ url_for('home.static', filename='script.js') }}"></script> -->
-  <script src="{{ url_for('gallery.static', filename='gallery.js') }}"></script>
+  {% if fullscreen_ui %}
+    <script src="{{ url_for('home.static', filename='fullscreen_script.js') }}"></script>
+    <script src="{{ url_for('gallery.static', filename='fullscreen_script.js') }}"></script>
+  {% else %}
+    <script src="{{ url_for('gallery.static', filename='gallery.js') }}"></script>
+  {% endif %}
 {% endblock %}
